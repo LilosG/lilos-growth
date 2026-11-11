@@ -83,6 +83,7 @@ export const packages = [
     featured: false,
     inclusions: [
       "Full GBP management — posts, photos, reviews, Q&A, monthly report",
+      "ChatGPT business profile claim, setup, and management",
       "5 local content assets per month",
       "On-page SEO up to 10 pages per month",
       "Citations: 15–20 per month ongoing",
@@ -149,6 +150,25 @@ export const gbpManagement = {
     "Q&A monitoring and updates",
     "Monthly profile audit — catch suspensions, edits, spam early",
     "Monthly performance report: views, calls, direction requests",
+  ],
+};
+
+/**
+ * ChatGPT business profile (OpenAI Business Hub) — priced and structured
+ * exactly like GBP: one standalone tier, month-to-month, no setup fee.
+ * Also included in every GBP + SEO bundle above (via the Local tier).
+ */
+export const chatgptProfileManagement = {
+  name: "ChatGPT Business Profile Management",
+  price: 300,
+  description: "Month-to-month · no setup fee · no contract",
+  inclusions: [
+    "Business Hub claim + ownership verification (phone, email, or DNS)",
+    "Persona identity verification walkthrough to unlock the blue check",
+    "Website, description, category, logo, and cover photo optimized",
+    "Profile details aligned with Google, Bing, Apple, and Yelp listings",
+    "Monthly profile check — outdated details, edits, ownership disputes",
+    "Monthly report: ChatGPT mentions, website clicks, discovery topics",
   ],
 };
 

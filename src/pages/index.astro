@@ -5,6 +5,7 @@ import Card from "~/components/ui/Card.astro";
 import Button from "~/components/ui/Button.astro";
 import Input from "~/components/ui/Input.astro";
 import PricingCard from "~/components/sections/PricingCard.astro";
+import ChatGPTProfileSpotlight from "~/components/sections/ChatGPTProfileSpotlight.astro";
 import { clientStats, caseStudies, packages } from "~/data/packages";
 import { normalizeCaseStudyHref } from "~/lib/caseStudies";
 
@@ -624,6 +625,9 @@ export const metadata = {
       </div>
     </div>
   </section>
+
+  <!-- CHATGPT BUSINESS PROFILE SPOTLIGHT (separate from GBP) -->
+  <ChatGPTProfileSpotlight tone="subtle" />
 
   <!-- WHY LILOS GROWTH -->
   <section class="bg-secondary py-24">

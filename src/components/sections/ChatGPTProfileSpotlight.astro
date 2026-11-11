@@ -1,0 +1,96 @@
+---
+/**
+ * ChatGPT business profile spotlight — homepage section that sits next to
+ * the GBP spotlight but presents ChatGPT as its own, separate listing.
+ * All copy comes from ~/data/chatgptBusinessProfile.
+ */
+import Button from "~/components/ui/Button.astro";
+import CheckListItem from "~/components/ui/CheckListItem.astro";
+import { Icon } from "astro-icon/components";
+import { CHATGPT_PROFILE_PATH, chatgptProfileSummary } from "~/data/chatgptBusinessProfile";
+import { chatgptProfileManagement } from "~/data/packages";
+
+export interface Props {
+  /** Section background; alternate with neighboring sections. */
+  tone?: "white" | "subtle";
+}
+const { tone = "subtle" } = Astro.props;
+
+const profileFields = ["Website", "Business description", "Category", "Logo and cover photo"];
+const insightRows = ["Mentions", "Website clicks", "Discovery topics"];
+---
+
+<section
+  class:list={[
+    "py-24",
+    tone === "subtle" ? "border-y border-border-subtle bg-background-subtle" : "bg-white",
+  ]}
+  aria-labelledby="chatgpt-profile-spotlight-heading"
+>
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+      <div class="rounded-2xl border border-border-subtle bg-white p-6 shadow-lg md:order-2">
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2 text-sm font-bold text-heading">
+            <Icon name="tabler:message-chatbot" class="h-5 w-5 text-primary" aria-hidden="true" />
+            ChatGPT business profile
+          </span>
+          <span
+            class="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white"
+          >
+            <Icon name="tabler:rosette-discount-check" class="h-3.5 w-3.5" aria-hidden="true" />
+            VERIFIED
+          </span>
+        </div>
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-muted">Profile</p>
+        <ul class="mb-5 space-y-2">
+          {
+            profileFields.map((field) => (
+              <li class="flex items-center justify-between rounded-lg border border-border-subtle bg-background-subtle px-3 py-2 text-sm text-body">
+                {field}
+                <Icon name="tabler:circle-check" class="h-4 w-4 text-primary" aria-hidden="true" />
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-muted">
+          Insights · past 28 days
+        </p>
+        <ul class="grid grid-cols-3 gap-2">
+          {
+            insightRows.map((row) => (
+              <li class="rounded-lg border border-border-subtle bg-background-subtle p-3 text-center text-xs font-semibold text-heading">
+                {row}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:order-1">
+        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
+          {chatgptProfileSummary.eyebrow}
+        </p>
+        <h2
+          id="chatgpt-profile-spotlight-heading"
+          class="mb-5 font-heading text-4xl font-extrabold text-heading"
+        >
+          {chatgptProfileSummary.heading}
+        </h2>
+        <p class="mb-6 text-base leading-relaxed text-body">{chatgptProfileSummary.body}</p>
+        <ul class="mb-8 space-y-2.5 text-sm">
+          {chatgptProfileSummary.points.map((point) => <CheckListItem>{point}</CheckListItem>)}
+        </ul>
+        <p class="mb-6 text-sm text-muted">
+          ${chatgptProfileManagement.price}/mo on its own · included in every GBP + SEO package
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={CHATGPT_PROFILE_PATH} variant="primary" size="lg"
+            >See ChatGPT Profile Service →</Button
+          >
+          <Button href="/contact#book" variant="secondary" size="lg">Book a Call</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
