@@ -1,0 +1,37 @@
+---
+/** "What it handles" — one card per permit job type. */
+import { Icon } from "astro-icon/components";
+import { permitJobTypes } from "~/data/permitPackets";
+---
+
+<section class="bg-white px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="permit-handles-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">What it handles</p>
+      <h2
+        id="permit-handles-title"
+        class="mt-3 font-heading text-3xl font-extrabold text-heading sm:text-4xl"
+      >
+        Four electrical permit types, one review step
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-body">
+        Each job type has its own packet, built from the same walkthrough notes and checked the same
+        way.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {
+        permitJobTypes.map((job) => (
+          <article class="flex h-full flex-col rounded-2xl border border-border-base bg-background-cream p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100">
+              <Icon name={job.icon} class="h-6 w-6 text-primary" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 font-heading text-2xl font-bold text-heading">{job.title}</h3>
+            {job.subtitle && <p class="mt-1 text-sm font-semibold text-muted">{job.subtitle}</p>}
+            <p class="mt-3 text-base leading-relaxed text-body">{job.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

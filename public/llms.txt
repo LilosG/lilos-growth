@@ -10,6 +10,11 @@
 - [Website Design](https://lilosgrowth.com/services/web-design)
 - [AI Search Optimization](https://lilosgrowth.com/services/ai-search-optimization)
 
+## Automations
+
+- [Custom Automations](https://lilosgrowth.com/automations)
+- [Electrical Permit Packet Automation](https://lilosgrowth.com/automations/electrical-permit-packets)
+
 ## Pricing
 
 - [Packages](https://lilosgrowth.com/packages)

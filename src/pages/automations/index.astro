@@ -158,6 +158,14 @@ const serviceSchema = {
               <p class="mt-5 border-t border-border-base pt-4 text-sm leading-relaxed text-muted">
                 {example.detail}
               </p>
+              {"href" in example && (
+                <a
+                  href={example.href}
+                  class="mt-4 inline-flex font-bold text-heading underline decoration-primary underline-offset-4"
+                >
+                  {example.linkText} &rarr;
+                </a>
+              )}
             </Card>
           ))
         }
