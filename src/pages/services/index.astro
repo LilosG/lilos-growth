@@ -4,12 +4,14 @@ import CheckListItem from "~/components/ui/CheckListItem.astro";
 import Card from "~/components/ui/Card.astro";
 import Button from "~/components/ui/Button.astro";
 import { packages } from "~/data/packages";
+import { Icon } from "astro-icon/components";
+import { CHATGPT_PROFILE_PATH, chatgptProfileSummary } from "~/data/chatgptBusinessProfile";
 import { industries } from "~/data/industries";
 import { industryPath } from "~/lib/routes";
 
 export const title = "Local SEO, GBP & Website Services for Businesses | Lilos Growth";
 export const description =
-  "Local SEO, Google Business Profile management, and website design for home services, restaurants, and other local businesses. Explore month-to-month and project pricing.";
+  "Local SEO, Google Business Profile and ChatGPT business profile management, and website design for local businesses. Month-to-month and project pricing.";
 ---
 
 <Layout {title} {description}>
@@ -139,10 +141,10 @@ export const description =
       <div class="mb-14 text-center">
         <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">What We Do</p>
         <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Four services. Stand alone or stack together.
+          Five services. Stand alone or stack together.
         </h2>
       </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <!-- GBP -->
         <Card class="flex flex-col !bg-background-cream">
           <div
@@ -177,6 +179,28 @@ export const description =
             class="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-primary transition hover:text-primary-dark"
           >
             See GBP management &rarr;
+          </a>
+        </Card>
+
+        <!-- ChatGPT business profile -->
+        <Card class="flex flex-col !bg-background-cream">
+          <div
+            class="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-service-gbp-light px-4 py-2 text-xs font-bold uppercase tracking-wider text-service-gbp"
+          >
+            <Icon name="tabler:message-chatbot" class="h-4 w-4" aria-hidden="true" />
+            ChatGPT Business Profile
+          </div>
+          <h3 class="mb-3 font-heading text-xl font-extrabold text-heading">
+            {chatgptProfileSummary.cardTitle}
+          </h3>
+          <p class="mb-6 flex-1 text-sm leading-relaxed text-body">
+            {chatgptProfileSummary.cardBody}
+          </p>
+          <a
+            href={CHATGPT_PROFILE_PATH}
+            class="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-primary transition hover:text-primary-dark"
+          >
+            See ChatGPT profile management &rarr;
           </a>
         </Card>
 
@@ -281,7 +305,7 @@ export const description =
         </Card>
       </div>
       <p class="mt-10 text-center text-base text-body">
-        Need something beyond these four? Browse our <a
+        Need something beyond these five? Browse our <a
           href="/additional-services"
           class="font-semibold text-primary underline underline-offset-4"
           >additional services for local businesses</a

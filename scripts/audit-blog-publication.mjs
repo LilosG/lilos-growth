@@ -4,9 +4,18 @@ import matter from "gray-matter";
 
 const blogDirectory = path.resolve("src/content/blog");
 const redirects = JSON.parse(fs.readFileSync(path.resolve("vercel.json"), "utf8")).redirects;
+// Posts are either flat files (slug.md/.mdx) or folders (slug/index.md/.mdx),
+// matching the content collection's glob loader. Underscore files are templates.
 const files = fs
-  .readdirSync(blogDirectory)
-  .filter((file) => /\.(md|mdx)$/.test(file))
+  .readdirSync(blogDirectory, { withFileTypes: true })
+  .flatMap((entry) => {
+    if (entry.isFile()) return /\.(md|mdx)$/.test(entry.name) ? [entry.name] : [];
+    if (!entry.isDirectory()) return [];
+    return ["index.md", "index.mdx"]
+      .filter((index) => fs.existsSync(path.join(blogDirectory, entry.name, index)))
+      .map((index) => `${entry.name}/${index}`);
+  })
+  .filter((file) => !path.basename(file).startsWith("_"))
   .sort();
 
 const blogRedirects = new Map(
@@ -25,7 +34,7 @@ const normalizeTitle = (title) =>
 const posts = files.map((filename) => {
   const document = matter(fs.readFileSync(path.join(blogDirectory, filename), "utf8"));
   const slug = (typeof document.data.slug === "string" && document.data.slug.trim()) ||
-    filename.replace(/\.(md|mdx)$/, "");
+    filename.replace(/(\/index)?\.(md|mdx)$/, "");
   return {
     filename,
     slug,

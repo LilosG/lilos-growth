@@ -58,5 +58,6 @@ export const commercialServices = [
     href: "/services/google-business-profile-optimization",
     label: "Google Business Profile management",
   },
+  { href: "/services/chatgpt-business-profile", label: "ChatGPT business profile management" },
   { href: "/services/web-design", label: "Website design" },
 ] as const;
