@@ -25,8 +25,10 @@ export const automationExamples = [
     category: "Operations",
     title: "Permit workflow assistance",
     description:
-      "Organize project details, prepare application information, and reduce repetitive data entry for EV charger and construction permitting workflows.",
+      "Turn walkthrough notes into draft permit packets for EV chargers, panel and service upgrades, subpanels and 240 V circuits, set up for each city's checklist.",
     detail: "Human review and jurisdiction-specific submission remain essential.",
+    href: "/automations/electrical-permit-packets",
+    linkText: "See electrical permit packets",
   },
   {
     number: "04",

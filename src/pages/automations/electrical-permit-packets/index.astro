@@ -1,0 +1,147 @@
+---
+import Layout from "~/layouts/PageLayout.astro";
+import Button from "~/components/ui/Button.astro";
+import PermitJobTypes from "~/components/automations/permit-packets/PermitJobTypes.astro";
+import PermitProcess from "~/components/automations/permit-packets/PermitProcess.astro";
+import PermitSamplePackets from "~/components/automations/permit-packets/PermitSamplePackets.astro";
+import PermitSavingsCalculator from "~/components/automations/permit-packets/PermitSavingsCalculator.astro";
+import PermitPackages from "~/components/automations/permit-packets/PermitPackages.astro";
+import { business } from "~/data/business";
+import {
+  PERMIT_PACKETS_URL,
+  permitDisclaimer,
+  permitJobTypes,
+  permitPacketsMeta,
+} from "~/data/permitPackets";
+
+const { title, description, eyebrow, h1, intro, founder } = permitPacketsMeta;
+const emailHref = `mailto:${business.email}?subject=${encodeURIComponent(
+  "Permit packet for one of my jobs"
+)}`;
+---
+
+<Layout
+  {title}
+  {description}
+  ignoreTitleTemplate
+  breadcrumbs={[
+    { name: "Home", item: "https://lilosgrowth.com/" },
+    { name: "Custom Automations", item: "https://lilosgrowth.com/automations" },
+    { name: "Electrical Permit Packets", item: PERMIT_PACKETS_URL },
+  ]}
+  schema={[
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${PERMIT_PACKETS_URL}#service`,
+      name: "Electrical Permit Packet Automation",
+      serviceType: "Electrical permit packet automation",
+      description,
+      provider: { "@id": "https://lilosgrowth.com/#org" },
+      areaServed: { "@type": "Country", name: "United States" },
+      audience: { "@type": "BusinessAudience", audienceType: "Electrical contractors" },
+      url: PERMIT_PACKETS_URL,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Permit packet job types",
+        itemListElement: permitJobTypes.map((job) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `${job.title} permit packet` },
+        })),
+      },
+    },
+  ]}
+>
+  <!-- HERO -->
+  <section
+    class="relative overflow-hidden bg-secondary px-4 py-20 text-white sm:px-6 sm:py-24"
+    aria-labelledby="permit-title"
+  >
+    <div class="relative mx-auto max-w-6xl">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-primary">{eyebrow}</p>
+        <h1
+          id="permit-title"
+          class="mt-4 font-heading text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
+        >
+          {h1}
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-white/85">{intro}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button
+            href="#permit-savings"
+            variant="primary"
+            size="lg"
+            data-evt="cta_permit_hero_calc"
+          >
+            See What Permits Cost You Now
+          </Button>
+          <Button href="#sample-packets" variant="outline-white" size="lg">
+            View Sample Packets
+          </Button>
+        </div>
+        <p
+          class="mt-10 max-w-xl border-t border-white/20 pt-5 text-base leading-relaxed text-white/80"
+        >
+          {founder}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <PermitJobTypes />
+  <PermitProcess />
+  <PermitSamplePackets />
+  <PermitSavingsCalculator />
+  <PermitPackages />
+
+  <!-- CONTACT -->
+  <section
+    id="permit-contact"
+    class="scroll-mt-24 bg-secondary px-4 py-16 text-white sm:px-6 sm:py-20"
+    aria-labelledby="permit-contact-title"
+  >
+    <div class="mx-auto max-w-6xl">
+      <div class="max-w-3xl">
+        <h2
+          id="permit-contact-title"
+          class="font-heading text-3xl font-extrabold text-white sm:text-4xl"
+        >
+          See it on one of your own jobs
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-white/85">
+          Send me a recent job (an EV charger, a panel upgrade, a subpanel or a hot tub) and I'll
+          show you what the packet would look like.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={emailHref} variant="primary" size="lg" data-evt="cta_permit_email_job">
+            Email Me a Recent Job
+          </Button>
+          <Button
+            href="/contact#book"
+            variant="outline-white"
+            size="lg"
+            data-evt="cta_permit_book_call"
+          >
+            Book a Call
+          </Button>
+        </div>
+        <p class="mt-10 text-sm text-white/70">{permitDisclaimer}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="bg-white px-4 py-12 sm:px-6" aria-label="Related">
+    <div class="mx-auto max-w-6xl text-base text-body">
+      Looking for other workflows? See all <a
+        href="/automations"
+        class="font-semibold text-primary underline underline-offset-4">custom automations</a
+      >, or our <a
+        href="/industries/electricians"
+        class="font-semibold text-primary underline underline-offset-4"
+        >local SEO for electricians</a
+      >.
+    </div>
+  </section>
+</Layout>

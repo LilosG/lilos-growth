@@ -1,0 +1,116 @@
+---
+/**
+ * "How it works" — the five steps from walkthrough to submission, plus a job
+ * type picker that shows what a packet can include. The picker stays in sync
+ * with the sample-packet tabs through the `permit-type:change` event.
+ */
+import { permitJobTypes, permitSteps } from "~/data/permitPackets";
+
+const first = permitJobTypes[0].key;
+---
+
+<section
+  class="border-y border-border-base bg-background-blue px-4 py-16 sm:px-6 sm:py-20"
+  aria-labelledby="permit-how-title"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">How it works</p>
+      <h2
+        id="permit-how-title"
+        class="mt-3 font-heading text-3xl font-extrabold text-heading sm:text-4xl"
+      >
+        From the driveway to the permit office
+      </h2>
+    </div>
+
+    <ol class="mt-10 grid gap-8 md:grid-cols-5 md:gap-5">
+      {
+        permitSteps.map((step) => (
+          <li class="relative border-l-2 border-border-strong pl-6 md:border-l-0 md:border-t-2 md:pl-0 md:pt-6">
+            <span
+              class:list={[
+                "absolute -left-[9px] top-0 h-4 w-4 rounded-full border-2 md:-top-[9px] md:left-0",
+                step.owner === "you"
+                  ? "border-primary bg-primary"
+                  : "border-secondary bg-background-blue",
+              ]}
+              aria-hidden="true"
+            />
+            <span
+              class:list={[
+                "text-xs font-bold uppercase tracking-widest",
+                step.owner === "you" ? "text-primary" : "text-muted",
+              ]}
+            >
+              {step.tag}
+            </span>
+            <h3 class="mt-2 font-heading text-xl font-bold text-heading">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-body">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-12 rounded-2xl border border-border-base bg-white p-6 sm:p-8">
+      <h3 class="font-heading text-lg font-bold text-heading">
+        What a packet can include, based on your city's checklist
+      </h3>
+      <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Job type" data-permit-picker>
+        {
+          permitJobTypes.map((job) => (
+            <button
+              type="button"
+              data-permit-type={job.key}
+              aria-pressed={job.key === first ? "true" : "false"}
+              class="min-h-11 rounded-full border-2 border-secondary px-5 py-2 font-heading text-sm font-semibold text-secondary transition-colors hover:bg-background-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-secondary aria-pressed:text-white"
+            >
+              {job.shortLabel}
+            </button>
+          ))
+        }
+      </div>
+      {
+        permitJobTypes.map((job) => (
+          <ul
+            class="mt-5 flex flex-wrap gap-2 [&[hidden]]:hidden"
+            data-permit-includes={job.key}
+            hidden={job.key !== first}
+          >
+            {job.includes.map((item) => (
+              <li class="rounded-lg bg-primary-50 px-3 py-1.5 text-sm font-medium text-heading ring-1 ring-primary-100">
+                {item}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  function showIncludes(type: string) {
+    document.querySelectorAll<HTMLButtonElement>("[data-permit-picker] button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.permitType === type));
+    });
+    document.querySelectorAll<HTMLElement>("[data-permit-includes]").forEach((list) => {
+      list.hidden = list.dataset.permitIncludes !== type;
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-permit-picker] button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.permitType;
+      if (!type) return;
+      document.dispatchEvent(
+        new CustomEvent("permit-type:change", { detail: { type, source: "picker" } })
+      );
+    });
+  });
+
+  document.addEventListener("permit-type:change", (event) => {
+    const { type } = (event as CustomEvent<{ type: string }>).detail;
+    showIncludes(type);
+  });
+</script>

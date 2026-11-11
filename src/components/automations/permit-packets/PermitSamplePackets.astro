@@ -1,0 +1,237 @@
+---
+/**
+ * Sample packets — accessible tabs per job type, page thumbnails that open a
+ * full-size view, and a PDF download per sample. Images live in src/assets so
+ * Astro optimizes them to WebP at build time (no runtime image service).
+ * Supports ?type=<job-type> deep links, and syncs with the process picker via
+ * the `permit-type:change` event.
+ */
+import type { ImageMetadata } from "astro";
+import { Image, getImage } from "astro:assets";
+import { permitJobTypes, samplePdfHref } from "~/data/permitPackets";
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/permit-packets/*/*.jpg",
+  { eager: true }
+);
+const asset = (type: string, name: string): ImageMetadata => {
+  const file = files[`/src/assets/images/permit-packets/${type}/${name}.jpg`];
+  if (!file) throw new Error(`Missing permit sample image: ${type}/${name}.jpg`);
+  return file.default;
+};
+
+const samples = await Promise.all(
+  permitJobTypes.map(async (job) => ({
+    ...job,
+    pages: await Promise.all(
+      job.sample.pages.map(async (page) => {
+        const full = await getImage({
+          src: asset(job.key, `page-${page.page}`),
+          format: "webp",
+          width: 1700,
+          quality: 80,
+        });
+        return { ...page, thumb: asset(job.key, `thumb-${page.page}`), fullSrc: full.src };
+      })
+    ),
+  }))
+);
+const first = samples[0].key;
+---
+
+<section
+  id="sample-packets"
+  class="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20"
+  aria-labelledby="permit-sample-title"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">Sample packets</p>
+      <h2
+        id="permit-sample-title"
+        class="mt-3 font-heading text-3xl font-extrabold text-heading sm:text-4xl"
+      >
+        What a finished draft permit packet looks like
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-body">
+        Each sample is a made-up job drawn on the real aerial photo of an Oro Valley, Arizona home,
+        with the address and parcel number hidden. Pick a job type to see its pages.
+      </p>
+    </div>
+
+    <div
+      class="mt-8 grid grid-cols-2 gap-2 md:grid-cols-4"
+      role="tablist"
+      aria-label="Sample packet job type"
+      data-permit-tabs
+    >
+      {
+        samples.map((job) => (
+          <button
+            type="button"
+            role="tab"
+            id={`permit-tab-${job.key}`}
+            aria-controls={`permit-panel-${job.key}`}
+            aria-selected={job.key === first ? "true" : "false"}
+            tabindex={job.key === first ? 0 : -1}
+            data-permit-type={job.key}
+            class="min-h-11 rounded-xl border-2 border-border-base bg-white px-4 py-2.5 font-heading text-sm font-semibold text-heading transition-colors hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-selected:border-secondary aria-selected:bg-secondary aria-selected:text-white"
+          >
+            {job.title}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      samples.map((job) => (
+        <div
+          role="tabpanel"
+          id={`permit-panel-${job.key}`}
+          aria-labelledby={`permit-tab-${job.key}`}
+          hidden={job.key !== first}
+          class="mt-6"
+        >
+          <p class="max-w-3xl text-base leading-relaxed text-body">{job.sample.about}</p>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            {job.pages.map((page) => (
+              <figure>
+                <a
+                  href={page.fullSrc}
+                  data-permit-zoom
+                  aria-label={`Enlarge: ${page.caption}`}
+                  class="block overflow-hidden rounded-xl border border-border-base bg-white shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <Image
+                    src={page.thumb}
+                    alt={page.alt}
+                    widths={[425, 850]}
+                    sizes="(min-width: 1152px) 552px, (min-width: 640px) 50vw, 100vw"
+                    format="webp"
+                    quality={80}
+                    loading="lazy"
+                    class="h-auto w-full"
+                  />
+                </a>
+                <figcaption class="mt-2 text-sm text-muted">{page.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href={samplePdfHref(job.key)}
+              download
+              data-evt={`download_permit_sample_${job.key}`}
+              aria-label={`Download the full sample permit packet (PDF, ${job.sample.pdfPages} pages), ${job.title}`}
+              class="inline-flex min-h-11 items-center rounded-full border-2 border-primary px-6 py-2.5 font-heading text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Download the full sample packet (PDF, {job.sample.pdfPages} pages)
+            </a>
+            <span class="text-sm text-muted">Click any page to enlarge it.</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <dialog
+    data-permit-viewer
+    aria-label="Enlarged sample page"
+    class="m-auto max-h-[92vh] w-[min(92vw,900px)] overflow-auto rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-black/75"
+  >
+    <div class="sticky top-0 flex justify-end bg-white/95 p-3">
+      <button
+        type="button"
+        data-permit-viewer-close
+        class="min-h-11 rounded-full bg-secondary px-5 font-heading text-sm font-semibold text-white hover:bg-secondary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        Close
+      </button>
+    </div>
+    <img data-permit-viewer-image alt="" class="h-auto w-full" />
+  </dialog>
+</section>
+
+<script>
+  const TYPES = ["ev-charger", "service-upgrade", "subpanel", "appliance-circuit"];
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-permit-tabs] [role=tab]")
+  );
+
+  function selectTab(type: string, focus: boolean) {
+    tabs.forEach((tab) => {
+      const on = tab.dataset.permitType === type;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+      if (panel) panel.hidden = !on;
+      if (on && focus) tab.focus();
+    });
+  }
+
+  function remember(type: string) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("type", type);
+      window.history.replaceState(null, "", url);
+    } catch {
+      /* the page works without it */
+    }
+  }
+
+  function broadcast(type: string, source: string) {
+    document.dispatchEvent(new CustomEvent("permit-type:change", { detail: { type, source } }));
+  }
+
+  document.addEventListener("permit-type:change", (event) => {
+    const { type, source } = (event as CustomEvent<{ type: string; source: string }>).detail;
+    selectTab(type, source === "keyboard");
+    if (source !== "init") remember(type);
+  });
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => broadcast(tab.dataset.permitType ?? TYPES[0], "tab"));
+    tab.addEventListener("keydown", (event) => {
+      let next: number | null = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+        next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      broadcast(tabs[next].dataset.permitType ?? TYPES[0], "keyboard");
+    });
+  });
+
+  try {
+    const wanted = new URLSearchParams(window.location.search).get("type");
+    if (wanted && TYPES.includes(wanted)) broadcast(wanted, "init");
+  } catch {
+    /* default tab */
+  }
+
+  // Full-size page viewer
+  const viewer = document.querySelector<HTMLDialogElement>("[data-permit-viewer]");
+  const viewerImage = document.querySelector<HTMLImageElement>("[data-permit-viewer-image]");
+  let opener: HTMLElement | null = null;
+  if (viewer && viewerImage) {
+    document.querySelectorAll<HTMLAnchorElement>("[data-permit-zoom]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        opener = link;
+        viewerImage.src = link.getAttribute("href") ?? "";
+        viewerImage.alt = link.querySelector("img")?.alt ?? "";
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    });
+    document
+      .querySelector("[data-permit-viewer-close]")
+      ?.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", () => opener?.focus());
+  }
+</script>

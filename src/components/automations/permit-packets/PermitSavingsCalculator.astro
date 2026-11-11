@@ -1,0 +1,263 @@
+---
+/**
+ * "See what permits cost you now" — compares today's permit cost (in-house
+ * hours or an outside service fee) against review time with the system.
+ * Defaults and job rows come from ~/data/permitPackets.
+ */
+import { permitCalculatorDefaults, permitCalculatorJobs } from "~/data/permitPackets";
+
+const inputClass =
+  "mt-1.5 block min-h-11 w-full rounded-lg border border-border-base bg-white px-3 py-2 text-base text-heading focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-100";
+const labelClass = "block text-sm font-medium text-body";
+---
+
+<section
+  id="permit-savings"
+  class="scroll-mt-24 border-y border-border-base bg-background-cream px-4 py-16 sm:px-6 sm:py-20"
+  aria-labelledby="permit-savings-title"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl">
+      <p class="text-sm font-bold uppercase tracking-widest text-primary">What it's worth to you</p>
+      <h2
+        id="permit-savings-title"
+        class="mt-3 font-heading text-3xl font-extrabold text-heading sm:text-4xl"
+      >
+        See what electrical permits cost you now
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-body">
+        Someone is paying for this work today, whether it's your own hours, your office staff or an
+        outside permit service. Enter how many of each job you do, and change the numbers to match
+        your shop.
+      </p>
+    </div>
+
+    <div
+      class="mt-10 grid overflow-hidden rounded-2xl border border-border-base bg-white shadow-sm lg:grid-cols-2"
+    >
+      <form class="space-y-6 p-6 sm:p-8" data-permit-calc novalidate>
+        <div>
+          <span class={labelClass} id="permit-who-label">Who handles permits now?</span>
+          <div class="mt-2 grid grid-cols-2 gap-2" role="group" aria-labelledby="permit-who-label">
+            {
+              [
+                { mode: "house", label: "Someone in-house", pressed: "true" as const },
+                { mode: "service", label: "Outside service", pressed: "false" as const },
+              ].map((option) => (
+                <button
+                  type="button"
+                  data-permit-mode={option.mode}
+                  aria-pressed={option.pressed}
+                  class="min-h-11 rounded-lg border-2 border-secondary px-3 py-2 font-heading text-sm font-semibold text-secondary transition-colors hover:bg-background-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-secondary aria-pressed:text-white"
+                >
+                  {option.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        {
+          permitCalculatorJobs.map((job) => (
+            <fieldset class="border-t border-border-base pt-5">
+              <legend class="font-heading text-lg font-bold text-heading">{job.label}</legend>
+              <div class="mt-2 grid grid-cols-2 gap-4">
+                <div>
+                  <label for={`permits-${job.key}`} class={labelClass}>
+                    Permits per month
+                  </label>
+                  <input
+                    id={`permits-${job.key}`}
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="1"
+                    value={job.permits}
+                    class={inputClass}
+                  />
+                </div>
+                <div data-permit-hours-field>
+                  <label for={`hours-${job.key}`} class={labelClass}>
+                    Hours per permit today
+                  </label>
+                  <input
+                    id={`hours-${job.key}`}
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="0.25"
+                    value={job.hours}
+                    class={inputClass}
+                  />
+                </div>
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <div class="grid gap-4 border-t border-border-base pt-5 sm:grid-cols-2">
+          <div data-permit-fee-field hidden>
+            <label for="permit-fee" class={labelClass}>Service fee per permit ($)</label>
+            <input
+              id="permit-fee"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="10"
+              value={permitCalculatorDefaults.serviceFee}
+              class={inputClass}
+            />
+          </div>
+          <div>
+            <label for="permit-review" class={labelClass}>Hours per permit with the system</label>
+            <input
+              id="permit-review"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.25"
+              value={permitCalculatorDefaults.reviewHours}
+              class={inputClass}
+            />
+          </div>
+          <div>
+            <label for="permit-rate" class={labelClass}>Hourly cost of whoever does it ($)</label>
+            <input
+              id="permit-rate"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="5"
+              value={permitCalculatorDefaults.hourlyRate}
+              class={inputClass}
+            />
+          </div>
+        </div>
+      </form>
+
+      <div class="bg-secondary p-6 text-white sm:p-8" aria-live="polite">
+        <p class="text-sm font-bold uppercase tracking-widest text-primary">
+          Estimated monthly savings
+        </p>
+        <p
+          class="mt-2 font-heading text-5xl font-extrabold text-white sm:text-6xl"
+          data-permit-out="month"
+        >
+          $0
+        </p>
+        <p class="mt-8 text-xs font-bold uppercase tracking-widest text-white/70">
+          By job type, per month
+        </p>
+        <dl class="mt-2 divide-y divide-white/15">
+          {
+            permitCalculatorJobs.map((job) => (
+              <div class="flex justify-between gap-4 py-2.5 text-sm">
+                <dt class="text-white/80">{job.label}</dt>
+                <dd class="font-semibold" data-permit-out={job.key}>
+                  $0
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <dl class="mt-6 divide-y divide-white/15 border-t border-white/30">
+          <div class="flex justify-between gap-4 py-2.5 text-sm">
+            <dt class="text-white/80">Cost per permit with the system</dt>
+            <dd class="font-semibold" data-permit-out="with">$0</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5 text-sm">
+            <dt class="text-white/80">Hours back each month</dt>
+            <dd class="font-semibold" data-permit-out="hours">0</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5 text-sm">
+            <dt class="text-white/80">Estimated yearly savings</dt>
+            <dd class="font-semibold" data-permit-out="year">$0</dd>
+          </div>
+        </dl>
+        <p
+          class="mt-6 font-heading text-xl font-bold leading-snug text-white"
+          data-permit-out="line"
+        >
+        </p>
+      </div>
+    </div>
+    <p class="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
+      These starting numbers are examples, and the savings don't include what the system costs. Time
+      with the system is an estimate until it's tested on your own past jobs.
+    </p>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-permit-calc]");
+  if (form) {
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+    const KEYS = ["ev", "service", "subpanel", "circuit"];
+    let mode: "house" | "service" = "house";
+
+    const num = (id: string) => {
+      const value = parseFloat(
+        (document.getElementById(id) as HTMLInputElement | null)?.value ?? ""
+      );
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    };
+    const out = (key: string, text: string) => {
+      const el = document.querySelector(`[data-permit-out="${key}"]`);
+      if (el) el.textContent = text;
+    };
+
+    const update = () => {
+      const review = num("permit-review");
+      const rate = num("permit-rate");
+      const fee = num("permit-fee");
+      const withSystem = review * rate;
+      let monthly = 0;
+      let hoursBack = 0;
+      KEYS.forEach((key) => {
+        const permits = num(`permits-${key}`);
+        const today = mode === "house" ? num(`hours-${key}`) * rate : fee;
+        const saved = Math.max((today - withSystem) * permits, 0);
+        monthly += saved;
+        if (mode === "house") hoursBack += Math.max((num(`hours-${key}`) - review) * permits, 0);
+        out(key, money.format(saved));
+      });
+      const hours = Math.round(hoursBack * 10) / 10;
+      out("with", money.format(withSystem));
+      out("month", money.format(monthly));
+      out("year", money.format(monthly * 12));
+      out("hours", mode === "house" ? String(hours) : "Not applicable");
+      out(
+        "line",
+        mode === "house"
+          ? `That's ${hours} hours a month your team can spend on paid work.`
+          : `That's ${money.format(monthly * 12)} a year that stays in your business.`
+      );
+    };
+
+    const setMode = (next: "house" | "service") => {
+      mode = next;
+      form.querySelectorAll<HTMLButtonElement>("[data-permit-mode]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.permitMode === next));
+      });
+      const feeField = form.querySelector<HTMLElement>("[data-permit-fee-field]");
+      if (feeField) feeField.hidden = next !== "service";
+      form.querySelectorAll<HTMLElement>("[data-permit-hours-field]").forEach((field) => {
+        field.hidden = next !== "house";
+      });
+      update();
+    };
+
+    form.querySelectorAll<HTMLButtonElement>("[data-permit-mode]").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        setMode(btn.dataset.permitMode === "service" ? "service" : "house")
+      );
+    });
+    form.addEventListener("input", update);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    setMode("house");
+  }
+</script>
