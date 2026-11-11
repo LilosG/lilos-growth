@@ -39,6 +39,7 @@ describe("curated commercial internal linking", () => {
     expect(commercialServices.map((item) => item.href)).toEqual([
       "/services/local-seo",
       "/services/google-business-profile-optimization",
+      "/services/chatgpt-business-profile",
       "/services/web-design",
     ]);
   });
