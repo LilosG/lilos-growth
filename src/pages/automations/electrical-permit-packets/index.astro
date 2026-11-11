@@ -12,6 +12,7 @@ import {
   permitDisclaimer,
   permitJobTypes,
   permitPacketsMeta,
+  permitReadingList,
 } from "~/data/permitPackets";
 
 const { title, description, eyebrow, h1, intro, founder } = permitPacketsMeta;
@@ -131,17 +132,36 @@ const emailHref = `mailto:${business.email}?subject=${encodeURIComponent(
     </div>
   </section>
 
-  <!-- RELATED -->
-  <section class="bg-white px-4 py-12 sm:px-6" aria-label="Related">
-    <div class="mx-auto max-w-6xl text-base text-body">
-      Looking for other workflows? See all <a
-        href="/automations"
-        class="font-semibold text-primary underline underline-offset-4">custom automations</a
-      >, or our <a
-        href="/industries/electricians"
-        class="font-semibold text-primary underline underline-offset-4"
-        >local SEO for electricians</a
-      >.
+  <!-- GUIDES + RELATED -->
+  <section class="bg-white px-4 py-14 sm:px-6" aria-labelledby="permit-guides-title">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="permit-guides-title" class="font-heading text-2xl font-extrabold text-heading">
+        Electrical permit guides
+      </h2>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        {
+          permitReadingList.map((post) => (
+            <li>
+              <a
+                href={post.href}
+                class="inline-flex rounded-md py-1 font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                {post.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-base text-body">
+        Looking for other workflows? See all <a
+          href="/automations"
+          class="font-semibold text-primary underline underline-offset-4">custom automations</a
+        >, or our <a
+          href="/industries/electricians"
+          class="font-semibold text-primary underline underline-offset-4"
+          >local SEO for electricians</a
+        >.
+      </p>
     </div>
   </section>
 </Layout>
