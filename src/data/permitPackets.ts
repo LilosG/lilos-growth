@@ -333,5 +333,25 @@ export const permitPromises = [
   },
 ];
 
+/** Guides linked from the permit page; each one links back here. */
+export const permitReadingList = [
+  {
+    href: "/blog/ev-charger-permit-checklist-electricians",
+    title: "EV Charger Permit Checklist for Electricians",
+  },
+  {
+    href: "/blog/how-to-automate-electrical-permit-paperwork",
+    title: "How to Automate Electrical Permit Paperwork",
+  },
+  {
+    href: "/blog/permit-expediter-vs-permit-automation-electricians",
+    title: "Permit Expediter vs. Permit Automation for Electricians",
+  },
+  {
+    href: "/blog/top-automations-for-electrical-contractors",
+    title: "Top 5 Automations for Electrical Contractors",
+  },
+];
+
 export const permitDisclaimer =
   "Packets are drafts for a licensed electrician's review. Permit approval is up to your city.";
