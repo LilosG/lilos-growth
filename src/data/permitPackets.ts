@@ -351,6 +351,14 @@ export const permitReadingList = [
     href: "/blog/top-automations-for-electrical-contractors",
     title: "Top 5 Automations for Electrical Contractors",
   },
+  {
+    href: "/blog/electrical-permit-packet-generator",
+    title: "Electrical Permit Packet Generator Explained",
+  },
+  {
+    href: "/blog/hand-drawn-permit-plans-vs-packet-generator",
+    title: "Hand-Drawn Permit Plans vs. Packet Generator",
+  },
 ];
 
 export const permitDisclaimer =

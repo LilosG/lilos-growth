@@ -48,6 +48,50 @@ const imageAlt =
 
 const tags: string[] = entry.data.tags ?? [];
 const faqs: { question: string; answer: string }[] = entry.data.faqs ?? entry.data.faq ?? [];
+const itemList = entry.data.itemList ?? [];
+const howTo = entry.data.howTo;
+const mentions = entry.data.mentions ?? [];
+const CATEGORY_CTAS: Record<
+  string,
+  {
+    midTitle: string;
+    midBody: string;
+    midLabel: string;
+    midHref: string;
+    globalTitle: string;
+    globalBody: string;
+    primaryLabel: string;
+    primaryHref: string;
+    primaryEvt: string;
+  }
+> = {
+  Automations: {
+    midTitle: "Want permit packets built around your cities and job types?",
+    midBody:
+      "Lilos Growth builds automations for local service businesses, including permit packet automation for electrical contractors.",
+    midLabel: "See the Permit Automation →",
+    midHref: "/automations/electrical-permit-packets",
+    globalTitle: "Ready to automate the paperwork that slows you down?",
+    globalBody:
+      "Tell us what is eating your team's time and we will look at whether an automation fits.",
+    primaryLabel: "Explore Permit Automation",
+    primaryHref: "/automations/electrical-permit-packets",
+    primaryEvt: "cta_blog_automation",
+  },
+};
+const cta = (category && CATEGORY_CTAS[category]) ?? {
+  midTitle: "Ready to rank higher and get more calls?",
+  midBody:
+    "We build Local SEO systems for home service businesses — no contracts, transparent reporting.",
+  midLabel: "Book a Free Audit →",
+  midHref: "/contact#book",
+  globalTitle: "Ready to turn this into real leads?",
+  globalBody:
+    "Put these principles into action with a Local SEO plan built for your business, customers, and market.",
+  primaryLabel: "Explore Local SEO Services",
+  primaryHref: "/services/local-seo",
+  primaryEvt: "cta_blog_local_seo",
+};
 const CATEGORY_MONEY_PAGES: Record<string, { label: string; href: string }[]> = {
   "Local SEO": [
     { label: "Local SEO Services", href: "/services/local-seo" },
@@ -139,6 +183,12 @@ const relatedPosts = posts
           datePublished: date?.toISOString(),
           dateModified: modifiedDate?.toISOString(),
           image: image ? new URL(image, "https://lilosgrowth.com").href : undefined,
+          articleSection: category,
+          keywords: tags.length > 0 ? tags.join(", ") : undefined,
+          mentions:
+            mentions.length > 0
+              ? mentions.map((m) => ({ "@type": m.type, name: m.name, url: m.url }))
+              : undefined,
           author: { "@type": "Organization", name: "Lilos Growth", url: "https://lilosgrowth.com" },
           publisher: {
             "@type": "Organization",
@@ -158,6 +208,35 @@ const relatedPosts = posts
                   "@type": "Question",
                   name: f.question,
                   acceptedAnswer: { "@type": "Answer", text: f.answer },
+                })),
+              },
+            ]
+          : []),
+        ...(itemList.length > 0
+          ? [
+              {
+                "@type": "ItemList",
+                name: title,
+                itemListElement: itemList.map((item, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: item.name,
+                  url: item.url,
+                })),
+              },
+            ]
+          : []),
+        ...(howTo
+          ? [
+              {
+                "@type": "HowTo",
+                name: howTo.name,
+                description: howTo.description,
+                step: howTo.steps.map((step, index) => ({
+                  "@type": "HowToStep",
+                  position: index + 1,
+                  name: step.name,
+                  text: step.text,
                 })),
               },
             ]
@@ -227,17 +306,14 @@ const relatedPosts = posts
 
         <!-- Mid-article CTA -->
         <div class="not-prose border-primary/20 mt-8 rounded-2xl border bg-[#fff4ee] px-6 py-5">
-          <p class="text-sm font-semibold text-heading">Ready to rank higher and get more calls?</p>
-          <p class="mt-1 text-sm text-body">
-            We build Local SEO systems for home service businesses — no contracts, transparent
-            reporting.
-          </p>
+          <p class="text-sm font-semibold text-heading">{cta.midTitle}</p>
+          <p class="mt-1 text-sm text-body">{cta.midBody}</p>
           <a
-            href="/contact#book"
+            href={cta.midHref}
             class="mt-3 inline-flex items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow transition hover:bg-primary-dark"
             data-evt="cta_blog_mid_article"
           >
-            Book a Free Audit →
+            {cta.midLabel}
           </a>
         </div>
       </div>
@@ -304,19 +380,16 @@ const relatedPosts = posts
         class="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/5 px-6 py-8 shadow-xl md:px-10"
       >
         <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">
-          Ready to turn this into real leads?
+          {cta.globalTitle}
         </h2>
-        <p class="mt-3 text-sm text-white/80 md:text-base">
-          Put these principles into action with a Local SEO plan built for your business, customers,
-          and market.
-        </p>
+        <p class="mt-3 text-sm text-white/80 md:text-base">{cta.globalBody}</p>
         <div class="mt-5 flex flex-wrap gap-3">
           <a
-            href="/services/local-seo"
+            href={cta.primaryHref}
             class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow transition hover:bg-primary-dark"
-            data-evt="cta_blog_local_seo"
+            data-evt={cta.primaryEvt}
           >
-            Explore Local SEO Services
+            {cta.primaryLabel}
           </a>
           <a
             href="/contact#book"

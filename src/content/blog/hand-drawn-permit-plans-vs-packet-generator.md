@@ -8,7 +8,7 @@ tags: ["electrical-permits", "permit-packets", "site-plan", "automation", "elect
 date: "2026-11-25"
 datePublished: "2026-11-25"
 draft: false
-image: "/images/blog/hand-drawn-permit-plans-vs-packet-generator/hero.svg"
+image: "/images/blog/hand-drawn-permit-plans-vs-packet-generator/hero.png"
 imageAlt: "Comparison of hand-drawn electrical permit plans, a drafter, an electrician and an automated permit packet generator"
 faqs:
   - question: "Can I draw my own electrical permit plans?"
@@ -23,6 +23,32 @@ faqs:
     answer: "It does not replace a licensed electrician where your city requires one, an engineer's stamp where one is required, or the city's own review. The city decides whether to issue the permit, and the applicant is responsible for confirming requirements and submitting."
   - question: "Do permit packet generators change how long the city takes?"
     answer: "No. City review time and permit fees are separate from the time it takes to prepare the documents. Mountain View, for example, lists a typical wait of seven business days for an EV charger permit. A complete, consistent packet can reduce correction rounds, which is where preventable delays come from."
+howTo:
+  name: "How to hand-draw an electrical permit packet"
+  description: "Nine steps for preparing residential electrical permit drawings yourself."
+  steps:
+    - name: "Read the city's checklist first"
+      text: "Find the EV charger, panel or subpanel handout on your building department's site and list every item it asks for."
+    - name: "Confirm who may pull the permit"
+      text: "Some cities allow owner-prepared permits for an owner-occupied home. Others require a licensed electrician."
+    - name: "Get the lot facts"
+      text: "Pull property lines and dimensions from county assessor or GIS records, and measure the house, panel and run location yourself."
+    - name: "Pick a standard scale"
+      text: "Draw on the paper size your city accepts, keep dimensions consistent and label everything, including the proposed work."
+    - name: "Draw the site plan"
+      text: "Show the house, lot lines, panel, new equipment and wire route, with distances to property lines where the city asks for them."
+    - name: "Build the single-line diagram"
+      text: "Include service size, breaker size, conductor size and type, number of conductors, conduit and the equipment, matched to the spec sheet."
+    - name: "Fill out the load calculation worksheet"
+      text: "Use the form your city specifies and include the new load the way that form expects."
+    - name: "Check every number against every sheet"
+      text: "The diagram, load calculation, panel schedule and application must agree."
+    - name: "Attach cut sheets and submit"
+      text: "Highlight the model on the spec sheet and submit through the city's portal."
+mentions:
+  - type: "SoftwareApplication"
+    name: "Permit Packets"
+    url: "https://myelectricalpermit.com/"
 ---
 
 > **TL;DR:** You have five realistic ways to get the drawings and calculations an electrical permit needs: draw them by hand, hire a freelance drafter, hire a CAD drafter or engineer, buy a site-plan-only service, or use an automated permit packet generator. Hand-drawing costs the least cash and the most time and risk. Drafters and engineers cost more and handle unusual work. A generator such as Permit Packets covers standard residential jobs in minutes. None of them changes how long the city takes.
@@ -46,6 +72,10 @@ Whichever route you take, you need these five documents:
 5. **Cut sheets:** manufacturer data for the equipment
 
 For a closer look at the contractor view, see our [EV charger permit checklist for electricians](/blog/ev-charger-permit-checklist-electricians).
+
+## Can you draw your own electrical permit plans?
+
+Often yes. Many cities let a homeowner prepare plans and pull the permit for an owner-occupied home, and the plans must meet the city's published standards for scale, dimensions and required details. Whether you may pull the permit at all depends on your city and the job, so confirm both with your building department before you start.
 
 ## The five ways to get permit drawings
 
@@ -145,6 +175,8 @@ If you hire an electrician for an EV charger or panel upgrade, they will often p
 
 You can still use a generator in that situation. The [Panel Capacity Report](https://myelectricalpermit.com/for/homeowners-hiring-an-electrician/) lets a homeowner check whether the panel can carry a new load before collecting quotes. Electricians can use the same tool to [hand off permit paperwork](https://myelectricalpermit.com/for/electricians/) on every job. If you run an electrical company, our guide to [permit expediters vs. permit automation](/blog/permit-expediter-vs-permit-automation-electricians) compares the business case.
 
+> **See your own packet before you decide:** [Preview a permit packet free](https://myelectricalpermit.com/start/) for your address, then compare it with the other options above.
+
 ## Head to head
 
 | | Hand-drawn | Freelance drafter | CAD drafter or engineer | Site-plan-only | Packet generator |
@@ -222,4 +254,4 @@ If you run an electrical company and want this built around your own service are
 
 ---
 
-**Sources:** [City of Sacramento: Electric vehicle permit guide](https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CityofSac_ElectricVehiclePermitGuide.pdf) · [City of Brea: Residential EV charger checklist](https://www.cityofbrea.gov/1782/EV-Charger-Checklist---Residential) · [Herriman City: Car charger application requirements](https://herriman.gov/uploads/files/3393/Car-Charger-Application-Requirements-PACKET.pdf) · [City of Mountain View: Electric vehicle chargers](https://developmentpermits.mountainview.gov/residential/electric-vehicle-charger) · [City of Seattle: Site plan guidelines](https://www.seattle.gov/DPD/Publications/CAM/cam103A.pdf) · [Pierce County: Site plan resources](https://www.piercecountywa.gov/7075/Site-Plan-Resources) · [City of Fort Worth: Site plans](https://fortworthtexas.gov/departments/development-services/permits/site-plans) · [Permit Packets: Compare alternatives](https://myelectricalpermit.com/compare/)
+**Sources:** [City of Sacramento: Electric vehicle permit guide](https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CityofSac_ElectricVehiclePermitGuide.pdf) · [City of Brea: Residential EV charger checklist](https://www.cityofbrea.gov/1782/EV-Charger-Checklist---Residential) · [Herriman City: Car charger application requirements](https://herriman.gov/uploads/files/3393/Car-Charger-Application-Requirements-PACKET.pdf) · [City of Mountain View: Electric vehicle chargers](https://developmentpermits.mountainview.gov/residential/electric-vehicle-charger) · [City of Seattle: Site plan guidelines](https://www.seattle.gov/DPD/Publications/CAM/cam103A.pdf) · [Pierce County: Site plan resources](https://www.piercecountywa.gov/7075/Site-Plan-Resources) · [City of Fort Worth: Site plans](https://fortworthtexas.gov/departments/development-services/permits/site-plans) · [City of Portland: When homeowners can pull residential electrical permits](https://www.portland.gov/bds/residential-permitting/residential-electrical-permits/lights-outlets-switches-reconnection) · [Prince William County: Residential EV charging stations](https://pwcva.gov/department/building-development-division/residential-EV-charging-stations) · [Permit Packets: Compare alternatives](https://myelectricalpermit.com/compare/)

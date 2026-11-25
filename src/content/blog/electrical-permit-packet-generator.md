@@ -8,7 +8,7 @@ tags: ["electrical-permits", "permit-packets", "automation", "ev-charger", "elec
 date: "2026-11-25"
 datePublished: "2026-11-25"
 draft: false
-image: "/images/blog/electrical-permit-packet-generator/hero.svg"
+image: "/images/blog/electrical-permit-packet-generator/hero.png"
 imageAlt: "Electrical permit packet generator: site plan, single-line diagram, load calculation, panel schedule and cut sheets"
 faqs:
   - question: "What is an electrical permit packet?"
@@ -23,6 +23,28 @@ faqs:
     answer: "Nobody can promise approval, because the city decides. What a good generator can do is match the city's published checklist, show its math, and cut avoidable corrections. Permit Packets offers a free re-draft if the city rejects a packet because of an error in it and you send the plan-check comments within 60 days."
   - question: "How much does a generated permit packet cost compared with hiring someone?"
     answer: "Regular Permit Packets prices run from $39 to $149 depending on the package, with lower launch pricing through December 31, 2026. Electricians who spoke with Lilos Growth said they charge roughly $300 to $450 for similar paperwork, and drafters and engineers are quoted per project. Prices vary by market, so compare real quotes."
+howTo:
+  name: "How to generate an electrical permit packet with Permit Packets"
+  description: "Seven steps from a property address to a packet you review and submit."
+  steps:
+    - name: "Enter the address"
+      text: "Type the property address. The tool looks up the property, building outline and lot lines and pulls an aerial image for the site plan."
+    - name: "Pick the job and your role"
+      text: "Choose the job type and whether you are a homeowner doing the work, a homeowner hiring an electrician, an electrician, or a contractor working with a licensed electrician."
+    - name: "Mark the equipment on the plan"
+      text: "Tap where the panel, charger or other equipment sits so the wire route is measured rather than guessed."
+    - name: "Answer the equipment questions"
+      text: "Enter details such as charger rating, panel size and existing loads."
+    - name: "Preview every sheet free"
+      text: "Check the address, layout and numbers on the watermarked preview before paying."
+    - name: "Pay and download"
+      text: "Download the combined PDF or a ZIP of separate files once payment clears."
+    - name: "Review and submit"
+      text: "You, or your licensed electrician if your city requires one, review the packet and submit it through the city's process."
+mentions:
+  - type: "SoftwareApplication"
+    name: "Permit Packets"
+    url: "https://myelectricalpermit.com/"
 ---
 
 > **TL;DR:** An electrical permit packet generator turns an address and a few job details into the drawings and calculations a city wants before it issues a residential electrical permit: a site plan, a single-line diagram, a load calculation, a panel schedule and equipment cut sheets. [Permit Packets](https://myelectricalpermit.com/), built by Lilos Growth, covers six job types across 50 cities in 18 states, and any US address works with a general NEC checklist. It is a drafting and calculation tool, not an engineer's stamp, and the city still decides whether to issue the permit.
@@ -117,6 +139,8 @@ Launch pricing is lower through December 31, 2026, and the current numbers are a
 7. **Review and submit.** You, or your licensed electrician if your city requires one, submit to the city through its own process.
 
 The refund policy is straightforward: ask before you download the clean packet and you get a full refund. If the city rejects the packet because of an error in it, such as a wrong calculation, a drawing mistake or a missed checklist item, send the plan-check comments within 60 days and you get a free re-draft. The full terms are on the [refund policy page](https://myelectricalpermit.com/refund/).
+
+> **Try it free:** Preview a packet for your own address before you pay. [Start a free permit packet preview](https://myelectricalpermit.com/start/) or look at the [sample packet](https://myelectricalpermit.com/sample-packet/) first.
 
 ## Where Permit Packets works: service areas
 

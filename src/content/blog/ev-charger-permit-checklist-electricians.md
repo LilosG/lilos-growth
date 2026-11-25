@@ -91,7 +91,7 @@ With our [electrical permit packet automation](/automations/electrical-permit-pa
 
 You review it, fix what's flagged, approve it and submit it. Packets are drafts for a licensed electrician's review, and permit approval is up to your city.
 
-You can [see a sample EV charger permit packet](/automations/electrical-permit-packets?type=ev-charger), page by page, before you talk to anyone. If you also do panel upgrades, subpanels or 240 V circuits, read [how to automate electrical permit paperwork](/blog/how-to-automate-electrical-permit-paperwork) for the other job types.
+You can [see a sample EV charger permit packet](/automations/electrical-permit-packets?type=ev-charger), page by page, before you talk to anyone. If you also do panel upgrades, subpanels or 240 V circuits, read [how to automate electrical permit paperwork](/blog/how-to-automate-electrical-permit-paperwork) for the other job types. Prefer a self-serve option? See what a [generated permit packet](/blog/electrical-permit-packet-generator) contains and how it compares with [drawing the plans by hand](/blog/hand-drawn-permit-plans-vs-packet-generator).
 
 ## Quick checklist before you submit
 

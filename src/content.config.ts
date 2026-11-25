@@ -30,6 +30,23 @@ const blog = defineCollection({
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
     serviceAreas: z.array(z.string()).optional().default([]),
+    itemList: z.array(z.object({ name: z.string(), url: z.string().optional() })).optional(),
+    howTo: z
+      .object({
+        name: z.string(),
+        description: z.string().optional(),
+        steps: z.array(z.object({ name: z.string(), text: z.string() })),
+      })
+      .optional(),
+    mentions: z
+      .array(
+        z.object({
+          type: z.string().default("Thing"),
+          name: z.string(),
+          url: z.string().optional(),
+        })
+      )
+      .optional(),
     pubDate: z.union([z.string(), z.date()]).optional(),
   }),
 });

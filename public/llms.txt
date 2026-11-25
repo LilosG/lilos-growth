@@ -15,6 +15,12 @@
 - [Custom Automations](https://lilosgrowth.com/automations)
 - [Electrical Permit Packet Automation](https://lilosgrowth.com/automations/electrical-permit-packets)
 
+## Guides
+
+- [Electrical Permit Packet Generator Explained](https://lilosgrowth.com/blog/electrical-permit-packet-generator)
+- [Hand-Drawn Permit Plans vs. Packet Generator](https://lilosgrowth.com/blog/hand-drawn-permit-plans-vs-packet-generator)
+- [Best Digital Tools for Electricians (2026)](https://lilosgrowth.com/blog/best-digital-tools-for-electricians)
+
 ## Pricing
 
 - [Packages](https://lilosgrowth.com/packages)

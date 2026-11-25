@@ -86,7 +86,7 @@ With an expediter, packet quality depends on the person doing the work, and that
 
 ## Using both
 
-Plenty of shops will do both: automate the repeatable residential permits and call an expediter for the occasional commercial job. That keeps per-permit fees for the work that really needs a specialist.
+Plenty of shops will do both: automate the repeatable residential permits and call an expediter for the occasional commercial job. That keeps per-permit fees for the work that really needs a specialist. If you're also weighing the hand-drawn route, see [hand-drawn permit plans vs. an automated packet generator](/blog/hand-drawn-permit-plans-vs-packet-generator).
 
 ## See it on your own jobs
 

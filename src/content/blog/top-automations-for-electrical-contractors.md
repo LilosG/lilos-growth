@@ -63,7 +63,7 @@ Here are the five automations we'd set up first for an electrical contractor, in
 
 **Watch out for:** Treating it as hands-off. The electrician reviews and approves every packet, and permit approval is up to the city.
 
-This is the one most electricians haven't seen yet. See exactly what it produces on our [electrical permit packet automation](/automations/electrical-permit-packets) page, or read the [EV charger permit checklist](/blog/ev-charger-permit-checklist-electricians) and [how to automate electrical permit paperwork](/blog/how-to-automate-electrical-permit-paperwork) for the details.
+This is the one most electricians haven't seen yet. See exactly what it produces on our [electrical permit packet automation](/automations/electrical-permit-packets) page, try the self-serve [electrical permit packet generator](/blog/electrical-permit-packet-generator), or read the [EV charger permit checklist](/blog/ev-charger-permit-checklist-electricians) and [how to automate electrical permit paperwork](/blog/how-to-automate-electrical-permit-paperwork) for the details.
 
 ## 4. Review requests after every completed job
 
@@ -97,7 +97,7 @@ Ask three questions about each:
 2. **What does a miss cost?** A lost EV charger quote or a missed panel-upgrade call costs more than a late review request.
 3. **Who's doing it now?** If it's the owner, it's the most expensive labor in the company.
 
-For most residential electrical contractors, that points to speed-to-lead or permit packets first. If you're pulling permits every week, [compare a permit expediter with permit automation](/blog/permit-expediter-vs-permit-automation-electricians) before deciding.
+For most residential electrical contractors, that points to speed-to-lead or permit packets first. If you're pulling permits every week, [compare a permit expediter with permit automation](/blog/permit-expediter-vs-permit-automation-electricians) before deciding. For tools beyond automation, such as field service software, NEC references and calculators, see our [best digital tools for electricians](/blog/best-digital-tools-for-electricians).
 
 ## Get the leads to automate in the first place
 

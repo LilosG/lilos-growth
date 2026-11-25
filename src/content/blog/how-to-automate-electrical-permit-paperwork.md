@@ -70,7 +70,7 @@ You can see a full draft of each on our [sample permit packets](/automations/ele
 | Submitting to the city | Usually manual | Most portals require the contractor of record |
 | Permit approval | **No** | Always up to the city |
 
-The review step isn't a formality. A good system makes it faster by putting the flagged items at the top of the packet instead of making you hunt for them.
+The review step isn't a formality. A good system makes it faster by putting the flagged items at the top of the packet instead of making you hunt for them. For a side-by-side of drawing plans by hand, hiring a drafter and using a generator, see [hand-drawn permit plans vs. a packet generator](/blog/hand-drawn-permit-plans-vs-packet-generator), and for a self-serve version of the same idea, read the [electrical permit packet generator guide](/blog/electrical-permit-packet-generator).
 
 ## How to set it up the right way
 
