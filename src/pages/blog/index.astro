@@ -7,13 +7,14 @@ import BlogCard from "../../components/BlogCard.astro";
 import { toListing, getSlug, getDate, type BlogEntry } from "../../lib/blog";
 
 const page = 1;
-const pageSize = 12;
+const pageSize = 13;
 
 const entries: BlogEntry[] = await getCollection("blog");
 const ordered = toListing(entries);
 
 const total = ordered.length;
 const slice = ordered.slice(0, pageSize);
+const [featuredPost, ...gridPosts] = slice;
 const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
 const categories = Array.from(new Set(ordered.map((entry) => entry.data.category))).sort();
@@ -21,20 +22,43 @@ const tags = Array.from(
   new Set(ordered.flatMap((entry) => entry.data.tags ?? []).filter((tag) => tag && tag.trim().length > 0))
 ).sort((a, b) => a.localeCompare(b));
 
-const pageTitle = "Blog | Local SEO, AI Search (AEO) & Automations | Lilos Growth";
+const pageTitle = "Blog | Local SEO, GBP, Websites, AEO & Automations | Lilos Growth";
 const pageDescription =
-  "Practical guides on Local SEO, Google Business Profile, AI Search Optimization (AEO), Astro websites, and workflows for local businesses.";
+  "Practical playbooks on Local SEO, Google Business Profile optimization, Astro websites, AI Search (AEO/GEO), and automations for trades and local businesses.";
 ---
 
 <Layout title={pageTitle} description={pageDescription} metadata={{ title: pageTitle, description: pageDescription }}>
   <PageHero
     eyebrow="Guides & Playbooks"
-    titlePrefix="Local SEO, AEO &"
+    titlePrefix="Local SEO, GBP &"
     titleHighlight="Growth Guides."
-    description="Practical playbooks on ranking on Google Maps, getting recommended by ChatGPT & AI search, and streamlining local operations."
+    description="Actionable playbooks on ranking in Google Maps, building sites that convert, getting cited in AI search (AEO/GEO), and automating local operations."
     primaryCta={{ text: "Get a Free 48-Hr Audit", href: "/contact#book" }}
-    secondaryCta={{ text: "Explore Services", href: "/services" }}
+    secondaryCta={{ text: "Explore Our 5 Pillars", href: "/services" }}
   />
+
+  <!-- CATEGORY FILTER BAR -->
+  <section class="border-b border-gray-200 bg-white py-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4">
+      <span class="mr-2 text-xs font-bold uppercase tracking-wider text-gray-400">Topics:</span>
+      <a
+        href="/blog"
+        class="rounded-full bg-secondary px-4 py-1.5 text-xs font-bold text-white no-underline"
+      >
+        All Guides ({total})
+      </a>
+      {
+        categories.map((category) => (
+          <a
+            href={`/blog/category/${encodeURIComponent(category)}`}
+            class="rounded-full border border-gray-200 bg-gray-50 px-4 py-1.5 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary"
+          >
+            {category}
+          </a>
+        ))
+      }
+    </div>
+  </section>
 
   <section class="bg-[#f8fafc] py-16">
     <div class="mx-auto max-w-6xl px-4">
@@ -43,8 +67,19 @@ const pageDescription =
           <p class="text-center text-base text-gray-600">No posts published yet.</p>
         ) : (
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredPost && (
+              <BlogCard
+                featured={true}
+                href={`/blog/${getSlug(featuredPost)}`}
+                title={featuredPost.data.title}
+                description={featuredPost.data.description}
+                datePublished={getDate(featuredPost) ?? undefined}
+                category={featuredPost.data.category}
+                tags={featuredPost.data.tags}
+              />
+            )}
             {
-              slice.map((p) => (
+              gridPosts.map((p) => (
                 <BlogCard
                   href={`/blog/${getSlug(p)}`}
                   title={p.data.title}
@@ -74,38 +109,25 @@ const pageDescription =
   </section>
 
   <section class="border-t border-gray-200 bg-white py-14">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
-      <div>
-        <h2 class="mb-4 text-lg font-extrabold text-heading">Browse Categories</h2>
-        <ul class="flex flex-wrap gap-2">
-          {
-            categories.map((category) => (
-              <li>
-                <a href={`/blog/category/${encodeURIComponent(category)}`} class="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
-                  {category}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="mb-4 text-lg font-extrabold text-heading">Browse Topics</h2>
-        <ul class="flex flex-wrap gap-2">
-          {
-            tags.slice(0, 24).map((tag) => (
-              <li>
-                <a href={`/blog/tag/${encodeURIComponent(tag)}`} class="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-600 no-underline transition hover:border-primary hover:text-primary">
-                  #{tag}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="mb-4 text-lg font-extrabold text-heading">Popular Tags</h2>
+      <ul class="flex flex-wrap gap-2">
+        {
+          tags.slice(0, 28).map((tag) => (
+            <li>
+              <a href={`/blog/tag/${encodeURIComponent(tag)}`} class="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-600 no-underline transition hover:border-primary hover:text-primary">
+                #{tag}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <DarkCta title="Want Us to Execute This For Your Business?" description="Request a free 48-hour GBP or AI Visibility Audit and get a clear action plan." buttonText="Get Your Free Audit →" />
+  <DarkCta
+    title="Want Us to Execute This For Your Business?"
+    description="Request a free 48-hour Google Business Profile or AI Visibility Audit and get a clear action plan."
+    buttonText="Get Your Free Audit →"
+  />
 </Layout>
