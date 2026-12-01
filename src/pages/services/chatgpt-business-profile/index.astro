@@ -1,60 +1,87 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
 import PageHero from "~/components/elevated/PageHero.astro";
+import PricingGrid from "~/components/elevated/PricingGrid.astro";
 import StepsGrid from "~/components/elevated/StepsGrid.astro";
 import FaqSection from "~/components/elevated/FaqSection.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
 import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
 
-export const title = "ChatGPT Business Profile Setup & Management | Lilos Growth";
+export const title = "ChatGPT Business Profile Setup, Verification & Management | Lilos Growth";
 export const description =
-  "Claim, verify (blue check), optimize, and manage your official ChatGPT Business Profile in OpenAI's Business Hub. $300/mo standalone or included in every GBP + SEO and AEO plan.";
+  "Claim, verify (blue check), optimize, and manage your official ChatGPT Business Profile in OpenAI's Business Hub. Standalone $300/mo or included in Local SEO.";
 
 const metadata = { title, description };
 
-const comparison = [
-  { aspect: "Platform", gbp: "Google Search & Google Maps", chatgpt: "ChatGPT Search & OpenAI Business Hub" },
-  { aspect: "Verification", gbp: "Video, postcard, or phone verification", chatgpt: "Domain ownership + Persona ID (blue check)" },
-  { aspect: "Primary Data", gbp: "Categories, hours, posts, reviews, photos", chatgpt: "Verified description, category, website, logo, cover" },
-  { aspect: "Reporting", gbp: "Calls, directions, website clicks", chatgpt: "ChatGPT mentions, discovery topics, website clicks" },
-  { aspect: "Why You Need Both", gbp: "Captures Google Maps & local pack buyers", chatgpt: "Captures buyers asking ChatGPT who to hire or visit" },
-];
-
-const steps = [
-  { title: "Claim & Ownership", description: "We claim your business listing inside OpenAI's Business Hub and verify domain ownership cleanly." },
-  { title: "Blue-Check Verification", description: "We guide you through Persona identity verification so your listing carries verified trust signals." },
-  { title: "Entity Optimization", description: "We craft your description, categories, website links, logo, and cover to match your website schema and GBP." },
-  { title: "Monthly Insights", description: "Ongoing updates plus monthly reporting on ChatGPT mentions, discovery topics, and referral clicks." },
-];
-
-const faqs = [
-  { q: "What is a ChatGPT Business Profile?", a: "OpenAI's Business Hub lets businesses claim and verify their official profile inside ChatGPT—separate from Google Business Profile—with its own verification badge and mention/click reporting." },
-  { q: "Is this separate from full AI Search Optimization (AEO)?", a: "Yes. This $300/mo plan focuses specifically on claiming, verifying, optimizing, and reporting on your ChatGPT Business Profile. If you also want monthly answer pages, schema, Perplexity/Gemini optimization, and Rival Notes, see our full AEO packages." },
-  { q: "Is it included in your Local SEO or AEO retainers?", a: "Yes—ChatGPT Business Profile setup and management is included at no extra cost in every GBP + SEO package and every standalone AEO package." },
-  { q: "Are there any contracts or setup fees?", a: "No contracts and $0 setup fee. $300/mo month-to-month, cancel anytime." },
-];
-
 const tiers = [
   {
-    name: "ChatGPT Business Profile Management",
+    name: "ChatGPT Profile Only",
     price: "$300",
     period: "/mo",
     setup: "$0 setup fee · Month-to-month",
-    description: "Claimed, verified, optimized, and managed inside OpenAI Business Hub.",
+    badge: "Standalone",
+    highlighted: true,
+    description: "Claim, verify, and actively manage your official business listing inside OpenAI's Business Hub.",
+    ctaText: "Claim Your Profile",
     features: [
-      "Business Hub claim & ownership verification",
-      "Persona identity verification guidance (blue check)",
-      "Optimized description, category, website, logo & cover",
-      "Entity alignment with your website & GBP",
-      "Monthly reporting on ChatGPT mentions & website clicks",
+      "Official OpenAI Business Hub claim & blue-check verification",
+      "Complete service, hours, pricing & service-area alignment",
+      "NAP & entity consistency synced with GBP, Bing & Yelp",
+      "Monthly accuracy & hallucination check on ChatGPT answers",
+      "Monthly reporting on AI mentions, citations & referral clicks",
     ],
   },
+  {
+    name: "AEO Foundation",
+    price: "$550",
+    period: "/mo",
+    setup: "$750 setup month",
+    description: "Includes full ChatGPT Profile management plus website crawler fixes, schema, and monthly answer pages.",
+    ctaText: "Explore Full AEO",
+    ctaHref: "/services/ai-search-optimization",
+    features: [
+      "Everything in ChatGPT Profile Only ($300/mo value)",
+      "25 buyer prompts tracked across ChatGPT, Perplexity & Gemini",
+      "AI crawler fixes + core LocalBusiness & FAQ schema",
+      "3 high-intent answer & FAQ pages shipped monthly",
+      "5–10 AI-cited directory updates monthly",
+    ],
+  },
+  {
+    name: "GBP + SEO Local",
+    price: "$750",
+    period: "/mo",
+    setup: "$1,150 setup month",
+    description: "Get both Google Business Profile and ChatGPT Business Profile managed alongside full Local SEO.",
+    ctaText: "Explore Local SEO",
+    ctaHref: "/services/local-seo",
+    features: [
+      "ChatGPT Business Profile management included",
+      "Full Google Business Profile management included",
+      "5 local content assets per month (service & city pages)",
+      "15–20 local citations built/cleaned monthly",
+      "Monthly performance report + 30-min call",
+    ],
+  },
+];
+
+const steps = [
+  { title: "Claim & Verify", description: "We locate your entity in OpenAI's Business Hub, submit domain/business verification, and secure your verified badge." },
+  { title: "Structured Profile Build", description: "We populate exact services, service areas, hours, and booking links so ChatGPT stops guessing or pulling outdated info." },
+  { title: "Cross-Source Sync", description: "We align your ChatGPT Profile with Google Business Profile, Bing Places, and Yelp so AI models see 100% consensus." },
+  { title: "Monthly Tracking", description: "Every month we track how often ChatGPT mentions your brand, verify facts, and report referral traffic." },
+];
+
+const faqs = [
+  { q: "What is a ChatGPT Business Profile?", a: "It is your verified business listing inside OpenAI's Business Hub that feeds accurate hours, services, locations, and booking links directly into ChatGPT Search answers." },
+  { q: "Does this replace my Google Business Profile?", a: "No—they work together. Google Business Profile drives Google Maps and local search calls; your ChatGPT Business Profile ensures you're accurately represented when buyers ask ChatGPT who to hire." },
+  { q: "Is there a setup fee or contract?", a: "No setup fee and no contract on the standalone $300/mo plan. Month-to-month with 30 days notice." },
 ];
 ---
 
 <Layout metadata={metadata}>
   <ServiceSchema
-    serviceName="ChatGPT Business Profile Setup & Management"
+    serviceName="ChatGPT Business Profile Management"
     description={description}
     url="https://lilosgrowth.com/services/chatgpt-business-profile"
     tiers={tiers}
@@ -62,103 +89,24 @@ const tiers = [
   />
 
   <PageHero
-    eyebrow="OpenAI Business Hub · New"
-    titlePrefix="ChatGPT Business Profile"
-    titleHighlight="Claimed, Verified & Managed."
-    description="OpenAI now lets businesses claim their official profile inside ChatGPT. It's a separate listing from Google Business Profile with its own verification and reporting—we set it up right and manage it every month."
+    eyebrow="OpenAI Business Hub · Verified Listing"
+    titlePrefix="Claim & Verify Your"
+    titleHighlight="ChatGPT Business Profile."
+    description="Make sure ChatGPT has your exact services, service areas, hours, and booking links—verified and synced with your Google Business Profile every month."
     primaryCta={{ text: "Claim Your ChatGPT Profile", href: "/contact#book" }}
-    secondaryCta={{ text: "Compare Full AEO Plans", href: "/services/ai-search-optimization" }}
-    trustText="$300/mo standalone · Included in every GBP + SEO and AEO package"
+    secondaryCta={{ text: "See Pricing", href: "#pricing" }}
+    trustText="$300/mo standalone · $0 setup fee · Included in all Local SEO & AEO retainers"
   />
 
-  <StepsGrid title="How We Set Up & Manage Your Profile" subtitle="Done for you from verification to monthly mention tracking." steps={steps} />
+  <StepsGrid title="How We Set Up & Manage Your Profile" subtitle="Fast verification, clean data, and ongoing accuracy monitoring." steps={steps} />
 
-  <section class="bg-white py-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Side by Side</span>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          ChatGPT Business Profile vs. Google Business Profile
-        </h2>
-        <p class="mt-3 text-base text-gray-600">They serve different discovery surfaces—and work best when aligned together.</p>
-      </div>
-
-      <div class="mt-10 overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-[#111923] text-white">
-              <tr>
-                <th class="px-6 py-4 font-bold">Feature</th>
-                <th class="px-6 py-4 font-bold">Google Business Profile</th>
-                <th class="px-6 py-4 font-bold text-orange-300">ChatGPT Business Profile</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 bg-white">
-              {
-                comparison.map((row) => (
-                  <tr>
-                    <td class="px-6 py-4 font-bold text-heading">{row.aspect}</td>
-                    <td class="px-6 py-4 text-gray-600">{row.gbp}</td>
-                    <td class="px-6 py-4 font-medium text-heading">{row.chatgpt}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" class="border-t border-gray-200 bg-[#f8fafc] py-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-8 md:grid-cols-2">
-        <div class="flex flex-col justify-between rounded-3xl border-2 border-primary bg-[#111923] p-8 text-white shadow-2xl">
-          <div>
-            <span class="rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Standalone Service</span>
-            <h2 class="mt-4 text-2xl font-extrabold text-white">ChatGPT Business Profile</h2>
-            <p class="mt-2 text-sm text-gray-300">Claimed, verified, optimized, and tracked every month.</p>
-            <div class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-4xl font-extrabold">$300</span>
-              <span class="text-sm text-gray-400">/mo</span>
-            </div>
-            <div class="mt-1 text-xs font-medium text-orange-300">$0 setup fee · Month-to-month</div>
-            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Business Hub claim &amp; ownership verification</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Persona identity verification for blue check</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Optimized description, category, logo &amp; cover</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Monthly mentions, discovery topics &amp; click report</li>
-            </ul>
-          </div>
-          <a href="/contact#book" class="mt-8 block w-full rounded-full bg-primary px-6 py-3.5 text-center text-sm font-bold text-white no-underline transition hover:bg-primary-hover">
-            Get Verified on ChatGPT →
-          </a>
-        </div>
-
-        <div class="flex flex-col justify-between gap-6">
-          <div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Want to Displace Competitors Across All AI?</span>
-            <h3 class="mt-1 text-xl font-bold text-heading">Full AI Search Optimization (AEO) — From $550/mo</h3>
-            <p class="mt-2 text-sm text-gray-600">Includes your ChatGPT Business Profile PLUS crawler fixes, entity schema, monthly answer pages, off-site citations, and Rival Notes across ChatGPT, Perplexity, and Gemini.</p>
-            <a href="/services/ai-search-optimization" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Explore Full AEO Plans →</a>
-          </div>
-
-          <div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Also Need Google Maps?</span>
-            <h3 class="mt-1 text-xl font-bold text-heading">GBP + Local SEO Bundles — From $750/mo</h3>
-            <p class="mt-2 text-sm text-gray-600">Every Local SEO package includes both Google Business Profile management and ChatGPT Business Profile management.</p>
-            <a href="/services/local-seo" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">See Local SEO Bundles →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PricingGrid title="ChatGPT Business Profile Pricing" subtitle="Run it standalone for $300/mo or bundle it with full AEO or Local SEO." tiers={tiers} />
 
   <FaqSection title="ChatGPT Business Profile FAQs" faqs={faqs} />
 
   <DarkCta
-    title="Claim Your Brand Inside ChatGPT Before Competitors Do"
-    description="Book a quick call and we'll handle verification, optimization, and monthly tracking for you."
-    buttonText="Get Started Today →"
+    title="Ready to Lock Down Your ChatGPT Listing?"
+    description="Book a quick call or request a free 48-hour AI Visibility Audit to see what ChatGPT currently says about your business."
+    buttonText="Get Started →"
   />
 </Layout>

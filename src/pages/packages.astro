@@ -211,18 +211,14 @@ const faqs = [
         <button
           type="button"
           role="tab"
-          data-tab-target="aeo"
-          aria-selected="true"
-          class="pricing-tab rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all"
+          data-tab-target="aeo" aria-selected="false" class="pricing-tab rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white"
         >
           AI Search (AEO)
         </button>
         <button
           type="button"
           role="tab"
-          data-tab-target="local-seo"
-          aria-selected="false"
-          class="pricing-tab rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white"
+          data-tab-target="local-seo" aria-selected="true" class="pricing-tab rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all"
         >
           Local SEO &amp; Profiles
         </button>
@@ -253,7 +249,7 @@ const faqs = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
       <!-- PANEL 1: AEO -->
-      <div id="panel-aeo" class="pricing-panel">
+      <div id="panel-aeo" class="pricing-panel hidden">
         <div class="grid gap-8 lg:grid-cols-3">
           {
             aeoTiers.map((tier) => (
@@ -316,7 +312,7 @@ const faqs = [
       </div>
 
       <!-- PANEL 2: LOCAL SEO & PROFILES -->
-      <div id="panel-local-seo" class="pricing-panel hidden">
+      <div id="panel-local-seo" class="pricing-panel">
         <div class="grid gap-8 lg:grid-cols-3">
           {
             localSeoTiers.map((tier) => (

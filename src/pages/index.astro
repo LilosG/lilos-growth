@@ -2,67 +2,105 @@
 import Layout from "~/layouts/PageLayout.astro";
 
 const metadata = {
-  title: "Lilos Growth | Websites, Local SEO, AI Search (AEO) & Automations",
+  title: "Lilos Growth | Websites, Google Business Profile, Local SEO, AEO & Automations",
   description:
-    "Websites, Local SEO, Business Profiles, AI Search Optimization (AEO), and AI Automations built to grow home service pros, restaurants, and local businesses.",
+    "Websites, Google Business Profile optimization, Local SEO, AI Search (AEO/GEO), and AI Automations built to generate calls and leads for trades, home services, and local businesses.",
   ignoreTitleTemplate: true,
+};
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://lilosgrowth.com/#organization",
+      name: "Lilos Growth",
+      url: "https://lilosgrowth.com",
+      logo: "https://lilosgrowth.com/logo-lcp-320.webp",
+      description: metadata.description,
+      areaServed: ["San Diego, CA", "Orange County, CA", "Los Angeles, CA", "United States"],
+      serviceType: [
+        "Website Design and Development",
+        "Google Business Profile Creation and Optimization",
+        "Local SEO",
+        "Answer Engine Optimization (AEO / GEO)",
+        "Business Process & AI Automation",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lilosgrowth.com/#website",
+      url: "https://lilosgrowth.com",
+      name: "Lilos Growth",
+      publisher: { "@id": "https://lilosgrowth.com/#organization" },
+    },
+  ],
 };
 
 const pillars = [
   {
-    tag: "Pillar 01 · High Demand",
-    title: "AI Search Optimization (AEO)",
-    outcome: "Get recommended by ChatGPT, Perplexity, Gemini & Google AI Overviews.",
-    price: "From $550/mo",
-    href: "/services/ai-search-optimization",
-    secondaryLink: { text: "Standalone ChatGPT Profile ($300/mo)", href: "/services/chatgpt-business-profile" },
-    featured: true,
-    bullets: [
-      "ChatGPT Business Profile claimed, verified & managed",
-      "AI crawler fixes, entity schema & monthly answer pages",
-      "Monthly Rival Notes tracking top competitors",
-    ],
-  },
-  {
-    tag: "Pillar 02 · Core Foundation",
-    title: "Local SEO & Business Profiles",
-    outcome: "Dominate Google Maps, GBP, Bing, Yelp & high-intent local search.",
-    price: "From $750/mo",
-    href: "/services/local-seo",
-    secondaryLink: { text: "GBP Optimization & Management", href: "/services/google-business-profile-optimization" },
-    featured: false,
-    bullets: [
-      "Full GBP management (posts, photos, reviews, Q&A)",
-      "Service × city landing pages & 100+ local citations",
-      "Real monthly reporting on calls, rankings & traffic",
-    ],
-  },
-  {
-    tag: "Pillar 03 · Built to Rank",
+    tag: "Pillar 01",
     title: "Websites & Managed Hosting",
-    outcome: "Fast, schema-first Astro websites engineered for crawlers and conversions.",
-    price: "From $1,250",
+    outcome: "Fast, conversion-first Astro websites engineered to rank on Google and turn visitors into booked jobs.",
+    price: "From $1,250 or $199/mo",
     href: "/services/web-design",
-    secondaryLink: { text: "See All Packages & Pricing", href: "/packages" },
-    featured: false,
+    secondaryLink: { text: "See Website Plans", href: "/packages#websites" },
     bullets: [
-      "Astro + Tailwind + Vercel (no bloated WordPress templates)",
-      "Full LocalBusiness schema & conversion-focused UX",
+      "Astro + Tailwind + Vercel (95+ Core Web Vitals, zero WordPress bloat)",
+      "Service × city page architecture & full LocalBusiness schema",
       "100% ownership of your domain, code & content",
     ],
   },
   {
-    tag: "Pillar 04 · Operations",
-    title: "AI Automations & Custom Builds",
-    outcome: "Eliminate manual admin work and respond to leads in seconds.",
-    price: "Custom & Productized",
-    href: "/automations",
-    secondaryLink: { text: "Electrical Permit Packet Automation", href: "/automations/electrical-permit-packets" },
-    featured: false,
+    tag: "Pillar 02",
+    title: "GBP Creation & Optimization",
+    outcome: "Turn your Google Business Profile—plus Bing, Yelp & ChatGPT profiles—into a daily call machine.",
+    price: "$300/mo · $199 Sprint",
+    href: "/services/google-business-profile-optimization",
+    secondaryLink: { text: "ChatGPT Business Profile", href: "/services/chatgpt-business-profile" },
     bullets: [
-      "Speed-to-lead SMS/call workflows & invoice chasing",
-      "Automated electrical permit packets & field routing",
-      "Custom internal AI tools built for service teams",
+      "Profile creation, verification, category & service optimization",
+      "12 monthly posts, geo-tagged photos, Q&A & 100% review replies",
+      "Monthly reporting on real calls, clicks & direction requests",
+    ],
+  },
+  {
+    tag: "Pillar 03",
+    title: "Local SEO & Map Pack Growth",
+    outcome: "Lock down Top-3 Google Map Pack and organic rankings across every city and service you cover.",
+    price: "From $750/mo",
+    href: "/services/local-seo",
+    secondaryLink: { text: "Compare SEO Plans", href: "/packages#local-seo" },
+    bullets: [
+      "Written 90-day local search strategy before month one starts",
+      "Monthly service × city pages, 100+ citations & local backlinks",
+      "Full GBP & ChatGPT Profile management included in every tier",
+    ],
+  },
+  {
+    tag: "Pillar 04",
+    title: "AI Search (AEO / GEO)",
+    outcome: "Get recommended by ChatGPT, Perplexity, Gemini, and Google AI Overviews instead of your competitors.",
+    price: "From $550/mo",
+    href: "/services/ai-search-optimization",
+    secondaryLink: { text: "See AEO Pricing", href: "/packages#aeo" },
+    bullets: [
+      "25–100+ buyer prompts tracked across all major AI engines",
+      "AI crawler fixes, entity graph schema & monthly answer pages",
+      "Monthly Rival Notes & wrong-fact hallucination corrections",
+    ],
+  },
+  {
+    tag: "Pillar 05",
+    title: "AI Automations & Custom Builds",
+    outcome: "Eliminate repetitive office work, respond to leads in seconds, and streamline field operations.",
+    price: "Productized & Custom",
+    href: "/automations",
+    secondaryLink: { text: "Electrical Permit Packets", href: "/automations/electrical-permit-packets" },
+    bullets: [
+      "Automated electrical permit packets (EV, subpanel, service upgrades)",
+      "Speed-to-lead SMS/call workflows, quote & invoice chasing",
+      "Custom field routing and internal AI tools built for service teams",
     ],
   },
 ];
@@ -116,8 +154,10 @@ const clients = [
 ---
 
 <Layout metadata={metadata}>
+  <script type="application/ld+json" set:html={JSON.stringify(homeSchema)} />
+
   <!-- 1. HERO -->
-  <section class="relative overflow-hidden bg-[#111923] pb-20 pt-20 text-white md:pb-28 md:pt-28">
+  <section class="relative overflow-hidden bg-[#111923] pb-20 pt-20 text-white md:pb-28 md:pt-24">
     <div
       class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,107,42,0.20),transparent_50%)]"
       aria-hidden="true"
@@ -125,26 +165,26 @@ const clients = [
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-4xl text-center">
         <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
-          Websites · Local SEO · AI Search (AEO) · Automations
+          Websites · Google Business Profile · Local SEO · AI Search (AEO) · Automations
         </span>
         <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Rank Higher. Get Named by AI. <span class="text-primary">Automate the Busywork.</span>
+          Websites, Local SEO &amp; GBP Built to <span class="text-primary">Make Your Phone Ring.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
-          We build the search, AI visibility, and automation systems that turn Google and ChatGPT into your best salespeople—for home service pros, restaurants, and local brands.
+          We build high-converting websites, optimize Google Business Profiles, rank you in Google Maps &amp; AI Search (AEO/GEO), and automate the busywork—for trades, home services, restaurants, and local brands.
         </p>
         <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="#audits"
-            class="inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary-hover sm:w-auto"
+            class="inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-white no-underline shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary-hover sm:w-auto"
           >
             Get Your Free 48-Hr Audit
           </a>
           <a
             href="#pillars"
-            class="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold text-white transition-all hover:bg-white/10 sm:w-auto"
+            class="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold text-white no-underline transition-all hover:bg-white/10 sm:w-auto"
           >
-            Explore Services
+            Explore Our 5 Pillars
           </a>
         </div>
         <p class="mt-6 text-sm text-gray-400">
@@ -154,9 +194,6 @@ const clients = [
     </div>
   </section>
 
-  <div class="bg-orange-50 border-b border-orange-200/80 py-2.5 text-center text-xs font-semibold text-heading">
-    Already have a verified Google Business Profile? <a href="/google-business-profile-offer" data-evt="cta_home_gbp_intro_offer" class="font-bold text-primary underline">Try our $199 one-time GBP optimization offer →</a>
-  </div>
   <!-- 2. PROOF & CLIENT STRIP -->
   <section class="border-b border-gray-200 bg-white py-10">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -169,85 +206,62 @@ const clients = [
     </div>
   </section>
 
-  <!-- 3. THE 4 CORE PILLARS -->
+  <!-- 3. THE 5 CORE PILLARS -->
   <section id="pillars" class="bg-[#f8fafc] py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Four Focused Pillars</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Five Core Growth Pillars</span>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
           Everything Your Local Growth Engine Needs
         </h2>
         <p class="mt-4 text-lg text-gray-600">
-          Start with one standalone service or stack them under one unified strategy.
+          Start with a single service—like a website build or GBP optimization—or stack all five under one clear strategy.
         </p>
       </div>
 
-      <div class="mt-14 grid gap-8 md:grid-cols-2">
+      <div class="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
         {
           pillars.map((pillar) => (
-            <div
-              class:list={[
-                "group relative flex flex-col justify-between rounded-3xl p-8 transition-all duration-200 hover:-translate-y-1",
-                pillar.featured
-                  ? "border-2 border-primary bg-[#111923] text-white shadow-2xl"
-                  : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-xl",
-              ]}
-            >
+            <div class="group relative flex flex-col justify-between rounded-3xl border border-gray-200 bg-white p-7 text-heading shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
               <div>
-                <div class="flex items-center justify-between gap-4">
-                  <span
-                    class:list={[
-                      "text-xs font-bold uppercase tracking-wider",
-                      pillar.featured ? "text-orange-300" : "text-primary",
-                    ]}
-                  >
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-primary">
                     {pillar.tag}
                   </span>
-                  <span
-                    class:list={[
-                      "rounded-full px-3 py-1 text-xs font-bold",
-                      pillar.featured ? "bg-white/10 text-white" : "bg-gray-100 text-gray-700",
-                    ]}
-                  >
+                  <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold text-gray-700">
                     {pillar.price}
                   </span>
                 </div>
 
-                <h3 class:list={["mt-4 text-2xl font-extrabold", pillar.featured ? "text-white" : "text-heading"]}>
+                <h3 class="mt-4 text-xl font-extrabold text-heading">
                   {pillar.title}
                 </h3>
-                <p class:list={["mt-2 text-sm leading-relaxed", pillar.featured ? "text-gray-300" : "text-gray-600"]}>
+                <p class="mt-2 text-sm leading-relaxed text-gray-600">
                   {pillar.outcome}
                 </p>
 
-                <ul class="mt-6 space-y-2.5 text-sm">
+                <ul class="mt-5 space-y-2.5 text-sm">
                   {pillar.bullets.map((b) => (
                     <li class="flex items-start gap-2.5">
                       <span class="mt-0.5 font-bold text-primary">✓</span>
-                      <span class:list={[pillar.featured ? "text-gray-200" : "text-gray-700"]}>{b}</span>
+                      <span class="text-gray-700">{b}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200/15 pt-6">
+              <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-5">
                 <a
                   href={pillar.href}
-                  class:list={[
-                    "inline-flex items-center gap-2 text-sm font-bold no-underline transition-colors",
-                    pillar.featured ? "text-orange-300 hover:text-white" : "text-primary hover:text-primary-hover",
-                  ]}
+                  class="inline-flex items-center gap-1.5 text-sm font-bold text-primary no-underline transition-colors hover:text-primary-hover"
                 >
-                  <span>Explore {pillar.title}</span>
+                  <span>Explore service</span>
                   <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
                 </a>
                 {pillar.secondaryLink && (
                   <a
                     href={pillar.secondaryLink.href}
-                    class:list={[
-                      "text-xs font-semibold underline decoration-dotted underline-offset-4 transition-colors",
-                      pillar.featured ? "text-gray-300 hover:text-white" : "text-gray-500 hover:text-heading",
-                    ]}
+                    class="text-xs font-semibold text-gray-500 underline decoration-dotted underline-offset-4 transition-colors hover:text-heading"
                   >
                     {pillar.secondaryLink.text}
                   </a>
@@ -256,6 +270,31 @@ const clients = [
             </div>
           ))
         }
+
+        <!-- 6th Card: Custom Strategy / All Pricing -->
+        <div class="flex flex-col justify-between rounded-3xl border-2 border-primary/20 bg-[#111923] p-7 text-white shadow-xl">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-300">Not Sure Where to Start?</span>
+            <h3 class="mt-4 text-xl font-extrabold text-white">Compare All Plans &amp; Bundles</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-300">
+              Every service is available standalone or bundled. View transparent, month-to-month pricing across all 5 pillars—or start with a free 48-hour audit.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-col gap-3">
+            <a
+              href="/packages"
+              class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white no-underline transition hover:bg-primary-hover"
+            >
+              View All Pricing &amp; Packages →
+            </a>
+            <a
+              href="/google-business-profile-offer"
+              class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-gray-200 no-underline transition hover:bg-white/10"
+            >
+              Or try our $199 One-Time GBP Offer
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- High-Intent Industry & Market Links (Passes Homepage Equity to Priority Money Pages) -->
@@ -263,7 +302,7 @@ const clients = [
         <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h3 class="text-base font-bold text-heading">Specialized Playbooks by Industry &amp; Market</h3>
-            <p class="text-sm text-gray-500">Proven local SEO, AEO, and website frameworks built for high-competition markets.</p>
+            <p class="text-sm text-gray-500">Proven Local SEO, GBP, AEO, and website frameworks built for high-competition markets.</p>
           </div>
           <a href="/industries" class="text-xs font-bold uppercase tracking-wider text-primary no-underline hover:text-primary-hover">
             All industries →
@@ -352,12 +391,12 @@ const clients = [
         <div class="rounded-2xl border border-gray-200 bg-white p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-primary">Step 03</span>
           <h3 class="mt-2 text-lg font-bold text-heading">Monthly Execution</h3>
-          <p class="mt-2 text-sm text-gray-600">We ship the pages, manage the profiles, build citations, and deploy automations while you run the business.</p>
+          <p class="mt-2 text-sm text-gray-600">We ship the pages, manage your GBP &amp; profiles, build citations, and deploy automations while you run the business.</p>
         </div>
         <div class="rounded-2xl border border-gray-200 bg-white p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-primary">Step 04</span>
           <h3 class="mt-2 text-lg font-bold text-heading">Real Reporting</h3>
-          <p class="mt-2 text-sm text-gray-600">Rankings, AI mentions, GBP calls, and organic traffic—every month. If a number isn't moving, we pivot.</p>
+          <p class="mt-2 text-sm text-gray-600">Rankings, GBP calls, AI mentions, and organic traffic—every month. If a number isn't moving, we pivot.</p>
         </div>
       </div>
     </div>
@@ -378,22 +417,6 @@ const clients = [
 
       <div class="mt-12 grid gap-8 md:grid-cols-2">
         <div class="rounded-3xl border border-white/15 bg-[#18232e] p-8">
-          <span class="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
-            AI Search (AEO)
-          </span>
-          <h3 class="mt-4 text-2xl font-bold text-white">Free AI Visibility Audit</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-300">
-            We test 25 real buyer prompts across ChatGPT, Perplexity, Gemini, and Google AI Overviews to show who AI recommends instead of you and what facts it's getting wrong.
-          </p>
-          <a
-            href="/contact#book"
-            class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-primary-hover"
-          >
-            Request AI Visibility Audit →
-          </a>
-        </div>
-
-        <div class="rounded-3xl border border-white/15 bg-[#18232e] p-8">
           <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
             Local Search &amp; Maps
           </span>
@@ -403,9 +426,25 @@ const clients = [
           </p>
           <a
             href="/contact#book"
-            class="mt-8 inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
+            class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white no-underline transition hover:bg-primary-hover"
           >
             Request GBP Audit →
+          </a>
+        </div>
+
+        <div class="rounded-3xl border border-white/15 bg-[#18232e] p-8">
+          <span class="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+            AI Search (AEO / GEO)
+          </span>
+          <h3 class="mt-4 text-2xl font-bold text-white">Free AI Visibility Audit</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">
+            We test 25 real buyer prompts across ChatGPT, Perplexity, Gemini, and Google AI Overviews to show who AI recommends instead of you and what facts it's getting wrong.
+          </p>
+          <a
+            href="/contact#book"
+            class="mt-8 inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white no-underline transition hover:bg-white/20"
+          >
+            Request AI Visibility Audit →
           </a>
         </div>
       </div>

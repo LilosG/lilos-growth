@@ -21,33 +21,29 @@ export const headerData: {
       href: "/services",
       links: [
         {
-          text: "AI Search (AEO)",
-          href: "/services/ai-search-optimization",
-          description: "Get recommended by ChatGPT, Perplexity & Google AI",
-          badge: "Popular",
-        },
-        {
-          text: "ChatGPT Business Profile",
-          href: "/services/chatgpt-business-profile",
-          description: "Claim, verify & manage your OpenAI Business Hub listing ($300/mo)",
-          badge: "New",
-        },
-        {
-          text: "Local SEO & Business Profiles",
-          href: "/services/local-seo",
-          description: "Google Maps, GBP, Bing, Yelp & high-intent local rankings",
-        },
-        {
           text: "Websites & Hosting",
           href: "/services/web-design",
           description: "Fast, schema-first Astro sites built to rank & convert",
         },
-        { text: "Automations", href: "/automations" },
         {
-          text: "Electrical Permit Packets",
-          href: "/automations/electrical-permit-packets",
-          description: "Automated EV charger, subpanel & service upgrade permit packets",
-          badge: "New",
+          text: "GBP Creation & Optimization",
+          href: "/services/google-business-profile-optimization",
+          description: "Google Business Profile setup, verification & monthly management",
+        },
+        {
+          text: "Local SEO",
+          href: "/services/local-seo",
+          description: "Google Map Pack rankings, service × city pages & citations",
+        },
+        {
+          text: "AI Search (AEO / GEO)",
+          href: "/services/ai-search-optimization",
+          description: "Get recommended by ChatGPT, Perplexity, Gemini & Google AI",
+        },
+        {
+          text: "AI Automations",
+          href: "/automations",
+          description: "Speed-to-lead, electrical permit packets, invoicing & routing",
         },
       ],
     },

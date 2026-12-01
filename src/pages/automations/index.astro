@@ -4,132 +4,150 @@ import PageHero from "~/components/elevated/PageHero.astro";
 import StepsGrid from "~/components/elevated/StepsGrid.astro";
 import FaqSection from "~/components/elevated/FaqSection.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
-import Button from "~/components/ui/Button.astro";
-import Card from "~/components/ui/Card.astro";
-import { automationExamples, automationPricing, automationSteps, automationFaqs } from "~/data/automationServices";
+import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
 
-export const title = "Custom Automations for Local Businesses | Lilos Growth";
+export const title = "AI Automations & Custom Workflows for Local Service Businesses | Lilos Growth";
 export const description =
-  "Practical workflows for lead follow-up, call intake, permit packet assistance, and receivables—scoped with a written proposal and clear human oversight.";
+  "Eliminate manual office busywork with electrical permit packet automation, speed-to-lead SMS/call workflows, automated invoice chasing, and field routing.";
 
 const metadata = { title, description };
+
+const workflows = [
+  {
+    tag: "Productized · Live Now",
+    title: "Electrical Permit Packet Automation",
+    description: "Generate city-ready EV charger, subpanel, appliance circuit, and service upgrade permit packets in minutes instead of paying expediters or drawing plans by hand.",
+    href: "/automations/electrical-permit-packets",
+    cta: "View Samples & Savings Calculator →",
+    featured: true,
+  },
+  {
+    tag: "Lead Conversion",
+    title: "Speed-to-Lead SMS & Call Routing",
+    description: "Instant missed-call text-back, automated lead qualification, and calendar booking so you never lose a high-value job to a faster competitor.",
+    href: "/contact#book",
+    cta: "Scope Speed-to-Lead →",
+    featured: false,
+  },
+  {
+    tag: "Cash Flow",
+    title: "Automated Quote & Invoice Chasing",
+    description: "Polite, automated SMS and email follow-ups for open estimates and overdue invoices—recovering revenue without tying up your office staff.",
+    href: "/contact#book",
+    cta: "Scope Invoice Automation →",
+    featured: false,
+  },
+  {
+    tag: "Operations",
+    title: "Field Routing & CRM Sync",
+    description: "Connect your web forms, Jobber/ServiceTitan/Housecall Pro, and dispatch calendars so every booked lead flows straight to the right tech.",
+    href: "/contact#book",
+    cta: "Scope Custom Workflow →",
+    featured: false,
+  },
+];
+
+const steps = [
+  { title: "Workflow Audit", description: "We identify the exact manual bottlenecks costing your team hours every week—permits, follow-ups, or dispatch." },
+  { title: "Fixed-Scope Build", description: "We design, build, and test the automation around your existing CRM, phone system, and tools—no ripping and replacing." },
+  { title: "Team Handoff", description: "Clean documentation and a short walkthrough so your office staff and field techs can use it on day one." },
+  { title: "Monitor & Refine", description: "Optional lightweight support to keep APIs, templates, and routing running smoothly as you scale." },
+];
+
+const guides = [
+  { title: "Top 5 Automations for Electrical Contractors", href: "/blog/top-automations-for-electrical-contractors" },
+  { title: "How to Automate Electrical Permit Paperwork", href: "/blog/how-to-automate-electrical-permit-paperwork" },
+  { title: "Permit Expediter vs. Permit Automation", href: "/blog/permit-expediter-vs-permit-automation-electricians" },
+  { title: "EV Charger Permit Checklist for Electricians", href: "/blog/ev-charger-permit-checklist-electricians" },
+];
+
+const faqs = [
+  { q: "Do we have to switch CRMs to use your automations?", a: "No. We build around the tools you already use—whether that's ServiceTitan, Housecall Pro, Jobber, QuickBooks, Google Workspace, or custom web forms." },
+  { q: "How much does an automation build cost?", a: "Productized tools like Electrical Permit Packets have transparent fixed pricing on their page. Custom workflows are quoted as a flat project fee after a 20-minute scoping call." },
+  { q: "Who owns the automation once it's built?", a: "You do. Everything runs on accounts you control with zero vendor lock-in." },
+];
 ---
 
 <Layout metadata={metadata}>
+  <ServiceSchema
+    serviceName="AI Automations & Custom Workflows"
+    description={description}
+    url="https://lilosgrowth.com/automations"
+    faqs={faqs}
+  />
+
   <PageHero
-    eyebrow="Automations"
-    titlePrefix="Practical Workflows With"
-    titleHighlight="Human Oversight."
-    description="We scope custom automations around your existing tools, provide a written proposal with clear boundaries, and keep human oversight where judgment or jurisdiction-specific submission applies."
-    primaryCta={{ text: "See Automation Pricing", href: "#automation-pricing" }}
-    secondaryCta={{ text: "Request a Scope", href: "#automation-inquiry" }}
+    eyebrow="AI Automations & Custom Builds"
+    titlePrefix="Eliminate Office Busywork &"
+    titleHighlight="Respond in Seconds."
+    description="Practical automations built for trades, home services, and local operators—from automated electrical permit packets to instant speed-to-lead and invoice chasing."
+    primaryCta={{ text: "Book an Automation Scoping Call", href: "/contact#book" }}
+    secondaryCta={{ text: "See Permit Packet Automation", href: "/automations/electrical-permit-packets" }}
+    trustText="Built around your existing CRM · Fixed-scope pricing · Zero vendor lock-in"
   />
 
-  <section class="bg-white py-20">
+  <section class="bg-white py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Real Work Examples</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">What We Build</span>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          Where Workflows Save Time
+          Automations That Pay for Themselves Fast
         </h2>
       </div>
-      <div class="mt-12 grid gap-8 md:grid-cols-2">
-        {
-          automationExamples.map((ex) => (
-            <Card class="rounded-3xl border border-gray-200 p-8 shadow-sm">
-              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-primary">
-                <span>{ex.number} · {ex.category}</span>
-              </div>
-              <h3 class="mt-3 text-2xl font-extrabold text-heading">{ex.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-gray-600">{ex.description}</p>
-              <p class="mt-4 text-xs font-medium text-gray-500">{ex.detail}</p>
-              {
-                "href" in ex && ex.href && (
-                  <a href={ex.href} class="mt-4 inline-block text-sm font-bold text-primary underline">
-                    {ex.linkText} →
-                  </a>
-                )
-              }
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
-  <StepsGrid title="How We Scope & Deliver" subtitle="Written proposal first, clear handoff, and optional managed support." steps={[...automationSteps]} />
-
-  <section id="automation-pricing" class="bg-white py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Published Starting Points</span>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          Scope-Qualified Pricing
-        </h2>
-        <p class="mt-3 text-sm text-gray-600">
-          Every project starts with a written proposal and fixed scope. Any third-party charges (telephony, messaging, AI API usage, or software subscriptions) are separate when applicable. Monthly support is optional.
-        </p>
-      </div>
-      <div class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
         {
-          automationPricing.map((item) => (
-            <Card class="flex flex-col justify-between rounded-3xl border border-gray-200 p-8 shadow-sm">
+          workflows.map((w) => (
+            <a
+              href={w.href}
+              class:list={[
+                "group flex flex-col justify-between rounded-3xl p-8 no-underline transition-all duration-200 hover:-translate-y-1",
+                w.featured
+                  ? "border-2 border-primary bg-[#111923] text-white shadow-2xl"
+                  : "border border-gray-200 bg-gray-50/60 text-heading shadow-sm hover:border-primary/40 hover:bg-white hover:shadow-xl",
+              ]}
+            >
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-primary">{item.label}</span>
-                <h3 class="mt-2 text-xl font-extrabold text-heading">{item.name}</h3>
-                <div class="mt-4 flex items-baseline gap-2">
-                  <span class="text-3xl font-extrabold text-heading">${item.price.toLocaleString("en-US")}</span>
-                  <span class="text-xs text-gray-500">{item.suffix}</span>
-                </div>
-                <p class="mt-3 text-sm text-gray-600">{item.description}</p>
-                <ul class="mt-6 space-y-2 text-sm text-gray-700">
-                  {item.features.map((f) => <li>✓ {f}</li>)}
-                </ul>
+                <span class:list={["text-xs font-bold uppercase tracking-wider", w.featured ? "text-orange-300" : "text-primary"]}>
+                  {w.tag}
+                </span>
+                <h3 class:list={["mt-3 text-2xl font-extrabold", w.featured ? "text-white" : "text-heading"]}>
+                  {w.title}
+                </h3>
+                <p class:list={["mt-3 text-sm leading-relaxed", w.featured ? "text-gray-300" : "text-gray-600"]}>
+                  {w.description}
+                </p>
               </div>
-              <a href="#automation-inquiry" class="mt-8 block rounded-full bg-secondary px-5 py-3 text-center text-sm font-bold text-white no-underline hover:bg-secondary-hover">
-                Request Written Scope →
-              </a>
-            </Card>
+              <div class:list={["mt-8 text-sm font-bold", w.featured ? "text-orange-300 group-hover:text-white" : "text-primary group-hover:text-primary-hover"]}>
+                {w.cta}
+              </div>
+            </a>
           ))
         }
       </div>
     </div>
   </section>
 
-  <FaqSection
-    title="Automation Questions & Boundaries"
-    faqs={automationFaqs.map((f) => ({ q: f.question, a: f.answer }))}
-  />
+  <StepsGrid title="How We Scope & Ship Automations" subtitle="Practical systems built for real crews—not bloated enterprise software." steps={steps} />
 
-  <section id="automation-inquiry" class="bg-white py-20">
-    <div class="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-[#f8fafc] p-8 shadow-sm">
-      <h2 class="text-2xl font-extrabold text-heading">Request a Written Automation Proposal</h2>
-      <p class="mt-2 text-sm text-gray-600">
-        Tell us what workflow you want to streamline. See our <a href="/privacy" class="text-primary underline">Privacy Policy</a> for how inquiries are handled.
-      </p>
-      <form method="POST" action="https://formspree.io/f/movlbqdk" class="mt-6 space-y-4">
-        <input type="hidden" name="_redirect" value="https://lilosgrowth.com/thank-you" />
-        <input type="hidden" name="inquiry_type" value="automation_services" />
-        <div>
-          <label for="auto-name" class="block text-sm font-semibold text-heading">Your Name</label>
-          <input id="auto-name" name="name" type="text" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm" />
-        </div>
-        <div>
-          <label for="auto-email" class="block text-sm font-semibold text-heading">Email Address</label>
-          <input id="auto-email" name="_replyto" type="email" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm" />
-        </div>
-        <div>
-          <label for="auto-workflow" class="block text-sm font-semibold text-heading">Workflow &amp; Tools Used</label>
-          <textarea id="auto-workflow" name="message" rows="4" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm"></textarea>
-        </div>
-        <Button type="submit" variant="primary" size="lg" class="w-full">Send Workflow Request</Button>
-      </form>
+  <section class="border-t border-gray-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-center text-xl font-extrabold text-heading">Automation Guides &amp; Playbooks</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        {guides.map((g) => (
+          <a href={g.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
+            {g.title} →
+          </a>
+        ))}
+      </div>
     </div>
   </section>
+
+  <FaqSection title="Automation FAQs" faqs={faqs} />
 
   <DarkCta
-    title="Prefer to Talk Through Your Workflow Live?"
-    description="Book a call and we'll review your bottlenecks, systems, and human oversight requirements."
-    buttonText="Book a Call →"
+    title="What Manual Task Is Slowing Your Team Down?"
+    description="Hop on a quick 20-minute scoping call. We'll tell you honestly whether it's worth automating and give you a flat-rate quote."
+    buttonText="Book Your Scoping Call →"
   />
 </Layout>
