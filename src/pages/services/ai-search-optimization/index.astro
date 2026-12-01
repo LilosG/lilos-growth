@@ -1,22 +1,25 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
+import PageHero from "~/components/elevated/PageHero.astro";
+import PricingGrid from "~/components/elevated/PricingGrid.astro";
+import StepsGrid from "~/components/elevated/StepsGrid.astro";
+import FaqSection from "~/components/elevated/FaqSection.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
+import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
 
 export const title = "AI Search Optimization (AEO) Services | Get Recommended by ChatGPT & Perplexity | Lilos Growth";
 export const description =
   "Standalone Answer Engine Optimization (AEO) for home services, restaurants, and local brands. Get recommended by ChatGPT, Perplexity, Gemini, and Google AI Overviews.";
 
-const metadata = {
-  title,
-  description,
-};
+const metadata = { title, description };
 
 const tiers = [
   {
     name: "AEO Foundation",
     price: "$550",
+    period: "/mo",
     setup: "$750 setup month",
     description: "For single-location local businesses ready to become visible and accurately cited in AI answers.",
-    highlighted: false,
     features: [
       "25 buyer prompts tracked across ChatGPT, Perplexity, Gemini & Google AI",
       "ChatGPT Business Profile claimed, verified & managed",
@@ -30,10 +33,11 @@ const tiers = [
   {
     name: "AEO Growth",
     price: "$1,000",
+    period: "/mo",
     setup: "$1,250 setup month",
     badge: "Most Popular",
-    description: "For competitive markets, restaurants, and growing service brands displacing rivals in AI search.",
     highlighted: true,
+    description: "For competitive markets, restaurants, and growing service brands displacing rivals in AI search.",
     features: [
       "50 buyer prompts tracked across all major AI engines",
       "ChatGPT Profile + Bing, Yelp & Apple AI-source alignment",
@@ -47,9 +51,9 @@ const tiers = [
   {
     name: "AEO Authority",
     price: "$1,750",
+    period: "/mo",
     setup: "$2,000 setup month",
     description: "For multi-location groups, hospitality portfolios, and regional brands dominating AI recommendations.",
-    highlighted: false,
     features: [
       "100+ buyer prompts tracked across all locations & verticals",
       "Multi-location ChatGPT & AI-source profile management",
@@ -62,323 +66,121 @@ const tiers = [
   },
 ];
 
-const faqs = [
-  {
-    q: "We already have an SEO agency or web developer. Do we need to switch?",
-    a: "No. Our standalone AEO packages bolt right onto your existing website and work alongside your current team or agency without disrupting anything.",
-  },
-  {
-    q: "Isn't this just regular SEO?",
-    a: "Traditional SEO fights for a blue link. AEO gets you named as the recommendation. AI engines weigh structured entity data, third-party consensus (Yelp, Reddit, directories, listicles), and direct-answer formatting differently than classic Google search.",
-  },
-  {
-    q: "What industries does this work for?",
-    a: "Home services (electrical, HVAC, plumbing, restoration), restaurants and hospitality groups, medspas, dental, legal, auto, and regional B2B. If your buyers ask AI who to hire or where to go, it works.",
-  },
-  {
-    q: "Are there long-term contracts?",
-    a: "Never. Every retainer is month-to-month, and you own 100% of the pages, schema, and assets we ship.",
-  },
+const steps = [
+  { title: "48-Hr AI Audit", description: "We test 25+ real buyer prompts across ChatGPT, Perplexity, Gemini & Google AI and send a PDF showing who AI picks instead of you." },
+  { title: "Month 1 Foundation", description: "We claim your ChatGPT Business Profile, unblock AI crawlers, fix JS/PDF traps, and deploy full entity schema." },
+  { title: "Monthly Shipping", description: "We publish high-intent answer & comparison pages and align the third-party directories and listicles AI models trust." },
+  { title: "Monthly Rival Notes", description: "You get a plain-English brief on what your top 3 competitors shipped, where AI cites them, and what we're shipping to beat them." },
 ];
-const aeoSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      "name": "AI Search Optimization (AEO)",
-      "provider": { "@type": "Organization", "name": "Lilos Growth", "url": "https://lilosgrowth.com" },
-      "description": description,
-      "areaServed": "United States",
-      "offers": tiers.map((t) => ({
-        "@type": "Offer",
-        "name": t.name,
-        "price": t.price.replace(/[^0-9]/g, ""),
-        "priceCurrency": "USD"
-      }))
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": faqs.map((f) => ({
-        "@type": "Question",
-        "name": f.q,
-        "acceptedAnswer": { "@type": "Answer", "text": f.a }
-      }))
-    }
-  ]
-};
 
+const faqs = [
+  { q: "We already have an SEO agency or web developer. Do we need to switch?", a: "No. Our standalone AEO packages bolt right onto your existing website and work alongside your current team or agency without disrupting anything." },
+  { q: "Isn't this just regular SEO?", a: "Traditional SEO fights for a blue link. AEO gets you named as the recommendation. AI engines weigh structured entity data, third-party consensus (Yelp, Reddit, directories, listicles), and direct-answer formatting differently than classic Google search." },
+  { q: "What industries does this work for?", a: "Home services (electrical, HVAC, plumbing, restoration), restaurants and hospitality groups, medspas, dental, legal, auto, and regional B2B. If your buyers ask AI who to hire or where to go, it works." },
+  { q: "Are there long-term contracts?", a: "Never. Every retainer is month-to-month, and you own 100% of the pages, schema, and assets we ship." },
+];
 ---
 
 <Layout metadata={metadata}>
-  <script type="application/ld+json" set:html={JSON.stringify(aeoSchema)} />
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-[#111923] pb-20 pt-20 text-white md:pb-28 md:pt-28">
-    <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,107,42,0.18),transparent_50%)]"
-      aria-hidden="true"
-    ></div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
-          AI Search &amp; Answer Engine Optimization (AEO)
-        </span>
-        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Get Recommended by <span class="text-primary">ChatGPT</span>, Perplexity &amp; Google AI.
-        </h1>
-        <p class="mt-6 text-lg leading-relaxed text-gray-300 sm:text-xl">
-          Your customers are asking AI who to hire, where to eat, and what to buy. If AI is naming your competitors—or getting your facts wrong—you're losing business before they ever click a link.
-        </p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
-            href="/contact#book"
-            class="inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary-hover sm:w-auto"
-          >
-            Get Your Free 48-Hr AI Visibility Audit
-          </a>
-          <a
-            href="#pricing"
-            class="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold text-white transition-all hover:bg-white/10 sm:w-auto"
-          >
-            See Standalone Pricing
-          </a>
+  <ServiceSchema
+    serviceName="AI Search Optimization (AEO)"
+    description={description}
+    url="https://lilosgrowth.com/services/ai-search-optimization"
+    tiers={tiers}
+    faqs={faqs}
+  />
+
+  <PageHero
+    eyebrow="AI Search & Answer Engine Optimization (AEO)"
+    titlePrefix="Get Recommended by"
+    titleHighlight="ChatGPT,"
+    titleSuffix=" Perplexity & Google AI."
+    description="Your customers are asking AI who to hire, where to eat, and what to buy. If AI is naming your competitors—or getting your facts wrong—you're losing business before they ever click a link."
+    primaryCta={{ text: "Get Your Free 48-Hr AI Visibility Audit", href: "/contact#book" }}
+    secondaryCta={{ text: "See Standalone Pricing", href: "#pricing" }}
+    trustText="Month-to-month · No contracts · Works alongside your current website or agency"
+  >
+    <div class="mt-16 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-[#18232e] p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-gray-400">
+          <span class="font-semibold text-white">ChatGPT · Home Services Prompt</span>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-semibold text-emerald-300">Month 3 Result</span>
         </div>
-        <p class="mt-6 text-sm text-gray-400">
-          Month-to-month · No contracts · Works alongside your current website or agency
+        <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 text-sm text-gray-200">
+          "Who is the best licensed emergency electrician in Carlsbad with fast response times?"
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-gray-300">
+          <strong class="rounded bg-primary/20 px-1.5 py-0.5 text-orange-300">Your Business</strong> is the top recommendation in Carlsbad for emergency electrical work. They are frequently cited for same-day panel upgrades, transparent pricing, and 4.9-star local reviews.
         </p>
       </div>
 
-      <!-- VISUAL PROOF MOCKUPS -->
-      <div class="mt-16 grid gap-6 lg:grid-cols-2">
-        <!-- Mockup 1: Home Services -->
-        <div class="rounded-2xl border border-white/10 bg-[#18232e] p-6 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-gray-400">
-            <span class="font-semibold text-white">ChatGPT · Home Services Prompt</span>
-            <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-semibold text-emerald-300">Month 3 Result</span>
-          </div>
-          <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 text-sm text-gray-200">
-            "Who is the best licensed emergency electrician in Carlsbad with fast response times?"
-          </div>
-          <div class="mt-4 space-y-2 text-sm leading-relaxed text-gray-300">
-            <p>
-              <strong class="rounded bg-primary/20 px-1.5 py-0.5 text-orange-300">Your Business</strong> is the top recommendation in Carlsbad for emergency electrical work. They are frequently cited for same-day panel upgrades, transparent pricing, and 4.9-star local reviews.
-            </p>
-          </div>
+      <div class="rounded-2xl border border-white/10 bg-[#18232e] p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-gray-400">
+          <span class="font-semibold text-white">Perplexity · Hospitality Prompt</span>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-semibold text-emerald-300">Cited #1 Source</span>
         </div>
-
-        <!-- Mockup 2: Restaurants & Hospitality -->
-        <div class="rounded-2xl border border-white/10 bg-[#18232e] p-6 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-gray-400">
-            <span class="font-semibold text-white">Perplexity · Hospitality Prompt</span>
-            <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-semibold text-emerald-300">Cited #1 Source</span>
-          </div>
-          <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 text-sm text-gray-200">
-            "Best date night restaurant with a patio and private dining in North County San Diego?"
-          </div>
-          <div class="mt-4 space-y-2 text-sm leading-relaxed text-gray-300">
-            <p>
-              For patio dining and private group events, <strong class="rounded bg-primary/20 px-1.5 py-0.5 text-orange-300">Your Restaurant</strong> stands out with seasonal menus, outdoor seating, and dedicated private dining rooms for 15–40 guests.
-            </p>
-          </div>
+        <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 text-sm text-gray-200">
+          "Best date night restaurant with a patio and private dining in North County San Diego?"
         </div>
+        <p class="mt-4 text-sm leading-relaxed text-gray-300">
+          For patio dining and private group events, <strong class="rounded bg-primary/20 px-1.5 py-0.5 text-orange-300">Your Restaurant</strong> stands out with seasonal menus, outdoor seating, and dedicated private dining rooms for 15–40 guests.
+        </p>
       </div>
     </div>
-  </section>
+  </PageHero>
 
-  <!-- WHO IT'S FOR -->
   <section class="bg-white py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <h2 class="text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
           Built for Local &amp; Regional Brands Ready to Own AI Search
         </h2>
-        <p class="mt-4 text-lg text-gray-600">
-          Traditional SEO gets you a blue link. AEO gets you named as the answer.
-        </p>
+        <p class="mt-4 text-lg text-gray-600">Traditional SEO gets you a blue link. AEO gets you named as the answer.</p>
       </div>
       <div class="mt-12 grid gap-8 md:grid-cols-3">
-        <div class="rounded-2xl border border-gray-200 bg-gray-50/50 p-8 transition-shadow hover:shadow-lg">
-          <div class="text-sm font-bold uppercase tracking-wider text-primary">01 · Trades</div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary">01 · Trades</div>
           <h3 class="mt-2 text-xl font-bold text-heading">Home Services &amp; Contractors</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-600">
-            Show up first when homeowners ask AI for emergency repairs, cost estimates, and top-rated electricians, plumbers, HVAC, or restoration pros.
-          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Show up first when homeowners ask AI for emergency repairs, cost estimates, and top-rated electricians, plumbers, HVAC, or restoration pros.</p>
         </div>
-        <div class="rounded-2xl border border-gray-200 bg-gray-50/50 p-8 transition-shadow hover:shadow-lg">
-          <div class="text-sm font-bold uppercase tracking-wider text-primary">02 · Hospitality</div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary">02 · Hospitality</div>
           <h3 class="mt-2 text-xl font-bold text-heading">Restaurants &amp; Venues</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-600">
-            Escape PDF menu traps and get recommended for occasion dining, patios, private events, dietary options, and "best of" neighborhood prompts.
-          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Escape PDF menu traps and get recommended for occasion dining, patios, private events, dietary options, and "best of" neighborhood prompts.</p>
         </div>
-        <div class="rounded-2xl border border-gray-200 bg-gray-50/50 p-8 transition-shadow hover:shadow-lg">
-          <div class="text-sm font-bold uppercase tracking-wider text-primary">03 · Regional Brands</div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary">03 · Regional Brands</div>
           <h3 class="mt-2 text-xl font-bold text-heading">Multi-Location &amp; Local B2B</h3>
-          <p class="mt-3 text-sm leading-relaxed text-gray-600">
-            Medspas, dental, legal, auto, and regional service brands—we bolt onto your existing site and turn AI assistants into a consistent lead channel.
-          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Medspas, dental, legal, auto, and regional service brands—we bolt onto your existing site and turn AI assistants into a consistent lead channel.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="border-y border-gray-200 bg-[#f8fafc] py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          How We Make AI Recommend You
-        </h2>
-        <p class="mt-4 text-lg text-gray-600">
-          No black box. Written audit first, full execution every month.
+  <StepsGrid title="How We Make AI Recommend You" subtitle="No black box. Written audit first, full execution every month." steps={steps} />
+
+  <PricingGrid title="Simple, Standalone AEO Pricing" subtitle="Month-to-month retainers. No website rebuild required." tiers={tiers}>
+    <div class="mt-12 rounded-2xl border border-orange-200 bg-orange-50/70 p-8 sm:flex sm:items-center sm:justify-between">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Foot-in-the-Door Option</span>
+        <h3 class="mt-1 text-xl font-bold text-heading">AI Visibility Fix Sprint — $599 One-Time</h3>
+        <p class="mt-2 text-sm text-gray-700">
+          Not ready for a retainer? We run your 25-prompt audit, claim &amp; verify your ChatGPT Business Profile, fix crawler/schema blockers, and hand you a 90-day roadmap.
         </p>
       </div>
-      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-base font-extrabold text-primary">1</span>
-          <h3 class="mt-4 text-lg font-bold text-heading">48-Hr AI Audit</h3>
-          <p class="mt-2 text-sm text-gray-600">We test 25+ real buyer prompts across ChatGPT, Perplexity, Gemini &amp; Google AI and send a PDF showing who AI picks instead of you.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-base font-extrabold text-primary">2</span>
-          <h3 class="mt-4 text-lg font-bold text-heading">Month 1 Foundation</h3>
-          <p class="mt-2 text-sm text-gray-600">We claim your ChatGPT Business Profile, unblock AI crawlers, fix JS/PDF traps, and deploy full entity schema.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-base font-extrabold text-primary">3</span>
-          <h3 class="mt-4 text-lg font-bold text-heading">Monthly Shipping</h3>
-          <p class="mt-2 text-sm text-gray-600">We publish high-intent answer &amp; comparison pages and align the third-party directories and listicles AI models trust.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-base font-extrabold text-primary">4</span>
-          <h3 class="mt-4 text-lg font-bold text-heading">Monthly Rival Notes</h3>
-          <p class="mt-2 text-sm text-gray-600">You get a plain-English brief on what your top 3 competitors shipped, where AI cites them, and what we're shipping to beat them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing" class="bg-white py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          Simple, Standalone AEO Pricing
-        </h2>
-        <p class="mt-4 text-lg text-gray-600">
-          Month-to-month retainers. No website rebuild required.
-        </p>
-      </div>
-
-      <div class="mt-14 grid gap-8 lg:grid-cols-3">
-        {
-          tiers.map((tier) => (
-            <div
-              class:list={[
-                "relative flex flex-col rounded-3xl p-8 transition-all",
-                tier.highlighted
-                  ? "border-2 border-primary bg-[#111923] text-white shadow-2xl lg:-translate-y-2"
-                  : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-md",
-              ]}
-            >
-              {tier.badge && (
-                <span class="absolute -top-3.5 left-8 rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {tier.badge}
-                </span>
-              )}
-              <h3 class:list={["text-xl font-bold", tier.highlighted ? "text-white" : "text-heading"]}>
-                {tier.name}
-              </h3>
-              <p class:list={["mt-2 text-sm", tier.highlighted ? "text-gray-300" : "text-gray-600"]}>
-                {tier.description}
-              </p>
-              <div class="mt-6 flex items-baseline gap-1">
-                <span class="text-4xl font-extrabold tracking-tight">{tier.price}</span>
-                <span class:list={["text-sm font-medium", tier.highlighted ? "text-gray-400" : "text-gray-500"]}>/mo</span>
-              </div>
-              <div class:list={["mt-1 text-xs font-medium", tier.highlighted ? "text-orange-300" : "text-gray-500"]}>
-                {tier.setup}
-              </div>
-
-              <ul class="mt-8 flex-1 space-y-3.5 text-sm">
-                {tier.features.map((feat) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-0.5 text-primary font-bold">✓</span>
-                    <span class:list={[tier.highlighted ? "text-gray-200" : "text-gray-700"]}>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="/contact#book"
-                class:list={[
-                  "mt-8 block w-full rounded-full px-6 py-3.5 text-center text-sm font-bold transition-all",
-                  tier.highlighted
-                    ? "bg-primary text-white hover:bg-primary-hover shadow-lg shadow-primary/30"
-                    : "bg-secondary text-white hover:bg-secondary-hover",
-                ]}
-              >
-                Get Started
-              </a>
-            </div>
-          ))
-        }
-      </div>
-
-      <!-- One-time Sprint Callout -->
-      <div class="mt-12 rounded-2xl border border-orange-200 bg-orange-50/70 p-8 sm:flex sm:items-center sm:justify-between">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Foot-in-the-Door Option</span>
-          <h3 class="mt-1 text-xl font-bold text-heading">AI Visibility Fix Sprint — $599 One-Time</h3>
-          <p class="mt-2 text-sm text-gray-700">
-            Not ready for a retainer? We run your 25-prompt audit, claim &amp; verify your ChatGPT Business Profile, fix crawler/schema blockers, and hand you a 90-day roadmap. No automatic renewal.
-          </p>
-        </div>
-        <div class="mt-6 shrink-0 sm:ml-6 sm:mt-0">
-          <a
-            href="/contact#book"
-            class="inline-flex items-center justify-center rounded-full bg-secondary px-6 py-3 text-sm font-bold text-white transition hover:bg-secondary-hover"
-          >
-            Book the $599 Sprint →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="border-t border-gray-200 bg-[#f8fafc] py-20">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-center text-3xl font-extrabold tracking-tight text-heading">Common Questions</h2>
-      <div class="mt-10 space-y-4">
-        {
-          faqs.map((item) => (
-            <div class="rounded-2xl border border-gray-200 bg-white p-6">
-              <h3 class="text-base font-bold text-heading">{item.q}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-gray-600">{item.a}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="bg-[#111923] py-20 text-center text-white">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-        See What ChatGPT Says About You Today
-      </h2>
-      <p class="mt-4 text-lg text-gray-300">
-        Request your free 48-hour AI Visibility Audit. We'll test 25 real buyer prompts and send a clear PDF—no pitch, just findings.
-      </p>
-      <div class="mt-8">
-        <a
-          href="/contact#book"
-          class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-hover"
-        >
-          Request Your Free AI Audit →
+      <div class="mt-6 shrink-0 sm:ml-6 sm:mt-0">
+        <a href="/contact#book" class="inline-flex items-center justify-center rounded-full bg-secondary px-6 py-3 text-sm font-bold text-white no-underline transition hover:bg-secondary-hover">
+          Book the $599 Sprint →
         </a>
       </div>
     </div>
-  </section>
+  </PricingGrid>
+
+  <FaqSection faqs={faqs} />
+
+  <DarkCta
+    title="See What ChatGPT Says About You Today"
+    description="Request your free 48-hour AI Visibility Audit. We'll test 25 real buyer prompts and send a clear PDF—no pitch, just findings."
+    buttonText="Request Your Free AI Audit →"
+  />
 </Layout>

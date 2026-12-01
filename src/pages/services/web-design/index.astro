@@ -1,360 +1,134 @@
 ---
-import { locationPath } from "~/lib/routes";
 import Layout from "~/layouts/PageLayout.astro";
-import MarketLinks from "~/components/sections/MarketLinks.astro";
-import CheckListItem from "~/components/ui/CheckListItem.astro";
-import Button from "~/components/ui/Button.astro";
-import Badge from "~/components/ui/Badge.astro";
-import Card from "~/components/ui/Card.astro";
-import FeatureCard from "~/components/sections/FeatureCard.astro";
-import { Icon } from "astro-icon/components";
-import { websiteBuilds, websiteAsAService } from "~/data/packages";
+import PageHero from "~/components/elevated/PageHero.astro";
+import PricingGrid from "~/components/elevated/PricingGrid.astro";
+import StepsGrid from "~/components/elevated/StepsGrid.astro";
+import FaqSection from "~/components/elevated/FaqSection.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
+import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
 
-export const title = "Website Design & Development for Service Businesses";
+export const title = "Website Design, Astro Builds & Managed Hosting | Lilos Growth";
 export const description =
-  "Modern, mobile-optimized websites that convert. One-time website builds for service businesses — fast launches, SEO-ready structure, and conversion-first design.";
+  "Fast, schema-first Astro + Tailwind websites built to rank on Google and get cited by ChatGPT. Starting at $1,250 one-time or $199/mo Website as a Service.";
 
-const features = [
-  "Mobile-Responsive Design",
-  "On-Brand Copy & CTAs",
-  "SEO-Friendly Architecture",
-  "Titles, Metas & Headings",
-  "Schema Markup",
-  "Lead Forms / Click-to-Call",
-  "Analytics & Tracking Setup",
+const metadata = { title, description };
+
+const tiers = [
+  {
+    name: "Starter Website",
+    price: "$1,250",
+    period: "one-time",
+    setup: "Or $1,000 bundled with any retainer",
+    description: "Fast, clean Astro + Tailwind site built for local credibility and immediate lead capture.",
+    ctaText: "Start Starter Build",
+    features: [
+      "Up to 10 custom-designed pages",
+      "Astro + Tailwind + Vercel (95+ Core Web Vitals)",
+      "LocalBusiness & Service schema installed",
+      "GA4, Search Console & call/form tracking setup",
+      "Mobile-first conversion UX",
+      "100% ownership of domain, code & hosting",
+    ],
+  },
+  {
+    name: "Launch Website",
+    price: "$2,250",
+    period: "one-time",
+    setup: "Built to rank within 30 days of launch",
+    badge: "Most Popular",
+    highlighted: true,
+    ctaText: "Start Launch Build",
+    features: [
+      "30+ pages at launch (full service × city page matrix)",
+      "Astro + Tailwind + Vercel schema-first architecture",
+      "Full entity graph, FAQ & LocalBusiness schema",
+      "AI-crawler optimized HTML (zero JS-rendering traps)",
+      "Custom lead forms, review widgets & speed optimization",
+      "100% ownership of domain, code & content",
+    ],
+  },
+  {
+    name: "Website as a Service",
+    price: "$199",
+    period: "/mo",
+    setup: "$0 upfront build fee · Month-to-month",
+    description: "Zero-upfront website design, managed hosting, security, and ongoing content updates.",
+    ctaText: "Start at $199/mo",
+    features: [
+      "Custom Astro website built & launched for you",
+      "Managed Vercel hosting, SSL & daily monitoring",
+      "Monthly text, photo & offer updates included",
+      "Technical SEO & schema kept up to date",
+      "Cancel anytime with 30 days notice",
+    ],
+  },
 ];
 
-const trustReasons = [
-  {
-    icon: "tabler:target",
-    title: "Built for Real-World Leads",
-    description: "Clear calls-to-action, trust elements, and fast paths to call or book.",
-  },
-  {
-    icon: "tabler:seo",
-    title: "SEO-Ready Structure",
-    description: "Titles, headings, internal links, and schema done right from day one.",
-  },
-  {
-    icon: "tabler:clock-bolt",
-    title: "Fast Turnarounds",
-    description: "Tight timelines without cutting corners.",
-  },
+const steps = [
+  { title: "Architecture & Copy", description: "We map out your service × city page matrix, conversion paths, and direct-answer copy before writing a line of code." },
+  { title: "Astro + Tailwind Build", description: "Clean, zero-bloat static HTML deployed on Vercel's edge network so Google and AI crawlers read every word instantly." },
+  { title: "Schema & Tracking", description: "Full LocalBusiness, Service, and FAQPage JSON-LD schema plus GA4, Search Console, and call/form attribution." },
+  { title: "Launch & Rank", description: "Clean redirects from your old site so zero SEO equity is lost, with indexing verified on Google and Bing." },
+];
+
+const markets = [
+  { name: "Web Design San Diego", href: "/locations/san-diego/web-design" },
+  { name: "Web Design Los Angeles", href: "/locations/los-angeles/web-design" },
+  { name: "Web Design Orange County", href: "/locations/orange-county/web-design" },
+  { name: "Web Design Las Vegas", href: "/locations/las-vegas/web-design" },
+  { name: "Web Design Phoenix", href: "/locations/phoenix/web-design" },
+  { name: "Web Design Dallas", href: "/locations/dallas/web-design" },
 ];
 
 const faqs = [
-  {
-    question: "Do I own the website?",
-    answer: "Yes. These are one-time projects — you fully own the finished site.",
-  },
-  {
-    question: "Is hosting included?",
-    answer:
-      "Hosting and ongoing updates are available through our $199/mo Website as a Service plan — optional and month-to-month.",
-  },
-  {
-    question: "How quickly can my site be live?",
-    answer: "Starter: 1–2 weeks; Growth: 2–4 weeks (content readiness affects timelines).",
-  },
-  {
-    question: "Can you help with SEO after launch?",
-    answer: "Absolutely — pair your site with our Local SEO plans for steady growth.",
-  },
-  {
-    question: "Do the two tiers use different technology?",
-    answer:
-      "No. Both tiers are built on the exact same scalable Astro framework. Starter launches with your core pages live; Growth launches with your full city × service matrix live. You can add cities or services to either one later, cheaply, because the framework's already built.",
-  },
+  { q: "Why Astro instead of WordPress or Wix?", a: "WordPress sites rely on bloated plugins and slow databases that hurt Core Web Vitals. Astro compiles to pure, ultra-fast HTML that loads instantly on mobile and gives Google and AI bots clean, JS-free markup to cite." },
+  { q: "Do I own my website and domain?", a: "Yes—100%. On one-time builds, you own the domain, GitHub repo, code, content, and hosting. No hostage websites." },
+  { q: "How long does a build take?", a: "Starter builds launch in 2–3 weeks. Full 30-page Launch builds typically go live in 3–4 weeks." },
+  { q: "Can you host and maintain the site for us?", a: "Yes. Hosting is included in our Website as a Service ($199/mo) plan and available as a lightweight add-on for one-time builds." },
 ];
 ---
 
-<Layout
-  title={title}
-  description={description}
-  breadcrumbs={[
-    { name: "Home", item: "https://lilosgrowth.com/" },
-    { name: "Services", item: "https://lilosgrowth.com/services" },
-    { name: "Website Design", item: "https://lilosgrowth.com/services/web-design" },
-  ]}
-  schema={[
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": "https://lilosgrowth.com/services/web-design#service",
-      name: "Website Design & Development for Local Businesses",
-      description:
-        "Website builds on Astro and Tailwind CSS for local service businesses, hospitality, and specialized commercial companies. Conversion-ready, SEO-native, schema-marked up, same scalable framework on every tier.",
-      provider: { "@id": "https://lilosgrowth.com/#org" },
-      areaServed: { "@type": "Country", name: "United States" },
-      url: "https://lilosgrowth.com/services/web-design",
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Starter Build",
-          priceCurrency: "USD",
-          price: "1250",
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: "Growth Build",
-          priceCurrency: "USD",
-          price: "2250",
-          availability: "https://schema.org/InStock",
-        },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do I own the website after the build?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Website builds are one-time projects, starting at $1,250. You own the finished site outright.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is hosting included?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Hosting and ongoing updates are available through our $199/mo Website as a Service plan. It is optional and month-to-month.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How quickly can my site be live?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Starter delivery is 1-2 weeks; Growth is 2-4 weeks. Timeline depends on how quickly client content is provided.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can you help with SEO after launch?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. The site build includes SEO foundations. Pair it with a monthly retainer for ongoing local SEO management.",
-          },
-        },
-      ],
-    },
-  ]}
->
-  <!-- HERO -->
-  <section
-    class="relative flex min-h-[440px] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-secondary to-secondary-dark pb-16 pt-12"
-  >
-    <div
-      class="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-4 text-center"
-    >
-      <h1
-        class="font-heading text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl"
-      >
-        Website Design &amp; Development
-      </h1>
-      <span class="text-accent block text-base font-semibold uppercase tracking-wider md:text-lg">
-        Built for Local Businesses
-      </span>
-      <p class="max-w-2xl text-base font-medium leading-relaxed text-white/90">
-        Fast-launching sites built to generate calls, bookings, and inquiries — the same scalable
-        Astro framework on every tier, SEO-ready and structured for how search works now.
-      </p>
+<Layout metadata={metadata}>
+  <ServiceSchema
+    serviceName="Website Design & Development"
+    description={description}
+    url="https://lilosgrowth.com/services/web-design"
+    tiers={tiers}
+    faqs={faqs}
+  />
 
-      <div class="flex flex-wrap justify-center gap-3">
-        <Button href="#pricing" variant="primary" size="lg">
-          See Packages
-          <Icon name="tabler:arrow-right" class="ml-2 h-4 w-4" slot="icon-right" />
-        </Button>
-        <Button href="#faq" variant="secondary" size="lg">
-          FAQ
-          <Icon name="tabler:arrow-right" class="ml-2 h-4 w-4" slot="icon-right" />
-        </Button>
+  <PageHero
+    eyebrow="Websites & Managed Hosting"
+    titlePrefix="Fast, Schema-First Websites"
+    titleHighlight="Built to Rank & Convert."
+    description="No bloated WordPress templates. We engineer ultra-fast Astro + Tailwind sites designed for Google crawlers, AI assistants, and local buyers ready to book."
+    primaryCta={{ text: "Book a Website Strategy Call", href: "/contact#book" }}
+    secondaryCta={{ text: "See Website Pricing", href: "#pricing" }}
+    trustText="95+ Core Web Vitals · Full schema built in · 100% ownership"
+  />
+
+  <StepsGrid title="How We Build Sites That Rank" subtitle="Engineered from day one for speed, SEO, AEO, and lead conversion." steps={steps} />
+
+  <PricingGrid title="Website Build & Hosting Plans" subtitle="One-time builds you own outright, or $0-upfront Website as a Service." tiers={tiers} />
+
+  <section class="border-t border-gray-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="text-xl font-extrabold text-heading">Web Design by Market</h2>
+      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+        {markets.map((m) => (
+          <a href={m.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
+            {m.name}
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- WHAT'S INCLUDED -->
-  <section class="border-t border-gray-100 bg-background-cream py-12">
-    <div class="mx-auto max-w-5xl px-4 text-center">
-      <h2 class="mb-3 font-heading text-xl font-bold text-heading md:text-2xl">What You Get</h2>
-      <p class="mb-6 text-base text-body">
-        A conversion-ready site with clean structure, local SEO fundamentals, and everything needed
-        for a strong launch.
-      </p>
+  <FaqSection title="Website Design FAQs" faqs={faqs} />
 
-      <div class="flex flex-wrap justify-center gap-3">
-        {
-          features.map((feature) => (
-            <Badge variant="primary" size="lg">
-              {feature}
-            </Badge>
-          ))
-        }
-      </div>
-
-      <p class="mt-4 text-sm text-body-light">
-        Need ongoing hosting/updates? See <a
-          href="/packages#packages"
-          class="text-primary underline hover:text-primary-dark">Website-as-a-Service</a
-        >.
-      </p>
-    </div>
-  </section>
-
-  <!-- BUILD + MAINTENANCE PRICING -->
-  <section id="pricing" class="border-t border-gray-100 bg-white py-20">
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="mb-10 text-center">
-        <h2 class="font-heading text-2xl font-bold text-heading md:text-3xl">Website Build</h2>
-        <p class="mt-3 text-base text-body">
-          Same scalable Astro framework, every tier. Tiers differ by how much of your city × service
-          matrix is live at launch — not by rationing pages.
-        </p>
-      </div>
-
-      <div class="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {
-          websiteBuilds.map((build) => (
-            <div
-              class={`overflow-hidden rounded-3xl border p-8 shadow-sm ${build.featured ? "ring-primary/20 border-primary ring-2" : "border-gray-200"}`}
-            >
-              {build.featured && (
-                <span class="mb-3 inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  Most Popular
-                </span>
-              )}
-              <h3 class="font-heading text-xl font-bold text-heading">{build.name}</h3>
-              <div class="mt-2 flex items-baseline gap-1">
-                <span class="font-heading text-4xl font-extrabold text-primary">
-                  ${build.price.toLocaleString()}
-                </span>
-                <span class="text-sm text-body">one-time</span>
-              </div>
-              <p class="mt-1 text-xs font-semibold text-primary">
-                ${build.bundledPrice.toLocaleString()} flat if bundled with any ongoing GBP/SEO
-                package
-              </p>
-              <p class="mt-2 text-xs text-muted">{build.timeline}</p>
-              <div class="my-5 h-px bg-gray-100" />
-              <p class="mb-1 text-sm text-body">{build.description}</p>
-              <p class="mb-5 text-xs italic text-muted">{build.bestFor}</p>
-              <ul class="space-y-2.5 text-sm text-body">
-                {build.inclusions.map((inc) => (
-                  <CheckListItem>{inc}</CheckListItem>
-                ))}
-              </ul>
-              <a
-                href="/contact#book"
-                data-evt="cta_webdesign_build"
-                class={`mt-8 inline-block w-full rounded-xl px-6 py-3 text-center text-sm font-semibold shadow transition ${build.featured ? "bg-primary text-white hover:bg-primary-dark" : "border-2 border-primary text-primary hover:bg-primary hover:text-white"}`}
-              >
-                Start Your Build
-              </a>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="bg-cream mx-auto max-w-md rounded-2xl border border-gray-200 p-8">
-        <h3 class="mb-1 font-heading text-base font-bold text-heading">
-          {websiteAsAService.name}
-        </h3>
-        <div class="flex items-baseline gap-1">
-          <span class="font-heading text-2xl font-extrabold text-primary"
-            >${websiteAsAService.price}</span
-          >
-          <span class="text-sm text-body">/mo</span>
-        </div>
-        <p class="mt-3 text-sm text-body">
-          Keep your site fast, secure, and up to date. Month-to-month, no commitment.
-        </p>
-        <ul class="mt-4 space-y-2 text-sm text-body">
-          {websiteAsAService.inclusions.map((inc) => <CheckListItem>{inc}</CheckListItem>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY CHOOSE US -->
-  <section class="border-t border-gray-100 bg-white py-16" id="why">
-    <div class="mx-auto max-w-6xl px-4">
-      <h2 class="mb-8 text-center font-heading text-xl font-bold text-heading md:text-2xl">
-        Why Businesses Choose Lilos Growth
-      </h2>
-
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-        {
-          trustReasons.map((reason) => (
-            <FeatureCard icon={reason.icon} title={reason.title} description={reason.description} />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- RELATED WEBSITE AND SEARCH RESOURCES -->
-  <section
-    class="border-t border-gray-100 bg-white py-12"
-    aria-label="Related website and search resources"
-  >
-    <div class="mx-auto max-w-5xl px-4">
-      <h2 class="mb-3 font-heading text-xl font-bold text-heading md:text-2xl">
-        Build a Website That Supports Local Discovery
-      </h2>
-      <p class="max-w-3xl text-base leading-relaxed text-body">
-        A useful website gives visitors clear service information and a direct path to inquire or
-        book. Pair a new build with <a
-          href="/services/local-seo"
-          class="font-semibold text-primary underline underline-offset-4">local SEO services</a
-        >, review our <a
-          href={locationPath("san-diego")}
-          class="font-semibold text-primary underline underline-offset-4"
-          >San Diego search strategy</a
-        >, or see <a href="/results" class="font-semibold text-primary underline underline-offset-4"
-          >client project examples</a
-        >.
-      </p>
-    </div>
-  </section>
-
-  <MarketLinks kind="web-design" />
-
-  <!-- FAQ -->
-  <section class="border-t border-gray-100 bg-background-cream py-16" id="faq">
-    <div class="mx-auto max-w-4xl px-4">
-      <h2 class="mb-8 text-center font-heading text-xl font-bold text-heading md:text-2xl">
-        Website Design &amp; Development: FAQs
-      </h2>
-
-      <div class="space-y-4">
-        {
-          faqs.map((faq, index) => (
-            <Card variant={index % 2 === 0 ? "elevated" : "default"}>
-              <h3 class="mb-2 font-heading text-base font-semibold text-heading md:text-lg">
-                {faq.question}
-              </h3>
-              <p class="text-sm text-body md:text-base" set:html={faq.answer} />
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="bg-gradient-to-br from-primary to-primary-dark py-12">
-    <div class="mx-auto max-w-3xl px-4 text-center">
-      <h2 class="mb-3 font-heading text-xl font-extrabold text-white md:text-2xl">
-        Ready to Launch a Site That Converts?
-      </h2>
-      <p class="mb-6 text-base text-white/90">
-        Book a quick call. We'll map your pages, timeline, and next steps.
-      </p>
-      <Button href="/contact#book" variant="white" size="lg"> Book My Free Website Plan </Button>
-    </div>
-  </section>
+  <DarkCta
+    title="Ready to Launch a Site That Actually Converts?"
+    description="Let's map out your page architecture, timeline, and conversion goals on a quick 20-minute strategy call."
+    buttonText="Book Your Free Strategy Call →"
+  />
 </Layout>

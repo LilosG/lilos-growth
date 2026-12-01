@@ -1,0 +1,92 @@
+---
+export interface PricingTier {
+  name: string;
+  price: string;
+  period: string;
+  setup: string;
+  badge?: string;
+  description: string;
+  highlighted?: boolean;
+  ctaText?: string;
+  ctaHref?: string;
+  features: string[];
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  tiers: PricingTier[];
+}
+
+const { id = "pricing", eyebrow = "Transparent Pricing", title, subtitle, tiers } = Astro.props;
+---
+
+<section id={id} class="bg-white py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-primary">{eyebrow}</span>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">{title}</h2>
+      <p class="mt-4 text-lg text-gray-600">{subtitle}</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 lg:grid-cols-3">
+      {
+        tiers.map((tier) => (
+          <div
+            class:list={[
+              "relative flex flex-col rounded-3xl p-8 transition-all",
+              tier.highlighted
+                ? "border-2 border-primary bg-[#111923] text-white shadow-2xl lg:-translate-y-2"
+                : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-md",
+            ]}
+          >
+            {tier.badge && (
+              <span class="absolute -top-3.5 left-8 rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                {tier.badge}
+              </span>
+            )}
+            <h3 class:list={["text-xl font-bold", tier.highlighted ? "text-white" : "text-heading"]}>
+              {tier.name}
+            </h3>
+            <p class:list={["mt-2 text-sm", tier.highlighted ? "text-gray-300" : "text-gray-600"]}>
+              {tier.description}
+            </p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold tracking-tight">{tier.price}</span>
+              <span class:list={["text-sm font-medium", tier.highlighted ? "text-gray-400" : "text-gray-500"]}>
+                {tier.period}
+              </span>
+            </div>
+            <div class:list={["mt-1 text-xs font-medium", tier.highlighted ? "text-orange-300" : "text-gray-500"]}>
+              {tier.setup}
+            </div>
+
+            <ul class="mt-8 flex-1 space-y-3 text-sm">
+              {tier.features.map((feat) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 font-bold text-primary">✓</span>
+                  <span class:list={[tier.highlighted ? "text-gray-200" : "text-gray-700"]}>{feat}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={tier.ctaHref ?? "/contact#book"}
+              class:list={[
+                "mt-8 block w-full rounded-full px-6 py-3.5 text-center text-sm font-bold no-underline transition-all",
+                tier.highlighted
+                  ? "bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-hover"
+                  : "bg-secondary text-white hover:bg-secondary-hover",
+              ]}
+            >
+              {tier.ctaText ?? "Get Started"}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    <slot />
+  </div>
+</section>

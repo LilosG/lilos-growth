@@ -1,0 +1,62 @@
+---
+import type { PricingTier } from "./PricingGrid.astro";
+import type { FaqItem } from "./FaqSection.astro";
+
+interface Props {
+  serviceName: string;
+  description: string;
+  url: string;
+  tiers?: PricingTier[];
+  faqs?: FaqItem[];
+}
+
+const { serviceName, description, url, tiers = [], faqs = [] } = Astro.props;
+
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Service",
+    name: serviceName,
+    description,
+    url,
+    provider: {
+      "@type": "Organization",
+      name: "Lilos Growth",
+      url: "https://lilosgrowth.com",
+    },
+    areaServed: "United States",
+    ...(tiers.length > 0
+      ? {
+          offers: tiers.map((t) => ({
+            "@type": "Offer",
+            name: t.name,
+            price: t.price.replace(/[^0-9]/g, ""),
+            priceCurrency: "USD",
+          })),
+        }
+      : {}),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://lilosgrowth.com" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://lilosgrowth.com/services" },
+      { "@type": "ListItem", position: 3, name: serviceName, item: url },
+    ],
+  },
+];
+
+if (faqs.length > 0) {
+  graph.push({
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  });
+}
+
+const schema = { "@context": "https://schema.org", "@graph": graph };
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

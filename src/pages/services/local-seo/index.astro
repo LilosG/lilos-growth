@@ -1,282 +1,176 @@
 ---
-import { locationPath } from "~/lib/routes";
 import Layout from "~/layouts/PageLayout.astro";
-import MarketLinks from "~/components/sections/MarketLinks.astro";
-import Button from "~/components/ui/Button.astro";
-import Badge from "~/components/ui/Badge.astro";
-import Card from "~/components/ui/Card.astro";
-import PricingCard from "~/components/sections/PricingCard.astro";
-import ProcessStep from "~/components/sections/ProcessStep.astro";
-import { Icon } from "astro-icon/components";
-import { seoTiers } from "~/data/packages";
+import PageHero from "~/components/elevated/PageHero.astro";
+import PricingGrid from "~/components/elevated/PricingGrid.astro";
+import StepsGrid from "~/components/elevated/StepsGrid.astro";
+import FaqSection from "~/components/elevated/FaqSection.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
+import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
 
-export const title = "Local SEO Services for Local Businesses";
+export const title = "Local SEO & Business Profile Management Services | Lilos Growth";
 export const description =
-  "Local SEO services for trades, hospitality and other local businesses. Technical SEO, service pages, citations and reporting. Explore month-to-month plans.";
+  "Local SEO, Google Business Profile management, citations, local backlinks, and ChatGPT Business Profile optimization for home services, restaurants, and local brands.";
 
-const processSteps = [
+const metadata = { title, description };
+
+const tiers = [
   {
-    number: 1,
-    title: "Audit & Strategy",
-    description:
-      "Baseline rankings, competitors, and site health. Clear roadmap aligned to services & city coverage.",
+    name: "GBP + SEO Local",
+    price: "$750",
+    period: "/mo",
+    setup: "$1,150 setup month",
+    description: "Complete local search foundation combining Google Business Profile management and ongoing SEO.",
+    features: [
+      "Full GBP management — posts, photos, reviews, Q&A, monthly report",
+      "ChatGPT Business Profile claim, setup & management included",
+      "5 local content assets per month (service & city pages)",
+      "On-page SEO up to 10 pages per month",
+      "15–20 local citations built/cleaned monthly (Bing, Yelp, Apple)",
+      "LocalBusiness schema maintained & expanded",
+      "Monthly performance report + 30-min call",
+    ],
   },
   {
-    number: 2,
-    title: "On-Page Fixes",
-    description:
-      "Titles, metas, headers, internal links, indexation/crawl, CWV, and schema foundations.",
+    name: "GBP + SEO Growth",
+    price: "$1,000",
+    period: "/mo",
+    setup: "$1,500 setup month",
+    badge: "Most Popular",
+    highlighted: true,
+    description: "Built for competitive home-service and local markets looking to lock down Top-3 Map Pack rankings.",
+    features: [
+      "Everything in Local",
+      "10 local content assets per month",
+      "On-page SEO up to 20 pages per month",
+      "20+ local citations ongoing + 2–4 local backlinks/mo",
+      "AEO + entity schema (FAQ, HowTo, entity graph)",
+      "AI search visibility tracking & optimization",
+      "Monthly report + 45-min strategy call + quarterly heatmap",
+    ],
   },
   {
-    number: 3,
-    title: "Content",
-    description:
-      "High-intent service/location pages and helpful blog content that converts searches into calls.",
-  },
-  {
-    number: 4,
-    title: "Citations & Links",
-    description:
-      "Clean NAP across directories, add niche/trade sites, and earn trustworthy local backlinks.",
-  },
-  {
-    number: 5,
-    title: "Reports & Calls",
-    description:
-      "Transparent metrics and monthly strategy calls to prioritize what moves the needle.",
+    name: "GBP + SEO Authority",
+    price: "$1,500",
+    period: "/mo",
+    setup: "$2,000 setup month",
+    description: "Aggressive multi-city expansion, high-volume content, and full AI + Map Pack dominance.",
+    features: [
+      "Everything in Growth",
+      "15 local content assets per month",
+      "Unlimited on-page SEO & technical fixes",
+      "4–6 high-authority local backlinks per month",
+      "Full AEO + AI visibility optimization & quarterly AI audit",
+      "Conversion rate testing on top-traffic pages",
+      "Bi-weekly check-ins + priority turnaround",
+    ],
   },
 ];
 
-const features = [
-  "On-Page Optimization",
-  "Service & Location Pages",
-  "Citations & Local Links",
-  "Map Pack Support",
-  "Reporting & Strategy Calls",
+const steps = [
+  { title: "Audit & Strategy", description: "We score your GBP, technical SEO, and top 3 local competitors—and deliver a written 90-day roadmap before work begins." },
+  { title: "Profiles & Citations", description: "We optimize Google, Bing, Yelp, Apple Maps, and ChatGPT Business Profiles and clean up NAP consistency across 100+ directories." },
+  { title: "Local Content & Links", description: "Every month we ship targeted service × city pages, answer-first FAQs, and earn real local backlinks that move rankings." },
+  { title: "Track & Compound", description: "Monthly reporting on real business metrics: Map Pack rankings, GBP calls, direction requests, and organic leads." },
+];
+
+const markets = [
+  { name: "San Diego SEO", href: "/locations/san-diego" },
+  { name: "Los Angeles SEO", href: "/locations/los-angeles" },
+  { name: "Orange County SEO", href: "/locations/orange-county" },
+  { name: "Las Vegas SEO", href: "/locations/las-vegas" },
+  { name: "Phoenix SEO", href: "/locations/phoenix" },
+  { name: "Dallas SEO", href: "/locations/dallas" },
+];
+
+const industries = [
+  { name: "Roofing SEO", href: "/industries/roofing" },
+  { name: "Electrician SEO", href: "/industries/electricians" },
+  { name: "Restoration SEO", href: "/industries/water-damage-restoration" },
+  { name: "Plumber SEO", href: "/industries/plumbers" },
+  { name: "HVAC SEO", href: "/industries/hvac" },
+  { name: "Restaurant SEO", href: "/industries/restaurants" },
 ];
 
 const faqs = [
-  {
-    question: "How soon will I see results?",
-    answer:
-      "Results depend on your starting visibility, competition, website, and market. We prioritize measurable technical and content improvements, then review search visibility and qualified inquiries over time rather than promise a fixed timeline.",
-  },
-  {
-    question: "Do you require contracts or charge setup fees?",
-    answer:
-      "No long-term contracts. SEO plans are month-to-month, with a higher setup-month price for the foundation audit and initial strategy. See the setup-month amount on each plan.",
-  },
-  {
-    question: "Can you cover multiple cities or locations?",
-    answer:
-      "Yes. We right-size page creation and tracking for your footprint. Multi-location fees apply.",
-  },
-  {
-    question: "Will I get reports and strategy time?",
-    answer:
-      "Every plan includes transparent monthly reporting plus scheduled strategy calls. SEO Local and SEO Growth include monthly calls; SEO Authority includes bi-weekly check-ins.",
-  },
+  { q: "How fast will we see Local SEO results?", a: "Google Business Profile optimizations typically show Map Pack movement in 2–4 weeks. On-page SEO, service × city pages, and link building compound over 60–90 days." },
+  { q: "Do you include Bing, Yelp, and ChatGPT profiles?", a: "Yes. Every GBP + SEO plan includes citation alignment across Bing Places, Apple Business Connect, Yelp, and full ChatGPT Business Profile setup and management." },
+  { q: "Can we do a one-time Local SEO optimization?", a: "Yes. If you prefer a one-time sprint instead of a monthly retainer, we offer a $199 GBP Optimization Offer or a $500 Full Local Search Audit & Roadmap." },
+  { q: "Are there any contracts?", a: "No. Everything is month-to-month with 30 days notice, and you own 100% of the pages, content, and accounts." },
 ];
 ---
 
-<Layout
-  title={title}
-  description={description}
-  breadcrumbs={[
-    { name: "Home", item: "https://lilosgrowth.com/" },
-    { name: "Services", item: "https://lilosgrowth.com/services" },
-    { name: "Local SEO", item: "https://lilosgrowth.com/services/local-seo" },
-  ]}
-  schema={[
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": "https://lilosgrowth.com/services/local-seo#service",
-      name: "Local SEO Services for Local Businesses",
-      description:
-        "Local SEO services including on-page optimization, service and location pages, citation building, technical SEO maintenance, and local link acquisition. Google Business Profile management is available separately or in a bundled plan.",
-      provider: { "@id": "https://lilosgrowth.com/#org" },
-      areaServed: { "@type": "Country", name: "United States" },
-      url: "https://lilosgrowth.com/services/local-seo",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
-  ]}
->
-  <!-- HERO -->
-  <section
-    class="relative flex min-h-[420px] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-secondary to-secondary-dark pb-16 pt-12"
-  >
-    <div class="relative z-10 mx-auto w-full max-w-3xl px-4 text-center">
-      <h1
-        class="font-heading text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl"
-      >
-        Local SEO Services for Local Businesses
-      </h1>
-      <p class="mt-4 text-base font-medium leading-relaxed text-white/90">
-        Show up when local customers search for your services. We combine on-page fixes, high-intent
-        content, citations, and local links to improve rankings in both Organic and the Map
-        Pack—without long contracts.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <Button href="#plans" variant="primary" size="lg"> See Plans </Button>
-        <Button href="#faq" variant="secondary" size="lg"> FAQ </Button>
+<Layout metadata={metadata}>
+  <ServiceSchema
+    serviceName="Local SEO & Business Profile Management"
+    description={description}
+    url="https://lilosgrowth.com/services/local-seo"
+    tiers={tiers}
+    faqs={faqs}
+  />
+
+  <PageHero
+    eyebrow="Local SEO & Business Profiles"
+    titlePrefix="Dominate Google Maps &"
+    titleHighlight="High-Intent Local Search."
+    description="Written strategy first, full execution every month. We combine Google Business Profile management, local content, citations, backlinks, and AI visibility into one system that makes the phone ring."
+    primaryCta={{ text: "Get Your Free 48-Hr GBP Audit", href: "/contact#book" }}
+    secondaryCta={{ text: "See Local SEO Pricing", href: "#pricing" }}
+  />
+
+  <StepsGrid title="How We Get You to #1 Locally" subtitle="Every lever that moves Google Map Pack and organic local rankings." steps={steps} />
+
+  <PricingGrid title="Local SEO & GBP Plans" subtitle="Month-to-month retainers. ChatGPT Business Profile included in every tier." tiers={tiers}>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-secondary">Standalone Profile Management</span>
+        <h3 class="mt-1 text-lg font-bold text-heading">Google Business Profile Only — $300/mo</h3>
+        <p class="mt-2 text-sm text-gray-600">12 posts/mo, photos, 100% review responses, Q&amp;A, and monthly call reporting. $0 setup fee.</p>
+        <a href="/services/google-business-profile-optimization" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Explore GBP Management →</a>
       </div>
-      <div class="mt-4 flex items-center justify-center gap-2">
-        <Icon name="tabler:star-filled" class="text-accent h-5 w-5" />
-        <span class="text-sm font-semibold text-white/90">5-Star Rated by Local Businesses</span>
+      <div class="rounded-2xl border border-orange-200 bg-orange-50/70 p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Intro Offer</span>
+        <h3 class="mt-1 text-lg font-bold text-heading">GBP Optimization Sprint — $199 One-Time</h3>
+        <p class="mt-2 text-sm text-gray-700">Full Google Business Profile optimization + 30 days of active management with no automatic renewal.</p>
+        <a href="/google-business-profile-offer" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Claim the $199 Offer →</a>
       </div>
     </div>
-  </section>
+  </PricingGrid>
 
-  <!-- OVERVIEW PILL ROW -->
-  <section class="border-t border-gray-100 bg-background-cream py-12">
-    <div class="mx-auto max-w-5xl px-4 text-center">
-      <h2 class="mb-3 font-heading text-xl font-bold text-heading md:text-2xl">
-        What You Get with Local SEO
-      </h2>
-      <p class="mb-6 text-base text-body">
-        A practical, repeatable system to turn local searches into calls, bookings, and inquiries —
-        built for Google, Maps, and AI answer engines like AI Overviews and ChatGPT Search, not just
-        classic blue links. Learn more about our <a
-          href="/services/ai-search-optimization"
-          class="font-semibold text-primary underline underline-offset-4">AI search optimization</a
-        > approach.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        {
-          features.map((feature) => (
-            <Badge variant="primary" size="lg">
-              {feature}
-            </Badge>
-          ))
-        }
+  <!-- MARKETS & INDUSTRIES INTERNAL LINK HUB -->
+  <section class="border-t border-gray-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-heading">Local SEO by Market</h2>
+          <p class="mt-2 text-sm text-gray-600">Dedicated local search strategies tailored to your metro area.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {markets.map((m) => (
+              <a href={m.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
+                {m.name}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-heading">Local SEO by Industry</h2>
+          <p class="mt-2 text-sm text-gray-600">Specialized playbooks for high-value local verticals.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {industries.map((ind) => (
+              <a href={ind.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
+                {ind.name}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="border-t border-gray-100 bg-white py-16">
-    <div class="mx-auto max-w-6xl px-4">
-      <h2 class="mb-10 text-center font-heading text-xl font-bold text-heading md:text-2xl">
-        Our Local SEO System (5 Steps)
-      </h2>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-5">
-        {
-          processSteps.map((step) => (
-            <ProcessStep number={step.number} title={step.title} description={step.description} />
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <FaqSection title="Local SEO FAQs" faqs={faqs} />
 
-  <!-- PLANS -->
-  <section id="plans" class="border-t border-gray-100 bg-background-cream py-16">
-    <div class="mx-auto max-w-7xl px-4">
-      <h2 class="mb-3 text-center font-heading text-xl font-bold text-heading md:text-2xl">
-        Local SEO Plans &amp; Pricing
-      </h2>
-      <p class="mb-10 text-center text-base text-body">
-        Month-to-month. Setup-month pricing is shown for each plan. Transparent deliverables. <span
-          class="font-semibold">No rollovers.</span
-        >
-      </p>
-
-      <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-        {
-          seoTiers.map((tier) => (
-            <PricingCard
-              title={tier.name}
-              price={`${tier.price.toLocaleString()}`}
-              period="mo"
-              priceNote={`Setup month: ${tier.setupPrice.toLocaleString()}`}
-              featured={tier.featured}
-              features={[tier.bestFor, ...tier.inclusions, "No rollovers."]}
-              ctaText={tier.featured ? "Choose " + tier.name : "Get Started"}
-              ctaHref="/contact#book"
-            />
-          ))
-        }
-      </div>
-
-      <!-- Notes -->
-      <p class="mt-6 text-center text-sm text-body-light">
-        GBP management isn't included at these prices — add it for a flat $250/mo on any tier, or{
-          " "
-        }
-        <a href="/packages" class="font-semibold text-primary underline">see bundled pricing</a>.
-        Multi-location: +$200/mo per extra SEO location.
-      </p>
-    </div>
-  </section>
-
-  <!-- RELATED LOCAL SEO RESOURCES -->
-  <section class="border-t border-gray-100 bg-white py-12" aria-label="Related local SEO resources">
-    <div class="mx-auto max-w-5xl px-4">
-      <h2 class="mb-3 font-heading text-xl font-bold text-heading md:text-2xl">
-        Explore Local SEO in San Diego
-      </h2>
-      <p class="max-w-3xl text-base leading-relaxed text-body">
-        Our <a
-          href={locationPath("san-diego")}
-          class="font-semibold text-primary underline underline-offset-4"
-          >San Diego local SEO services</a
-        >
-        apply this approach to the actual neighborhoods, customer searches, and business types in the
-        county. See <a
-          href="/results/wheyland-electric"
-          class="font-semibold text-primary underline underline-offset-4"
-          >an electrical contractor project</a
-        >
-        or learn how <a
-          href="/services/google-business-profile-optimization"
-          class="font-semibold text-primary underline underline-offset-4"
-          >Google Business Profile management</a
-        >
-        complements organic search visibility.
-      </p>
-    </div>
-  </section>
-
-  <MarketLinks kind="local-seo" />
-
-  <!-- FAQ -->
-  <section id="faq" class="border-t border-gray-100 bg-white py-16">
-    <div class="mx-auto max-w-4xl px-4">
-      <h2 class="mb-8 text-center font-heading text-xl font-bold text-heading md:text-2xl">
-        Local SEO — FAQs
-      </h2>
-      <div class="space-y-4">
-        {
-          faqs.map((faq, index) => (
-            <Card variant={index % 2 === 0 ? "elevated" : "default"}>
-              <h3 class="mb-2 font-heading text-base font-semibold text-heading">{faq.question}</h3>
-              <p class="text-sm text-body">{faq.answer}</p>
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="bg-gradient-to-br from-primary to-primary-dark py-12">
-    <div class="mx-auto max-w-3xl px-4 text-center">
-      <h2 class="mb-3 font-heading text-xl font-extrabold text-white md:text-2xl">
-        Ready to Win More Local Jobs?
-      </h2>
-      <p class="mb-6 text-base text-white/90">
-        Get a free audit and action plan—no hard sell, just what to do next.
-      </p>
-      <Button href="/contact#book" variant="white" size="lg"> Book My Free Audit </Button>
-    </div>
-  </section>
+  <DarkCta
+    title="Ready to Win the Google Map Pack?"
+    description="Get a free 48-hour GBP audit scored against 40 ranking signals and benchmarked against your top 3 local competitors."
+    buttonText="Get Your Free GBP Audit →"
+  />
 </Layout>
