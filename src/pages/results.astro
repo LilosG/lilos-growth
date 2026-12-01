@@ -4,12 +4,22 @@ import PageHero from "~/components/elevated/PageHero.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
 import CaseStudyCard from "~/components/results/CaseStudyCard.astro";
 import { resultsCaseStudies, resultsFaqs } from "~/data/results";
+import { industryPath } from "~/lib/routes";
 
 const metadata = {
   title: "Client Results & Case Studies | Local SEO, Websites & AEO | Lilos Growth",
   description:
-    "Verified client results across electrical, restoration, event rentals, and local businesses—keyword growth, Top-3 rankings, and organic leads.",
+    "Client case studies and reported outcomes across trades and local businesses. Individual project outcomes are not guarantees.",
 };
+
+const featuredStudy = resultsCaseStudies.find((s) => s.featured);
+
+const measurementPillars = [
+  { label: "Search visibility", detail: "Relevant queries and landing pages" },
+  { label: "Business Profile actions", detail: "Calls and other reported interactions" },
+  { label: "Qualified inquiries", detail: "Verified contact and booking outcomes" },
+  { label: "Website experience", detail: "Performance, accessibility, and usability" },
+];
 
 const gbpResults = [
   {
@@ -33,22 +43,38 @@ const gbpResults = [
 
 <PageLayout metadata={metadata}>
   <PageHero
-    eyebrow="Verified Client Outcomes"
-    titlePrefix="Real Rankings."
-    titleHighlight="Real Calls."
-    titleSuffix=" Real Revenue."
-    description="See how we help home service contractors, hospitality brands, and local businesses grow ranked keywords, Map Pack visibility, and qualified leads."
-    primaryCta={{ text: "Get Your Free 48-Hr Audit", href: "/contact#book" }}
+    eyebrow="Client Results & Case Studies"
+    titlePrefix="Reported Client Outcomes"
+    titleHighlight="& Case Studies."
+    description="Individual project outcomes are not guarantees, and figures below reflect client-specific engagements rather than portfolio-wide averages."
+    primaryCta={{ text: "Get a Free Audit", href: "/contact#book" }}
     secondaryCta={{ text: "Explore Services & Pricing", href: "/packages" }}
-    trustText="Verified Semrush & GBP data · Month-to-month retainers"
   />
+
+  {
+    featuredStudy && featuredStudy.kpis && (
+      <section class="border-b border-gray-200 bg-white py-10">
+        <div class="mx-auto max-w-5xl px-4 text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Highlighted Engagement: {featuredStudy.client}</p>
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {featuredStudy.kpis.slice(0, 3).map((kpi) => (
+              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+                <div class="text-2xl font-extrabold text-primary">{kpi.value}</div>
+                <div class="mt-1 text-xs font-semibold text-heading">{kpi.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="bg-[#f8fafc] py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <span class="text-xs font-bold uppercase tracking-widest text-primary">Case Studies</span>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          Featured Client Growth
+          Individual Client Case Studies
         </h2>
       </div>
 
@@ -56,9 +82,23 @@ const gbpResults = [
         {resultsCaseStudies.map((study) => <CaseStudyCard study={study} />)}
       </div>
 
+      <div class="mt-16 rounded-3xl border border-gray-200 bg-white p-8">
+        <h2 class="text-xl font-extrabold text-heading">How We Measure Progress</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            measurementPillars.map((m) => (
+              <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4">
+                <div class="font-bold text-heading">{m.label}</div>
+                <div class="mt-1 text-xs text-gray-600">{m.detail}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
       <div class="mt-20">
         <h2 class="text-center text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
-          Google Business Profile Momentum
+          Selected Business Profile reports and interaction snapshots
         </h2>
         <div class="mt-10 grid gap-8 md:grid-cols-2">
           {
@@ -87,7 +127,14 @@ const gbpResults = [
         </div>
       </div>
 
-      <div class="mt-20 mx-auto max-w-3xl">
+      <div class="mt-16 rounded-2xl border border-gray-200 bg-white p-6 text-center text-sm">
+        <span class="font-semibold text-heading">Explore industry playbooks: </span>
+        <a href={industryPath("electricians")} class="font-semibold text-primary underline">Electricians</a>
+        {" · "}
+        <a href={industryPath("pest-control")} class="font-semibold text-primary underline">Pest Control</a>
+      </div>
+
+      <div class="mt-16 mx-auto max-w-3xl">
         <h2 class="text-center text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
           Results &amp; Attribution FAQs
         </h2>
@@ -106,8 +153,8 @@ const gbpResults = [
   </section>
 
   <DarkCta
-    title="Want Results Like These in Your Market?"
-    description="Request a free 48-hour GBP or AI Visibility Audit and see what's holding back your rankings."
-    buttonText="Get Your Free Audit →"
+    title="Want to Discuss Your Market & Goals?"
+    description="Individual project outcomes are not guarantees. Request a free audit to review your current setup."
+    buttonText="Book My Free Audit →"
   />
 </PageLayout>

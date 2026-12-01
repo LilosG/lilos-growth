@@ -42,11 +42,7 @@ export const headerData: {
           href: "/services/web-design",
           description: "Fast, schema-first Astro sites built to rank & convert",
         },
-        {
-          text: "AI Automations",
-          href: "/automations",
-          description: "Speed-to-lead, invoice chasing & custom AI workflows",
-        },
+        { text: "Automations", href: "/automations" },
         {
           text: "Electrical Permit Packets",
           href: "/automations/electrical-permit-packets",

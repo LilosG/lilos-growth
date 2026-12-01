@@ -187,7 +187,7 @@ const relatedPosts = posts
           keywords: tags.length > 0 ? tags.join(", ") : undefined,
           mentions:
             mentions.length > 0
-              ? mentions.map((m) => ({ "@type": m.type, name: m.name, url: m.url }))
+              ? mentions.map((m: { type: string; name: string; url: string }) => ({ "@type": m.type, name: m.name, url: m.url }))
               : undefined,
           author: { "@type": "Organization", name: "Lilos Growth", url: "https://lilosgrowth.com" },
           publisher: {
@@ -217,7 +217,7 @@ const relatedPosts = posts
               {
                 "@type": "ItemList",
                 name: title,
-                itemListElement: itemList.map((item, index) => ({
+                itemListElement: itemList.map((item: { name: string; url?: string; description?: string }, index: number) => ({
                   "@type": "ListItem",
                   position: index + 1,
                   name: item.name,
@@ -232,7 +232,7 @@ const relatedPosts = posts
                 "@type": "HowTo",
                 name: howTo.name,
                 description: howTo.description,
-                step: howTo.steps.map((step, index) => ({
+                step: howTo.steps.map((step: { name: string; text: string }, index: number) => ({
                   "@type": "HowToStep",
                   position: index + 1,
                   name: step.name,

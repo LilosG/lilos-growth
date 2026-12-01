@@ -2,10 +2,11 @@
 import Layout from "~/layouts/PageLayout.astro";
 import PageHero from "~/components/elevated/PageHero.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
+import { gbpManagement, packages, websiteBuilds } from "~/data/packages";
 
-export const title = "Services | AI Search (AEO), Local SEO, Websites & Automations | Lilos Growth";
+export const title = "Local SEO, GBP & Website Services for Businesses | Lilos Growth";
 export const description =
-  "Explore Lilos Growth's four core pillars: AI Search Optimization (AEO), Local SEO & Business Profiles, Astro Websites, and AI Automations.";
+  "Built for trades, hospitality, and other local businesses. Explore AI Search (AEO), Local SEO, Google Business Profile management, Astro websites, and automations.";
 
 const metadata = { title, description };
 
@@ -29,7 +30,7 @@ const services = [
   {
     tag: "Pillar 02 · Core Foundation",
     title: "Local SEO & Business Profiles",
-    price: "From $750/mo",
+    price: `From $${packages[0].price.toLocaleString("en-US")}/mo`,
     description: "Dominate Google Maps and organic local search with monthly GBP management, Bing/Yelp citations, service × city pages, and local backlinks.",
     href: "/services/local-seo",
     featured: false,
@@ -37,7 +38,7 @@ const services = [
   {
     tag: "Standalone Profile",
     title: "Google Business Profile Management",
-    price: "$300/mo",
+    price: `$${gbpManagement.price}/mo`,
     description: "Active monthly GBP optimization—12 posts/mo, photos, 100% review responses, Q&A, and real call/direction reporting. $0 setup fee.",
     href: "/services/google-business-profile-optimization",
     featured: false,
@@ -45,7 +46,7 @@ const services = [
   {
     tag: "Pillar 03 · Built to Rank",
     title: "Websites & Managed Hosting",
-    price: "From $1,250 or $199/mo",
+    price: `From $${websiteBuilds[0].price.toLocaleString("en-US")} or $199/mo`,
     description: "Ultra-fast Astro + Tailwind websites engineered with full schema, service × city architecture, and mobile-first conversion UX.",
     href: "/services/web-design",
     featured: false,
@@ -107,6 +108,15 @@ const services = [
             </a>
           ))
         }
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-orange-200 bg-orange-50/80 p-6 text-center">
+        <p class="text-sm text-heading">
+          Have a verified Google Business Profile and want a one-time tune-up first?{" "}
+          <a href="/google-business-profile-offer" data-evt="cta_services_gbp_intro_offer" class="font-bold text-primary underline">
+            See our $199 introductory GBP offer →</a> or <a href="/contact#book" class="font-bold text-heading underline">book a strategy call
+          </a>
+        </p>
       </div>
     </div>
   </section>

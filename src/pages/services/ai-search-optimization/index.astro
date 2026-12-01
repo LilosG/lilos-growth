@@ -1,7 +1,7 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
 import PageHero from "~/components/elevated/PageHero.astro";
-import PricingGrid from "~/components/elevated/PricingGrid.astro";
+import PricingGrid, { type PricingTier } from "~/components/elevated/PricingGrid.astro";
 import StepsGrid from "~/components/elevated/StepsGrid.astro";
 import FaqSection from "~/components/elevated/FaqSection.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
@@ -13,7 +13,7 @@ export const description =
 
 const metadata = { title, description };
 
-const tiers = [
+const tiers: PricingTier[] = [
   {
     name: "AEO Foundation",
     price: "$550",

@@ -1,5 +1,7 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
+import PageHero from "~/components/elevated/PageHero.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
 import { getCollection } from "astro:content";
 import BlogCard from "../../components/BlogCard.astro";
 import { toListing, getSlug, getDate, type BlogEntry } from "../../lib/blog";
@@ -8,7 +10,7 @@ const page = 1;
 const pageSize = 12;
 
 const entries: BlogEntry[] = await getCollection("blog");
-const ordered = toListing(entries); // newest first, drafts hidden unless LOCAL_DRAFTS=1
+const ordered = toListing(entries);
 
 const total = ordered.length;
 const slice = ordered.slice(0, pageSize);
@@ -16,79 +18,54 @@ const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
 const categories = Array.from(new Set(ordered.map((entry) => entry.data.category))).sort();
 const tags = Array.from(
-  new Set(
-    ordered.flatMap((entry) => entry.data.tags ?? []).filter((tag) => tag && tag.trim().length > 0)
-  )
+  new Set(ordered.flatMap((entry) => entry.data.tags ?? []).filter((tag) => tag && tag.trim().length > 0))
 ).sort((a, b) => a.localeCompare(b));
 
-const pageTitle = "Blog";
+const pageTitle = "Blog | Local SEO, AI Search (AEO) & Automations | Lilos Growth";
 const pageDescription =
-  "Latest articles on Local SEO, Google Business Profile, websites, and growth.";
+  "Practical guides on Local SEO, Google Business Profile, AI Search Optimization (AEO), Astro websites, and workflows for local businesses.";
 ---
 
-<Layout
-  title={pageTitle}
-  description={pageDescription}
-  metadata={{ title: pageTitle, description: pageDescription }}
->
-  <!-- HERO SECTION -->
-  <section
-    class="relative flex min-h-[280px] items-center overflow-hidden bg-gradient-to-br from-secondary to-secondary-dark pb-12 pt-12"
-  >
-    <div class="relative z-10 mx-auto w-full max-w-4xl px-4 text-center">
-      <h1
-        class="mb-3 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
-      >
-        Blog
-      </h1>
-      <p class="mx-auto max-w-2xl text-base font-medium leading-relaxed text-white/90 md:text-lg">
-        Latest articles on Local SEO, Google Business Profile, websites, and growth strategies for
-        local businesses across trades, hospitality, and other sectors.
-      </p>
-    </div>
-  </section>
+<Layout title={pageTitle} description={pageDescription} metadata={{ title: pageTitle, description: pageDescription }}>
+  <PageHero
+    eyebrow="Guides & Playbooks"
+    titlePrefix="Local SEO, AEO &"
+    titleHighlight="Growth Guides."
+    description="Practical playbooks on ranking on Google Maps, getting recommended by ChatGPT & AI search, and streamlining local operations."
+    primaryCta={{ text: "Get a Free 48-Hr Audit", href: "/contact#book" }}
+    secondaryCta={{ text: "Explore Services", href: "/services" }}
+  />
 
-  <!-- BLOG LIST -->
-  <section class="border-t border-gray-100 bg-white py-16">
+  <section class="bg-[#f8fafc] py-16">
     <div class="mx-auto max-w-6xl px-4">
       {
         slice.length === 0 ? (
-          <p class="text-center text-base text-body">No posts published yet.</p>
+          <p class="text-center text-base text-gray-600">No posts published yet.</p>
         ) : (
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {slice.map((p) => (
-              <BlogCard
-                href={`/blog/${getSlug(p)}`}
-                title={p.data.title}
-                description={p.data.description}
-                datePublished={getDate(p) ?? undefined}
-                category={p.data.category}
-                tags={p.data.tags}
-              />
-            ))}
+            {
+              slice.map((p) => (
+                <BlogCard
+                  href={`/blog/${getSlug(p)}`}
+                  title={p.data.title}
+                  description={p.data.description}
+                  datePublished={getDate(p) ?? undefined}
+                  category={p.data.category}
+                  tags={p.data.tags}
+                />
+              ))
+            }
           </div>
         )
       }
 
       {
         totalPages > 1 && (
-          <nav class="mt-10 flex items-center justify-center gap-4">
-            <a
-              href="#"
-              class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-body transition hover:bg-gray-50 disabled:opacity-40"
-              aria-disabled={true}
-            >
-              Prev
-            </a>
-            <span class="text-sm font-medium text-body">
-              Page {page} of {totalPages}
-            </span>
-            <a
-              href={`/blog/${Math.min(totalPages, page + 1)}`}
-              class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-body transition hover:bg-gray-50 disabled:opacity-40"
-              aria-disabled={page === totalPages}
-            >
-              Next
+          <nav class="mt-12 flex items-center justify-center gap-4">
+            <span class="rounded-full border border-gray-200 bg-white px-5 py-2 text-sm font-semibold text-gray-400">Prev</span>
+            <span class="text-sm font-semibold text-heading">Page {page} of {totalPages}</span>
+            <a href={`/blog/${Math.min(totalPages, page + 1)}`} class="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-semibold text-heading no-underline transition hover:border-primary hover:text-primary">
+              Next →
             </a>
           </nav>
         )
@@ -96,18 +73,15 @@ const pageDescription =
     </div>
   </section>
 
-  <section class="border-t border-gray-100 bg-gray-50 py-10">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-2">
+  <section class="border-t border-gray-200 bg-white py-14">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
       <div>
-        <h2 class="mb-3 text-lg font-bold text-heading">Browse Categories</h2>
+        <h2 class="mb-4 text-lg font-extrabold text-heading">Browse Categories</h2>
         <ul class="flex flex-wrap gap-2">
           {
             categories.map((category) => (
               <li>
-                <a
-                  href={`/blog/category/${encodeURIComponent(category)}`}
-                  class="inline-flex rounded-full border border-gray-300 bg-white px-3 py-1 text-sm text-body transition hover:border-primary hover:text-primary"
-                >
+                <a href={`/blog/category/${encodeURIComponent(category)}`} class="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
                   {category}
                 </a>
               </li>
@@ -117,15 +91,12 @@ const pageDescription =
       </div>
 
       <div>
-        <h2 class="mb-3 text-lg font-bold text-heading">Browse Tags</h2>
+        <h2 class="mb-4 text-lg font-extrabold text-heading">Browse Topics</h2>
         <ul class="flex flex-wrap gap-2">
           {
-            tags.map((tag) => (
+            tags.slice(0, 24).map((tag) => (
               <li>
-                <a
-                  href={`/blog/tag/${encodeURIComponent(tag)}`}
-                  class="inline-flex rounded-full border border-gray-300 bg-white px-3 py-1 text-sm text-body transition hover:border-primary hover:text-primary"
-                >
+                <a href={`/blog/tag/${encodeURIComponent(tag)}`} class="inline-flex rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-600 no-underline transition hover:border-primary hover:text-primary">
                   #{tag}
                 </a>
               </li>
@@ -135,4 +106,6 @@ const pageDescription =
       </div>
     </div>
   </section>
+
+  <DarkCta title="Want Us to Execute This For Your Business?" description="Request a free 48-hour GBP or AI Visibility Audit and get a clear action plan." buttonText="Get Your Free Audit →" />
 </Layout>

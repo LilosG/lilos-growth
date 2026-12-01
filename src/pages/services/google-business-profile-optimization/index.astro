@@ -4,146 +4,102 @@ import PageHero from "~/components/elevated/PageHero.astro";
 import StepsGrid from "~/components/elevated/StepsGrid.astro";
 import FaqSection from "~/components/elevated/FaqSection.astro";
 import DarkCta from "~/components/elevated/DarkCta.astro";
-import ServiceSchema from "~/components/elevated/ServiceSchema.astro";
+import { gbpManagement, packages, seoTiers, websiteBuilds } from "~/data/packages";
+import { locations } from "~/data/locations";
+import { locationPath } from "~/lib/routes";
 
 export const title = "Google Business Profile Optimization & Management | Lilos Growth";
 export const description =
-  "Active monthly Google Business Profile management for local businesses. 12 posts/mo, photos, 100% review responses, Q&A, and Map Pack reporting. $300/mo, no contracts.";
+  "Google Business Profile optimization and management for local businesses: posts, photos, reviews, Q&A, and monthly reporting.";
 
-const metadata = { title, description };
-
-const included = [
-  { title: "Full Profile Optimization", description: "Primary & secondary categories, service areas, attributes, business description, and services built out for maximum Map Pack relevance." },
-  { title: "12 GBP Posts Per Month", description: "Consistent weekly updates, offers, and project highlights that signal active business operations to Google." },
-  { title: "100% Review Responses", description: "Every Google review answered professionally with natural service and location context, plus review-generation templates." },
-  { title: "Photo & Q&A Management", description: "Regular geo-relevant photo uploads, spam monitoring, and proactive Q&A seeding for common buyer questions." },
-  { title: "Bing, Apple & Yelp Alignment", description: "Consistent NAP and category signals across the secondary map ecosystems that feed Apple Maps and AI assistants." },
-  { title: "Real Monthly Reporting", description: "Calls, direction requests, website clicks, and local visibility tracked every month—zero vanity metrics." },
-];
+const resolvedDescription = `Google Business Profile optimization and management for local businesses. Posts, photos, review replies, Q&A, and monthly reporting at $${gbpManagement.price}/mo.`;
+const metadata = { title, description: resolvedDescription };
 
 const steps = [
-  { title: "40-Signal GBP Audit", description: "We score your current profile against 40 Map Pack ranking factors and benchmark your top 3 local competitors." },
-  { title: "Full Profile Overhaul", description: "We fix categories, service lists, attributes, tracking UTMs, and NAP discrepancies in week one." },
-  { title: "Active Monthly Execution", description: "12 posts/mo, fresh photos, review responses, Q&A updates, and spam-fighting every single month." },
-  { title: "Track Calls & Climb", description: "Monthly reporting on calls, direction requests, and Map Pack movement—most clients see movement in 2–4 weeks." },
-];
-
-const markets = [
-  { name: "San Diego GBP Optimization", href: "/locations/san-diego/google-business-profile-optimization" },
-  { name: "Los Angeles GBP Optimization", href: "/locations/los-angeles/google-business-profile-optimization" },
-  { name: "Orange County GBP Optimization", href: "/locations/orange-county/google-business-profile-optimization" },
-  { name: "Las Vegas GBP Optimization", href: "/locations/las-vegas/google-business-profile-optimization" },
-  { name: "Phoenix GBP Optimization", href: "/locations/phoenix/google-business-profile-optimization" },
-  { name: "Dallas GBP Optimization", href: "/locations/dallas/google-business-profile-optimization" },
+  { title: "Profile Audit", description: "We review categories, attributes, service lists, photos, and local competitors to spot quick wins and gaps." },
+  { title: "Optimization Overhaul", description: "We align primary and secondary categories, services, tracking links, and profile details." },
+  { title: "Active Monthly Execution", description: "Regular posts, photo updates, review replies, and Q&A maintenance to keep your profile current." },
+  { title: "Monthly Reporting", description: "Clear monthly reporting on profile views, calls, direction requests, and website clicks." },
 ];
 
 const faqs = [
-  { q: "How fast will I see Map Pack movement?", a: "Most verified profiles show measurable movement in calls, impressions, and Map Pack visibility within 2–4 weeks of full optimization." },
-  { q: "Do I keep ownership of my Google Business Profile?", a: "Yes—100%. You remain the Primary Owner at all times; we operate as an added Manager." },
-  { q: "Does this include my ChatGPT Business Profile?", a: "ChatGPT Business Profile management is $300/mo standalone, or both GBP + ChatGPT Profile + Local SEO are bundled together starting at $750/mo." },
-  { q: "Can I try a one-time optimization first?", a: "Yes. If you already have a verified profile, start with our $199 one-time GBP optimization offer (includes 30 days of management with no automatic renewal)." },
+  { q: "How is GBP optimization different from ongoing GBP management?", a: "GBP Optimization vs. Ongoing Management comes down to one-time setup vs. continuous monthly upkeep. Our $199 introductory offer covers a one-time optimization pass plus 30 days of management. It does not renew automatically." },
+  { q: "Do I keep full ownership of my Google Business Profile?", a: "Yes. You remain the Primary Owner of your profile at all times." },
+  { q: "Can I bundle GBP management with Local SEO or a website?", a: `Yes. Standalone Local SEO starts at $${seoTiers[0].price.toLocaleString("en-US")}/mo, bundled GBP + SEO packages start at $${packages[0].price.toLocaleString("en-US")}/mo, and website builds start at $${websiteBuilds[0].price.toLocaleString("en-US")}.` },
+  { q: "Is there a long-term contract?", a: "No. Ongoing GBP management is month-to-month." },
 ];
 
-const tiers = [
-  {
-    name: "GBP Standalone Management",
-    price: "$300",
-    period: "/mo",
-    setup: "$0 setup fee · Month-to-month",
-    description: "Active monthly Google Business Profile management.",
-    features: [
-      "Full profile optimization & category audit",
-      "12 Google Business Profile posts per month",
-      "100% review responses + review request templates",
-      "Photo uploads, Q&A management & spam monitoring",
-      "Monthly call, click & direction reporting",
-    ],
-  },
-];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
 ---
 
 <Layout metadata={metadata}>
-  <ServiceSchema
-    serviceName="Google Business Profile Optimization & Management"
-    description={description}
-    url="https://lilosgrowth.com/services/google-business-profile-optimization"
-    tiers={tiers}
-    faqs={faqs}
-  />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <PageHero
-    eyebrow="Google Business Profile Management"
-    titlePrefix="Turn Your Google Map Pack Into"
-    titleHighlight="Your #1 Lead Channel."
-    description="90% of local buyers choose from the Google Map Pack. We optimize every ranking signal and actively manage your profile every month—posts, photos, reviews, and Q&A—for $300/mo with zero contracts."
-    primaryCta={{ text: "Get Your Free 48-Hr GBP Audit", href: "/contact#book" }}
-    secondaryCta={{ text: "Try $199 One-Time Intro Offer", href: "/google-business-profile-offer" }}
-    trustText="$300/mo · $0 setup fee · Month-to-month · You keep 100% ownership"
+    eyebrow="Google Business Profile"
+    titlePrefix="Google Business Profile"
+    titleHighlight="Optimization & Management."
+    description="Keep your Google Business Profile accurate, active, and aligned with how local customers search and compare businesses."
+    primaryCta={{ text: "Get a Free Audit", href: "/contact#book" }}
+    secondaryCta={{ text: "See GBP Plan", href: "#gbp-package" }}
   />
 
-  <section class="bg-white py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary">Active Monthly Management</span>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
-          Everything Included in GBP Management
-        </h2>
-      </div>
-      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {
-          included.map((item) => (
-            <div class="rounded-2xl border border-gray-200 bg-gray-50/60 p-7">
-              <h3 class="text-lg font-bold text-heading">{item.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-gray-600">{item.description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <StepsGrid title="How We Manage Your Profile" subtitle="Clear monthly execution focused on profile accuracy and customer actions." steps={steps} />
 
-  <StepsGrid title="How We Optimize & Grow Your Profile" subtitle="A repeatable monthly cadence built for Map Pack calls." steps={steps} />
-
-  <section id="pricing" class="bg-white py-24">
+  <section id="gbp-package" class="bg-white py-24">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-8 md:grid-cols-2">
-        <div class="relative flex flex-col justify-between rounded-3xl border-2 border-primary bg-[#111923] p-8 text-white shadow-2xl">
+        <div class="flex flex-col justify-between rounded-3xl border-2 border-primary bg-[#111923] p-8 text-white shadow-2xl">
           <div>
-            <span class="rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Standalone Plan</span>
-            <h2 class="mt-4 text-2xl font-extrabold text-white">GBP Monthly Management</h2>
-            <p class="mt-2 text-sm text-gray-300">Complete hands-off management for verified Google Business Profiles.</p>
+            <span class="rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Ongoing Management</span>
+            <h2 class="mt-4 text-2xl font-extrabold text-white">{gbpManagement.name}</h2>
+            <p class="mt-2 text-sm text-gray-300">{gbpManagement.description}</p>
             <div class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-4xl font-extrabold">$300</span>
-              <span class="text-sm text-gray-400">/mo</span>
+              <span class="text-4xl font-extrabold">${gbpManagement.price}/mo</span>
             </div>
-            <div class="mt-1 text-xs font-medium text-orange-300">$0 setup fee · Cancel anytime</div>
             <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> 12 GBP posts per month + photo uploads</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> 100% review responses &amp; Q&amp;A management</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Category, service &amp; attribute optimization</li>
-              <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> Monthly call, click &amp; direction report</li>
+              {gbpManagement.inclusions.map((inc) => (
+                <li class="flex items-start gap-2.5"><span class="font-bold text-primary">✓</span> {inc}</li>
+              ))}
             </ul>
           </div>
-          <a href="/contact#book" class="mt-8 block w-full rounded-full bg-primary px-6 py-3.5 text-center text-sm font-bold text-white no-underline transition hover:bg-primary-hover">
-            Start GBP Management →
+          <a href="#gbp-package" class="mt-8 block w-full rounded-full bg-primary px-6 py-3.5 text-center text-sm font-bold text-white no-underline transition hover:bg-primary-hover">
+            Get Started →
           </a>
+          <a href="/contact#book" class="mt-3 block text-center text-xs font-semibold text-orange-300 underline">Book a free call →</a>
         </div>
 
         <div class="flex flex-col justify-between gap-6">
           <div class="rounded-3xl border border-orange-200 bg-orange-50/70 p-7">
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Low-Risk Intro Offer</span>
-            <h3 class="mt-1 text-xl font-bold text-heading">$199 One-Time GBP Optimization</h3>
-            <p class="mt-2 text-sm text-gray-700">Already have a verified profile? Get a full overhaul plus 30 days of active management with no automatic renewal.</p>
-            <a href="/google-business-profile-offer" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Claim the $199 Offer →</a>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Option</span>
+            <h3 class="mt-1 text-xl font-bold text-heading">GBP Optimization vs. Ongoing Management</h3>
+            <p class="mt-2 text-sm text-gray-700">
+              Our $199 introductory offer is designed for a verified single profile needing optimization and 30 days of initial management. It does not renew automatically.
+            </p>
+            <a href="/google-business-profile-offer" class="mt-4 inline-block text-sm font-bold text-primary underline">View $199 GBP Offer →</a>
           </div>
 
           <div class="rounded-3xl border border-gray-200 bg-gray-50 p-7">
-            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Want Full Search + AI Dominance?</span>
-            <h3 class="mt-1 text-xl font-bold text-heading">Bundle GBP + Local SEO + ChatGPT Profile</h3>
-            <p class="mt-2 text-sm text-gray-600">Our GBP + SEO packages start at $750/mo and include full GBP management, ChatGPT Business Profile, local content, and citations.</p>
-            <div class="mt-4 flex flex-wrap gap-4">
-              <a href="/services/local-seo" class="text-sm font-bold text-primary no-underline hover:text-primary-hover">See Local SEO Plans →</a>
-              <a href="/services/chatgpt-business-profile" class="text-sm font-bold text-secondary no-underline hover:text-primary">ChatGPT Profile Service →</a>
+            <h3 class="text-lg font-bold text-heading">Related Services &amp; Markets</h3>
+            <p class="mt-2 text-sm text-gray-600">
+              Standalone SEO from ${seoTiers[0].price.toLocaleString("en-US")}/mo (seoTiers[0].price.toLocaleString()) · GBP + SEO bundles from ${packages[0].price.toLocaleString("en-US")}/mo (packages[0].price.toLocaleString()) · Website builds from ${websiteBuilds[0].price.toLocaleString("en-US")} (websiteBuilds[0].price.toLocaleString()).
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a href="/services/local-seo" class="text-xs font-bold text-primary underline">Local SEO</a>
+              <a href={locationPath("san-diego")} class="text-xs font-bold text-primary underline">San Diego Local SEO</a>
+              {locations.slice(0, 3).map((l) => (
+                <a href={`/locations/${l.slug}/google-business-profile-optimization`} class="text-xs font-semibold text-gray-700 underline">
+                  {l.city} GBP
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -151,24 +107,11 @@ const tiers = [
     </div>
   </section>
 
-  <section class="border-t border-gray-200 bg-white py-16">
-    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-      <h2 class="text-xl font-extrabold text-heading">Google Business Profile Optimization by Market</h2>
-      <div class="mt-5 flex flex-wrap justify-center gap-2.5">
-        {markets.map((m) => (
-          <a href={m.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
-            {m.name}
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <FaqSection title="Google Business Profile FAQs" faqs={faqs} />
+  <FaqSection title="GBP FAQs" faqs={faqs} />
 
   <DarkCta
-    title="See What's Costing You Map Pack Calls"
-    description="Request your free 48-hour GBP Audit. We score your profile against 40 ranking signals and benchmark your top 3 local competitors."
-    buttonText="Get Your Free GBP Audit →"
+    title="Ready to Improve Your Google Business Profile?"
+    description="Get a free audit — no hard sell, just a clear picture of where you stand and what to fix first."
+    buttonText="Book My Free Audit →"
   />
 </Layout>
