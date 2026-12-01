@@ -11,89 +11,291 @@ import LocalBusinessSchema from "~/components/tools/LocalBusinessSchema.astro";
 import LocalKeywordIdeas from "~/components/tools/LocalKeywordIdeas.astro";
 import ReviewLinkGenerator from "~/components/tools/ReviewLinkGenerator.astro";
 
-const title = "Free Local SEO & Schema Tools | Lilos Growth";
+const title = "Free Local SEO, GBP & AEO Schema Tools | Lilos Growth";
 const description =
-  "Free interactive tools to find GBP categories, generate LocalBusiness and FAQ schema for SEO & AEO, build UTM links, and plan local landing pages. No login required.";
+  "Free interactive toolkit for trades and local businesses: GBP Category Finder, LocalBusiness & FAQ Schema Generators, Review Link Builder, UTM Builder, and Local SEO ROI Calculator.";
 
 const metadata = { title, description };
 
-const toolNav = [
-  { id: "gbp-category-finder", label: "GBP Category Finder" },
-  { id: "local-schema", label: "LocalBusiness Schema" },
-  { id: "faq-schema", label: "FAQ Schema (AEO)" },
-  { id: "keyword-ideas", label: "Local Keyword Ideas" },
-  { id: "outline-generator", label: "Page Outline Builder" },
-  { id: "serp-preview", label: "SERP Preview" },
-  { id: "review-link", label: "Review Link Builder" },
-  { id: "utm-builder", label: "UTM Link Builder" },
+const tools = [
+  {
+    id: "gbp-category-finder",
+    label: "GBP Category Finder",
+    category: "Google Business Profile",
+    summary: "Find the highest-converting primary and secondary Google Business Profile categories for your trade.",
+    ctaText: "Want us to optimize your entire GBP?",
+    ctaLink: "/services/google-business-profile-optimization",
+    ctaLabel: "Explore GBP Optimization →",
+  },
+  {
+    id: "local-schema",
+    label: "LocalBusiness Schema",
+    category: "SEO & AEO",
+    summary: "Generate clean JSON-LD LocalBusiness schema so Google and AI search engines understand your entity.",
+    ctaText: "Need full entity schema deployed across your site?",
+    ctaLink: "/services/local-seo",
+    ctaLabel: "Explore Local SEO →",
+  },
+  {
+    id: "faq-schema",
+    label: "FAQ Schema (AEO)",
+    category: "AI Search (AEO)",
+    summary: "Build valid FAQPage JSON-LD markup formatted for Google rich results, ChatGPT, and Perplexity.",
+    ctaText: "Want ChatGPT & Perplexity recommending you?",
+    ctaLink: "/services/ai-search-optimization",
+    ctaLabel: "Explore AI Search (AEO) →",
+  },
+  {
+    id: "review-link",
+    label: "Review Link Builder",
+    category: "Google Business Profile",
+    summary: "Create a direct Google review link and QR-ready URL to send customers right after a completed job.",
+    ctaText: "Need 100% review replies & active GBP posting?",
+    ctaLink: "/services/google-business-profile-optimization",
+    ctaLabel: "See $300/mo GBP Management →",
+  },
+  {
+    id: "keyword-ideas",
+    label: "Local Keyword Ideas",
+    category: "Local SEO",
+    summary: "Generate high-intent service × city keyword combinations for your target service areas.",
+    ctaText: "Want a 30-page site built around these keywords?",
+    ctaLink: "/services/web-design",
+    ctaLabel: "Explore Website Builds →",
+  },
+  {
+    id: "outline-generator",
+    label: "Page Outline Builder",
+    category: "Websites & SEO",
+    summary: "Create a conversion-focused H1/H2 landing page blueprint for any local service and city.",
+    ctaText: "Rather have us build & rank these pages for you?",
+    ctaLink: "/services/local-seo",
+    ctaLabel: "See Local SEO Plans →",
+  },
+  {
+    id: "serp-preview",
+    label: "SERP Preview",
+    category: "SEO",
+    summary: "Preview how your title tag and meta description appear on Google desktop and mobile before publishing.",
+    ctaText: "Low click-through rate on page 1 or 2?",
+    ctaLink: "/contact#book",
+    ctaLabel: "Get a Free 48-Hr Audit →",
+  },
+  {
+    id: "utm-builder",
+    label: "UTM Link Builder",
+    category: "Tracking",
+    summary: "Tag your Google Business Profile website and appointment links so calls and leads track cleanly in GA4.",
+    ctaText: "Want real monthly reporting on calls & leads?",
+    ctaLink: "/packages",
+    ctaLabel: "Compare All Packages →",
+  },
 ];
+
+const toolsSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: "https://lilosgrowth.com/local-seo-tools",
+  hasPart: tools.map((t) => ({
+    "@type": "SoftwareApplication",
+    name: t.label,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: `https://lilosgrowth.com/local-seo-tools#${t.id}`,
+  })),
+};
 ---
 
 <Layout metadata={metadata}>
+  <script type="application/ld+json" set:html={JSON.stringify(toolsSchema)} />
+
   <PageHero
     eyebrow="Free Interactive Toolkit · No Login Required"
-    titlePrefix="Free Local SEO &amp;"
+    titlePrefix="Free Local SEO, GBP &"
     titleHighlight="AEO Schema Tools."
-    description="Use our free calculators, schema generators, and planning tools to audit your setup—or let our team handle full execution for you."
+    description="Pick a tool below to find GBP categories, generate LocalBusiness & FAQ schema, build review links, or calculate your Local SEO ROI—100% free."
     primaryCta={{ text: "Get a Free 48-Hr Audit Instead", href: "/contact#book" }}
-    secondaryCta={{ text: "See AI Search (AEO) Plans", href: "/services/ai-search-optimization" }}
-    trustText="9 free tools · 0 logins · Built for local search & AI crawlers"
+    secondaryCta={{ text: "Open Local SEO ROI Calculator", href: "/local-seo-roi-calculator" }}
+    trustText="8 interactive tools + ROI Calculator · Zero logins · Built for trades & local businesses"
   />
 
-  <section class="border-b border-gray-200 bg-white py-6">
-    <div class="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 px-4 sm:px-6 lg:px-8">
-      {
-        toolNav.map((t) => (
-          <a
-            href={`#${t.id}`}
-            class="rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary"
-          >
-            {t.label}
-          </a>
-        ))
-      }
-    </div>
-  </section>
+  <!-- INTERACTIVE WORKSPACE -->
+  <section class="bg-[#f8fafc] py-14 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <!-- LEFT SIDEBAR: TOOL SELECTOR -->
+        <aside class="lg:sticky lg:top-24 lg:col-span-4">
+          <div class="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+            <div class="px-3 pb-3 pt-1 text-xs font-bold uppercase tracking-wider text-gray-400">
+              Select a Free Tool
+            </div>
+            <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1" role="tablist" aria-label="Local SEO Tools">
+              {
+                tools.map((t, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    data-tool-tab={t.id}
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    class:list={[
+                      "tool-tab-btn flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition-all",
+                      idx === 0
+                        ? "bg-[#111923] text-white shadow-md"
+                        : "bg-transparent text-heading hover:bg-gray-50",
+                    ]}
+                  >
+                    <div>
+                      <div class="text-sm font-bold">{t.label}</div>
+                      <div class:list={["tool-tab-cat text-[11px] font-medium", idx === 0 ? "text-orange-300" : "text-gray-400"]}>
+                        {t.category}
+                      </div>
+                    </div>
+                    <span class="text-xs font-bold opacity-70" aria-hidden="true">→</span>
+                  </button>
+                ))
+              }
+            </div>
 
-  <section class="bg-[#f8fafc] py-16">
-    <div class="mx-auto max-w-5xl space-y-12 px-4 sm:px-6 lg:px-8">
-      <div id="gbp-category-finder" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <GBPCategoryFinder />
-      </div>
+            <div class="mt-4 border-t border-gray-100 pt-4">
+              <a
+                href="/local-seo-roi-calculator"
+                class="flex items-center justify-between rounded-2xl border border-orange-200 bg-orange-50/70 px-4 py-3 text-sm font-bold text-heading no-underline transition hover:border-primary hover:bg-orange-50"
+              >
+                <div>
+                  <div>Local SEO ROI Calculator</div>
+                  <div class="text-[11px] font-medium text-primary">Estimate monthly calls &amp; revenue</div>
+                </div>
+                <span class="text-primary" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </aside>
 
-      <div id="local-schema" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <LocalBusinessSchema />
-      </div>
+        <!-- RIGHT PANEL: ACTIVE TOOL WORKSPACE -->
+        <div class="lg:col-span-8">
+          {
+            tools.map((t, idx) => (
+              <div
+                id={`tool-panel-${t.id}`}
+                data-tool-panel={t.id}
+                class:list={["tool-panel", idx === 0 ? "" : "hidden"]}
+              >
+                <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10">
+                  <div class="mb-6 border-b border-gray-100 pb-5">
+                    <span class="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                      {t.category}
+                    </span>
+                    <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+                      {t.label}
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-gray-600">{t.summary}</p>
+                  </div>
 
-      <div id="faq-schema" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <FAQSchemaGenerator />
-      </div>
+                  <div class="tool-widget-body">
+                    {t.id === "gbp-category-finder" && <GBPCategoryFinder />}
+                    {t.id === "local-schema" && <LocalBusinessSchema />}
+                    {t.id === "faq-schema" && <FAQSchemaGenerator />}
+                    {t.id === "review-link" && <ReviewLinkGenerator />}
+                    {t.id === "keyword-ideas" && <LocalKeywordIdeas />}
+                    {t.id === "outline-generator" && <LandingPageOutlineGenerator />}
+                    {t.id === "serp-preview" && <SERPPreview />}
+                    {t.id === "utm-builder" && <UTMLinkBuilder />}
+                  </div>
+                </div>
 
-      <div id="keyword-ideas" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <LocalKeywordIdeas />
-      </div>
-
-      <div id="outline-generator" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <LandingPageOutlineGenerator />
-      </div>
-
-      <div id="serp-preview" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <SERPPreview />
-      </div>
-
-      <div id="review-link" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <ReviewLinkGenerator />
-      </div>
-
-      <div id="utm-builder" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-        <UTMLinkBuilder />
+                <!-- CONTEXTUAL LEAD-MAGNET CONVERSION BAR -->
+                <div class="mt-6 rounded-3xl border-2 border-primary/20 bg-[#111923] p-6 text-white shadow-xl sm:flex sm:items-center sm:justify-between sm:p-8">
+                  <div class="max-w-lg">
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-300">
+                      Done-For-You Execution
+                    </span>
+                    <h3 class="mt-1 text-lg font-extrabold text-white">{t.ctaText}</h3>
+                    <p class="mt-1 text-sm text-gray-300">
+                      Skip the DIY setup. Get a free 48-hour audit benchmarked against your top 3 local competitors.
+                    </p>
+                  </div>
+                  <div class="mt-5 flex shrink-0 flex-wrap gap-3 sm:ml-6 sm:mt-0">
+                    <a
+                      href={t.ctaLink}
+                      class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white no-underline transition hover:bg-primary-hover"
+                    >
+                      {t.ctaLabel}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
   <DarkCta
-    title="Want Us to Implement This Across Your Whole Site?"
-    description="We handle entity schema, AI search optimization, GBP management, and monthly content shipping so you don't have to piece it together manually."
-    buttonText="Book a Free Strategy Call →"
+    title="Want Us to Audit Your Entire Local Footprint?"
+    description="Request a free 48-hour Google Business Profile or AI Visibility Audit—delivered as a clear PDF with zero obligation."
+    buttonText="Request Your Free Audit →"
   />
 </Layout>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll(".tool-tab-btn");
+    const panels = document.querySelectorAll(".tool-panel");
+
+    function selectTool(toolId, updateHash) {
+      let found = false;
+      panels.forEach((p) => {
+        const match = p.getAttribute("data-tool-panel") === toolId;
+        if (match) {
+          p.classList.remove("hidden");
+          found = true;
+        } else {
+          p.classList.add("hidden");
+        }
+      });
+
+      if (!found) return;
+
+      tabs.forEach((btn) => {
+        const match = btn.getAttribute("data-tool-tab") === toolId;
+        btn.setAttribute("aria-selected", String(match));
+        const cat = btn.querySelector(".tool-tab-cat");
+        if (match) {
+          btn.classList.add("bg-[#111923]", "text-white", "shadow-md");
+          btn.classList.remove("bg-transparent", "text-heading", "hover:bg-gray-50");
+          if (cat) {
+            cat.classList.add("text-orange-300");
+            cat.classList.remove("text-gray-400");
+          }
+        } else {
+          btn.classList.remove("bg-[#111923]", "text-white", "shadow-md");
+          btn.classList.add("bg-transparent", "text-heading", "hover:bg-gray-50");
+          if (cat) {
+            cat.classList.remove("text-orange-300");
+            cat.classList.add("text-gray-400");
+          }
+        }
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", "#" + toolId);
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-tool-tab");
+        if (id) selectTool(id, true);
+      });
+    });
+
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      selectTool(hash, false);
+    }
+  })();
+</script>
