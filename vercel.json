@@ -221,6 +221,11 @@
       "source": "/restaurant-seo",
       "destination": "/industries/restaurants",
       "permanent": true
+    },
+    {
+      "source": "/aeo",
+      "destination": "/services/ai-search-optimization",
+      "permanent": true
     }
   ],
   "headers": [

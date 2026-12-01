@@ -80,9 +80,37 @@ const faqs = [
     a: "Never. Every retainer is month-to-month, and you own 100% of the pages, schema, and assets we ship.",
   },
 ];
+const aeoSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI Search Optimization (AEO)",
+      "provider": { "@type": "Organization", "name": "Lilos Growth", "url": "https://lilosgrowth.com" },
+      "description": description,
+      "areaServed": "United States",
+      "offers": tiers.map((t) => ({
+        "@type": "Offer",
+        "name": t.name,
+        "price": t.price.replace(/[^0-9]/g, ""),
+        "priceCurrency": "USD"
+      }))
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ]
+};
+
 ---
 
 <Layout metadata={metadata}>
+  <script type="application/ld+json" set:html={JSON.stringify(aeoSchema)} />
   <!-- HERO -->
   <section class="relative overflow-hidden bg-[#111923] pb-20 pt-20 text-white md:pb-28 md:pt-28">
     <div

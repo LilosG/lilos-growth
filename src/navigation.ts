@@ -27,9 +27,15 @@ export const headerData: {
           badge: "Popular",
         },
         {
+          text: "ChatGPT Business Profile",
+          href: "/services/chatgpt-business-profile",
+          description: "Claim, verify & manage your OpenAI Business Hub listing ($300/mo)",
+          badge: "New",
+        },
+        {
           text: "Local SEO & Business Profiles",
           href: "/services/local-seo",
-          description: "Google Maps, GBP, Bing, Yelp & ChatGPT Profiles",
+          description: "Google Maps, GBP, Bing, Yelp & high-intent local rankings",
         },
         {
           text: "Websites & Hosting",
@@ -39,7 +45,13 @@ export const headerData: {
         {
           text: "AI Automations",
           href: "/automations",
-          description: "Speed-to-lead, permit packets, invoicing & routing",
+          description: "Speed-to-lead, invoice chasing & custom AI workflows",
+        },
+        {
+          text: "Electrical Permit Packets",
+          href: "/automations/electrical-permit-packets",
+          description: "Automated EV charger, subpanel & service upgrade permit packets",
+          badge: "New",
         },
       ],
     },
