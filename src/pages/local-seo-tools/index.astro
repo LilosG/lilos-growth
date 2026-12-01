@@ -1,11 +1,7 @@
 ---
-/**
- * Local SEO Tools Page - Refactored for Professional Polish
- */
 import Layout from "~/layouts/PageLayout.astro";
-import CheckListItem from "~/components/ui/CheckListItem.astro";
-import Card from "~/components/ui/Card.astro";
-import Button from "~/components/ui/Button.astro";
+import PageHero from "~/components/elevated/PageHero.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
 import GBPCategoryFinder from "~/components/tools/GBPCategoryFinder.astro";
 import FAQSchemaGenerator from "~/components/tools/FAQSchemaGenerator.astro";
 import SERPPreview from "~/components/tools/SERPPreview.astro";
@@ -15,418 +11,89 @@ import LocalBusinessSchema from "~/components/tools/LocalBusinessSchema.astro";
 import LocalKeywordIdeas from "~/components/tools/LocalKeywordIdeas.astro";
 import ReviewLinkGenerator from "~/components/tools/ReviewLinkGenerator.astro";
 
-const title = "Free Local SEO Tools | Lilos Growth";
+const title = "Free Local SEO & Schema Tools | Lilos Growth";
 const description =
-  "Free tools to optimize your Google Business Profile, generate schema markup, and plan local SEO content. No login required.";
+  "Free interactive tools to find GBP categories, generate LocalBusiness and FAQ schema for SEO & AEO, build UTM links, and plan local landing pages. No login required.";
 
-const stats = [
-  { value: "9", label: "Free Tools" },
-  { value: "0", label: "Logins Required" },
-  { value: "0", label: "Emails Required" },
-  { value: "∞", label: "Unlimited Use" },
+const metadata = { title, description };
+
+const toolNav = [
+  { id: "gbp-category-finder", label: "GBP Category Finder" },
+  { id: "local-schema", label: "LocalBusiness Schema" },
+  { id: "faq-schema", label: "FAQ Schema (AEO)" },
+  { id: "keyword-ideas", label: "Local Keyword Ideas" },
+  { id: "outline-generator", label: "Page Outline Builder" },
+  { id: "serp-preview", label: "SERP Preview" },
+  { id: "review-link", label: "Review Link Builder" },
+  { id: "utm-builder", label: "UTM Link Builder" },
 ];
 ---
 
-<Layout
-  title={title}
-  description={description}
-  breadcrumbs={[
-    { name: "Home", item: "https://lilosgrowth.com/" },
-    { name: "Local SEO Tools", item: "https://lilosgrowth.com/local-seo-tools" },
-  ]}
-  schema={[
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://lilosgrowth.com/local-seo-tools#page",
-      name: "Free Local SEO Tools for Home Service Businesses",
-      description:
-        "Free tools to optimize your Google Business Profile, generate schema markup, build review links, and plan local SEO content. No login required.",
-      provider: { "@id": "https://lilosgrowth.com/#org" },
-      url: "https://lilosgrowth.com/local-seo-tools",
-    },
-  ]}
->
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-secondary pb-24 pt-20" aria-label="Tools hero">
-    <div
-      class="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/4 translate-x-1/3 rounded-full opacity-[0.10]"
-      style="background:radial-gradient(circle,#f56b2a 0%,transparent 65%);"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative z-10 mx-auto max-w-5xl px-6">
-      <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Free Tools</p>
-      <h1 class="mb-4 font-heading text-5xl font-extrabold leading-tight text-white md:text-6xl">
-        Local SEO Toolkit
-      </h1>
-      <p class="mb-8 max-w-2xl text-lg font-medium text-white/70">
-        Practical tools built for home service businesses. Generate review links, find GBP
-        categories, create schema markup, and more.
-      </p>
-      <div class="mb-8 flex flex-wrap gap-3">
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >Quick Tools</span
-        >
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >Schema Generators</span
-        >
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >SEO &amp; Marketing</span
-        >
-      </div>
-      <a
-        href="#tools"
-        class="inline-flex items-center gap-2 rounded-2xl bg-primary px-8 py-4 font-heading text-base font-bold text-white shadow-[0_8px_32px_rgba(245,107,42,0.4)] transition hover:bg-primary-dark"
-      >
-        Start Using Tools
-        <svg
-          class="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-          ><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg
-        >
-      </a>
+<Layout metadata={metadata}>
+  <PageHero
+    eyebrow="Free Interactive Toolkit · No Login Required"
+    titlePrefix="Free Local SEO &amp;"
+    titleHighlight="AEO Schema Tools."
+    description="Use our free calculators, schema generators, and planning tools to audit your setup—or let our team handle full execution for you."
+    primaryCta={{ text: "Get a Free 48-Hr Audit Instead", href: "/contact#book" }}
+    secondaryCta={{ text: "See AI Search (AEO) Plans", href: "/services/ai-search-optimization" }}
+    trustText="9 free tools · 0 logins · Built for local search & AI crawlers"
+  />
+
+  <section class="border-b border-gray-200 bg-white py-6">
+    <div class="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 px-4 sm:px-6 lg:px-8">
+      {
+        toolNav.map((t) => (
+          <a
+            href={`#${t.id}`}
+            class="rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary"
+          >
+            {t.label}
+          </a>
+        ))
+      }
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="bg-white py-14">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="grid grid-cols-2 gap-5 md:grid-cols-4">
-        {
-          stats.map((stat) => (
-            <div class="hover:border-primary/30 rounded-2xl border border-border-subtle bg-white p-6 text-center shadow-sm transition duration-200 hover:shadow-md">
-              <p class="font-heading text-3xl font-extrabold text-heading">{stat.value}</p>
-              <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">
-                {stat.label}
-              </p>
-            </div>
-          ))
-        }
+  <section class="bg-[#f8fafc] py-16">
+    <div class="mx-auto max-w-5xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div id="gbp-category-finder" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <GBPCategoryFinder />
+      </div>
+
+      <div id="local-schema" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <LocalBusinessSchema />
+      </div>
+
+      <div id="faq-schema" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <FAQSchemaGenerator />
+      </div>
+
+      <div id="keyword-ideas" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <LocalKeywordIdeas />
+      </div>
+
+      <div id="outline-generator" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <LandingPageOutlineGenerator />
+      </div>
+
+      <div id="serp-preview" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <SERPPreview />
+      </div>
+
+      <div id="review-link" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <ReviewLinkGenerator />
+      </div>
+
+      <div id="utm-builder" class="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <UTMLinkBuilder />
       </div>
     </div>
   </section>
 
-  <!-- Tools -->
-  <section id="tools" class="bg-background-cream py-16 md:py-20">
-    <div class="mx-auto max-w-6xl px-4">
-      <!-- Featured Tool -->
-      <div class="mb-16">
-        <div class="mb-6 flex items-center gap-3">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-md"
-          >
-            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-              <path
-                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-              ></path>
-            </svg>
-            Most Popular
-          </span>
-        </div>
-        <Card variant="default" class="overflow-hidden !p-0 shadow-lg">
-          <div class="grid lg:grid-cols-5">
-            <div class="flex flex-col justify-center bg-secondary p-8 text-white lg:col-span-2">
-              <Card
-                icon="tabler:star"
-                iconColor="onDark"
-                iconSize="md"
-                iconShape="rounded"
-                iconPosition="inline"
-                class="!border-0 !bg-transparent !p-0 !shadow-none"
-              >
-                <h2 class="font-heading text-xl font-bold text-white">Review Link Generator</h2>
-              </Card>
-              <p class="mt-3 text-white/90">
-                Find any business on Google and generate a direct review link plus QR code. Perfect
-                for review cards and follow-up messages.
-              </p>
-              <ul class="mt-6 space-y-2 text-sm text-white/80">
-                <CheckListItem align="center">Works for any home service trade</CheckListItem>
-                <CheckListItem align="center">Instant results — no email required</CheckListItem>
-                <CheckListItem align="center">Based on real GMB click-through data</CheckListItem>
-              </ul>
-            </div>
-            <div class="flex flex-col items-center justify-center p-8 text-center lg:col-span-3">
-              <p class="mb-2 text-4xl">📊</p>
-              <h3 class="mb-3 font-heading text-xl font-bold text-heading">
-                What's a Map Pack ranking worth to your business?
-              </h3>
-              <p class="mb-6 max-w-sm text-sm text-body">
-                Most home service businesses have no idea how much revenue they're leaving on the
-                table by not ranking in the top 3. This calculator shows you the number.
-              </p>
-              <Button
-                href="/local-seo-roi-calculator"
-                data-evt="cta_tools_roi_calc"
-                variant="primary"
-                size="md"
-                icon="tabler:arrow-right"
-              >
-                Open ROI Calculator
-              </Button>
-              <p class="mt-3 text-xs text-body">Free · No login · Instant results</p>
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      <!-- Quick Tools -->
-      <div class="mb-16">
-        <h2 class="mb-8 font-heading text-xl font-bold text-heading">Quick Tools</h2>
-        <div class="grid gap-6 md:grid-cols-3">
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:tag"
-              iconColor="green"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">GBP Category Finder</h3>
-              <p class="text-sm text-muted">Search Google's official categories</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <GBPCategoryFinder />
-            </div>
-          </Card>
-
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:layout"
-              iconColor="blue"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">Landing Page Outline</h3>
-              <p class="text-sm text-muted">Get a conversion-ready structure</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <LandingPageOutlineGenerator />
-            </div>
-          </Card>
-
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:pencil"
-              iconColor="indigo"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">Local Keyword Ideas</h3>
-              <p class="text-sm text-muted">Generate keyword variations</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <LocalKeywordIdeas />
-            </div>
-          </Card>
-        </div>
-      </div>
-
-      <!-- Schema Tools -->
-      <div class="mb-16">
-        <h2 class="mb-8 font-heading text-xl font-bold text-heading">Schema Generators</h2>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:help-circle"
-              iconColor="purple"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">FAQ Schema Generator</h3>
-              <p class="text-sm text-muted">Create rich FAQ snippets for search</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <FAQSchemaGenerator />
-            </div>
-          </Card>
-
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:building"
-              iconColor="purple"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">Local Business Schema</h3>
-              <p class="text-sm text-muted">Generate JSON-LD structured data</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <LocalBusinessSchema />
-            </div>
-          </Card>
-        </div>
-      </div>
-
-      <!-- SEO & Marketing -->
-      <div>
-        <h2 class="mb-8 font-heading text-xl font-bold text-heading">SEO & Marketing</h2>
-        <div class="grid gap-6 md:grid-cols-3">
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:search"
-              iconColor="primary"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">SERP Preview</h3>
-              <p class="text-sm text-muted">See how your page appears in Google</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <SERPPreview />
-            </div>
-          </Card>
-
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:link"
-              iconColor="teal"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">UTM Link Builder</h3>
-              <p class="text-sm text-muted">Create trackable campaign URLs</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <UTMLinkBuilder />
-            </div>
-          </Card>
-
-          <Card
-            as="article"
-            class="flex h-full flex-col shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Card
-              icon="tabler:qrcode"
-              iconColor="pink"
-              iconSize="sm"
-              iconShape="rounded"
-              iconPosition="inline"
-              class="!border-0 !bg-transparent !p-0 !shadow-none"
-            >
-              <span
-                class="mb-0.5 inline-block text-[10px] font-bold uppercase tracking-wider text-muted"
-                >Free Tool</span
-              >
-              <h3 class="font-heading font-bold text-heading">Review Link Generator</h3>
-              <p class="text-sm text-muted">Get a direct review link + QR code</p>
-            </Card>
-            <div class="mt-5 flex flex-1 flex-col border-t border-border-subtle pt-5">
-              <ReviewLinkGenerator />
-            </div>
-          </Card>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="relative overflow-hidden bg-secondary py-32" aria-label="Final CTA">
-    <div
-      class="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/4 translate-x-1/3 rounded-full opacity-[0.10]"
-      style="background:radial-gradient(circle,#f56b2a 0%,transparent 65%);"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center">
-      <h2 class="mb-6 font-heading text-5xl font-extrabold leading-tight text-white md:text-6xl">
-        Want results without<br /><span class="text-primary">the DIY?</span>
-      </h2>
-      <p class="mb-10 text-xl font-medium text-white/70">
-        These tools are great for getting started. But if you want expert help dominating local
-        search, we're here.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a
-          href="/contact#book"
-          data-evt="cta_tools_final"
-          class="inline-flex items-center gap-2.5 rounded-2xl bg-primary px-10 py-4 font-heading text-lg font-bold text-white shadow-[0_8px_32px_rgba(245,107,42,0.45)] transition hover:bg-primary-dark"
-        >
-          Get a Free Audit
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"><path d="M5 12h14M13 18l6-6-6-6"></path></svg
-          >
-        </a>
-        <a
-          href="/results"
-          class="inline-flex items-center gap-2 rounded-2xl border-2 border-white/30 px-10 py-4 font-heading text-lg font-bold text-white transition hover:border-white/60 hover:bg-white/10"
-        >
-          See Client Results
-        </a>
-      </div>
-    </div>
-  </section>
+  <DarkCta
+    title="Want Us to Implement This Across Your Whole Site?"
+    description="We handle entity schema, AI search optimization, GBP management, and monthly content shipping so you don't have to piece it together manually."
+    buttonText="Book a Free Strategy Call →"
+  />
 </Layout>

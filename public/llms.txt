@@ -1,30 +1,32 @@
 # Lilos Growth
 
-> Home Service Marketing Experts
+> Websites, Local SEO, Business Profiles, AI Search Optimization (AEO), and AI Automations for home service pros, restaurants, and local businesses.
 
 ## Services
 
-- [Local SEO](https://lilosgrowth.com/services/local-seo)
-- [Google Business Profile Management](https://lilosgrowth.com/services/google-business-profile-optimization)
+- [AI Search Optimization (AEO)](https://lilosgrowth.com/services/ai-search-optimization)
 - [ChatGPT Business Profile Setup & Management](https://lilosgrowth.com/services/chatgpt-business-profile)
-- [Website Design](https://lilosgrowth.com/services/web-design)
-- [AI Search Optimization](https://lilosgrowth.com/services/ai-search-optimization)
+- [Local SEO & Business Profiles](https://lilosgrowth.com/services/local-seo)
+- [Google Business Profile Management](https://lilosgrowth.com/services/google-business-profile-optimization)
+- [Website Design & Astro Builds](https://lilosgrowth.com/services/web-design)
 
 ## Automations
 
-- [Custom Automations](https://lilosgrowth.com/automations)
+- [AI Automations & Custom Workflows](https://lilosgrowth.com/automations)
 - [Electrical Permit Packet Automation](https://lilosgrowth.com/automations/electrical-permit-packets)
+
+## Pricing & Proof
+
+- [Packages & Pricing](https://lilosgrowth.com/packages)
+- [Client Results & Case Studies](https://lilosgrowth.com/results)
+- [Free Local SEO & Schema Tools](https://lilosgrowth.com/local-seo-tools)
 
 ## Guides
 
+- [AI Search & AEO for Local Services](https://lilosgrowth.com/blog/aeo-for-local-services-direct-answer-2025)
+- [How to Claim & Optimize a ChatGPT Business Profile](https://lilosgrowth.com/blog/how-to-claim-optimize-chatgpt-business-profile)
 - [Electrical Permit Packet Generator Explained](https://lilosgrowth.com/blog/electrical-permit-packet-generator)
-- [Hand-Drawn Permit Plans vs. Packet Generator](https://lilosgrowth.com/blog/hand-drawn-permit-plans-vs-packet-generator)
-- [Best Digital Tools for Electricians (2026)](https://lilosgrowth.com/blog/best-digital-tools-for-electricians)
-
-## Pricing
-
-- [Packages](https://lilosgrowth.com/packages)
 
 ## Contact
 
-- [Contact](https://lilosgrowth.com/contact)
+- [Contact & Strategy Call](https://lilosgrowth.com/contact)

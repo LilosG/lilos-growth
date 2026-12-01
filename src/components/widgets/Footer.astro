@@ -20,216 +20,151 @@ const footerIndustries = [
   { slug: "restaurants", label: "Restaurants" },
 ];
 
+const footerServices = [
+  { href: "/services/ai-search-optimization", label: "AI Search (AEO)" },
+  { href: "/services/chatgpt-business-profile", label: "ChatGPT Profile" },
+  { href: "/services/local-seo", label: "Local SEO" },
+  { href: "/services/google-business-profile-optimization", label: "GBP Management" },
+  { href: "/services/web-design", label: "Website Design" },
+  { href: "/automations", label: "AI Automations" },
+  { href: "/automations/electrical-permit-packets", label: "Permit Packets" },
+  { href: "/packages", label: "Pricing" },
+  { href: "/results", label: "Results" },
+  { href: "/local-seo-tools", label: "Free Tools" },
+  { href: "/blog", label: "Blog" },
+];
+
 const footerLinkClass =
-  "rounded decoration-1 underline-offset-4 hover:text-white hover:underline focus:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary";
+  "rounded decoration-1 underline-offset-4 hover:text-white hover:underline focus:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#111923]";
 ---
 
-<footer class="border-t-2 border-primary bg-secondary text-white">
+<footer class="border-t-2 border-primary bg-[#111923] text-white">
   <div class="mx-auto w-full max-w-7xl px-4 py-14 md:px-6 md:py-16">
-    <!-- 2-column layout at md+: Brand/Contact + Links grid (4 cols) -->
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-[1.1fr,1.8fr] md:gap-12">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-[1.15fr,1.85fr] md:gap-12">
       <!-- Brand / Contact / CTA -->
       <section aria-labelledby="footer-brand">
         <Logo class="mb-3 w-28" />
-        <h2 id="footer-brand" class="font-heading text-xl font-bold">{business.name}</h2>
-        <p class="mt-2 text-white/85">Home Service Marketing Experts</p>
+        <h2 id="footer-brand" class="font-heading text-xl font-bold text-white">{business.name}</h2>
+        <p class="mt-2 text-sm text-white/80">Websites · Local SEO · AI Search (AEO) · Automations</p>
 
-        <!-- Contact -->
-        <div class="mt-4 space-y-1 text-[15px] leading-6 text-white/80">
-          <a
-            data-evt="contact_phone_click"
-            href={`tel:${business.phoneE164}`}
-            class="text-white/90 hover:text-white">{business.phoneDisplay}</a
-          >
-          <a
-            data-evt="contact_email_click"
-            href={`mailto:${business.email}`}
-            class="text-primary underline">{business.email}</a
-          >
-          <div class="text-white/80">{business.name}</div>
-          <div class="text-white/80">{business.locality}, {business.region}</div>
-          <div class="flex items-center gap-3 pt-1">
-            <a
-              href={business.gbpUrl}
-              target="_blank"
-              rel="noopener"
-              class="text-white/90 underline underline-offset-4 hover:text-white"
-              >Find us on Google</a
-            >
-            <a
-              href={business.youtubeUrl}
-              target="_blank"
-              rel="noopener"
-              aria-label="Lilos Growth on YouTube"
-              class="text-white/80 hover:text-white"
-            >
-              <Icon name="tabler:brand-youtube" class="h-5 w-5" />
+        <div class="mt-4 space-y-1.5 text-[15px] leading-6 text-white/80">
+          <div>
+            <a data-evt="contact_phone_click" href={`tel:${business.phoneE164}`} class="text-white/90 hover:text-white">
+              {business.phoneDisplay}
             </a>
-            <a
-              href={business.facebookUrl}
-              target="_blank"
-              rel="noopener"
-              aria-label="Lilos Growth on Facebook"
-              class="text-white/80 hover:text-white"
-            >
-              <Icon name="tabler:brand-facebook" class="h-5 w-5" />
+          </div>
+          <div>
+            <a data-evt="contact_email_click" href={`mailto:${business.email}`} class="text-primary underline">
+              {business.email}
+            </a>
+          </div>
+          <div class="text-white/75">{business.locality}, {business.region}</div>
+          <div class="flex items-center gap-4 pt-2 text-sm">
+            <a href={business.gbpUrl} target="_blank" rel="noopener" class="text-white/90 underline underline-offset-4 hover:text-white">
+              Google Business
+            </a>
+            <a href={business.youtubeUrl} target="_blank" rel="noopener" class="text-white/90 underline underline-offset-4 hover:text-white">
+              YouTube
             </a>
           </div>
         </div>
 
-        <!-- CTA -->
-        <div class="mt-5">
-          <a
-            href={getPermalink("/contact#book")}
-            class="inline-flex items-center gap-2 rounded-full border border-primary bg-[#fff4ed] px-5 py-2.5 text-[15px] font-semibold text-primary shadow-[0_1px_0_rgba(0,0,0,0.02)] transition hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-          >
-            <span>Book a Call</span>
-            <svg
-              viewBox="0 0 24 24"
-              class="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path>
-            </svg>
-          </a>
-        </div>
+        <a
+          href="/contact#book"
+          data-evt="footer_book_call_click"
+          class="mt-6 inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111923]"
+        >
+          Get a Free Audit →
+        </a>
       </section>
 
-      <!-- Links grid: Services + Industries + Locations + Company -->
+      <!-- 4 Link Columns -->
       <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
-        <!-- Services -->
-        <nav aria-labelledby="footer-services">
-          <h3
-            id="footer-services"
-            class="mb-3 text-[15px] font-semibold tracking-wide text-primary"
-          >
-            Services
+        <section aria-labelledby="footer-services">
+          <h3 id="footer-services" class="mb-3 text-xs font-bold uppercase tracking-wider text-orange-300">
+            Services &amp; Site
           </h3>
-          <ul class="space-y-2 leading-6 text-white/90">
-            <li>
-              <a href={getPermalink("/services/local-seo")} class={footerLinkClass}>Local SEO</a>
-            </li>
-            <li>
-              <a
-                href={getPermalink("/services/google-business-profile-optimization")}
-                class={footerLinkClass}>Google Business Profile</a
-              >
-            </li>
-            <li>
-              <a href={getPermalink("/services/chatgpt-business-profile")} class={footerLinkClass}
-                >ChatGPT Business Profile</a
-              >
-            </li>
-            <li>
-              <a href={getPermalink("/services/web-design")} class={footerLinkClass}
-                >Website Design</a
-              >
-            </li>
-            <li>
-              <a href={getPermalink("/services/ai-search-optimization")} class={footerLinkClass}
-                >AI Search Optimization</a
-              >
-            </li>
+          <ul class="space-y-2 text-sm text-white/80">
+            {
+              footerServices.map((s) => (
+                <li>
+                  <a href={s.href} class={footerLinkClass}>
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
-          <div class="mt-4 border-t border-white/10 pt-4">
-            <ul class="space-y-2 leading-6 text-white/80">
-              <li><a href={getPermalink("/blog")} class={footerLinkClass}>Blog</a></li>
-              <li>
-                <a href={getPermalink("/local-seo-tools")} class={footerLinkClass}
-                  >Local SEO Tools</a
-                >
-              </li>
-            </ul>
-          </div>
-        </nav>
+        </section>
 
-        <!-- Industries -->
-        <nav aria-labelledby="footer-industries">
-          <h3
-            id="footer-industries"
-            class="mb-3 text-[15px] font-semibold tracking-wide text-primary"
-          >
+        <section aria-labelledby="footer-industries">
+          <h3 id="footer-industries" class="mb-3 text-xs font-bold uppercase tracking-wider text-orange-300">
             Industries
           </h3>
-          <ul class="space-y-2 leading-6 text-white/90">
+          <ul class="space-y-2 text-sm text-white/80">
             {
-              footerIndustries.map(({ slug, label }) => (
+              footerIndustries.map((ind) => (
                 <li>
-                  <a href={getPermalink(industryPath(slug))} class={footerLinkClass}>
-                    {label}
+                  <a href={industryPath(ind.slug)} class={footerLinkClass}>
+                    {ind.label}
                   </a>
                 </li>
               ))
             }
-            <li>
-              <a href={getPermalink(INDUSTRIES_INDEX)} class={footerLinkClass}>All industries</a>
+            <li class="pt-1">
+              <a href={INDUSTRIES_INDEX} class={`font-semibold text-primary ${footerLinkClass}`}>
+                All Industries →
+              </a>
             </li>
           </ul>
-        </nav>
+        </section>
 
-        <!-- Locations -->
-        <nav aria-labelledby="footer-locations">
-          <h3
-            id="footer-locations"
-            class="mb-3 text-[15px] font-semibold tracking-wide text-primary"
-          >
+        <section aria-labelledby="footer-locations">
+          <h3 id="footer-locations" class="mb-3 text-xs font-bold uppercase tracking-wider text-orange-300">
             Locations
           </h3>
-          <ul class="space-y-2 leading-6 text-white/90">
+          <ul class="space-y-2 text-sm text-white/80">
             {
-              locations.map((location) => (
+              locations.map((loc) => (
                 <li>
-                  <a href={getPermalink(locationPath(location.slug))} class={footerLinkClass}>
-                    {location.city} SEO
+                  <a href={locationPath(loc.slug)} class={footerLinkClass}>
+                    {loc.name} SEO
                   </a>
                 </li>
               ))
             }
-            <li>
-              <a href={getPermalink(LOCATIONS_INDEX)} class={footerLinkClass}>All locations</a>
+            <li class="pt-1">
+              <a href={LOCATIONS_INDEX} class={`font-semibold text-primary ${footerLinkClass}`}>
+                All Locations →
+              </a>
             </li>
           </ul>
-        </nav>
+        </section>
 
-        <!-- Company -->
-        <nav aria-labelledby="footer-company">
-          <h3 id="footer-company" class="mb-3 text-[15px] font-semibold tracking-wide text-primary">
+        <section aria-labelledby="footer-company">
+          <h3 id="footer-company" class="mb-3 text-xs font-bold uppercase tracking-wider text-orange-300">
             Company
           </h3>
-          <ul class="space-y-2 leading-6 text-white/90">
-            <li><a href={getPermalink("/packages")} class={footerLinkClass}>Packages</a></li>
-            <li><a href={getPermalink("/about")} class={footerLinkClass}>About</a></li>
-            <li><a href={getPermalink("/contact")} class={footerLinkClass}>Contact</a></li>
-            <li><a href={getPermalink("/privacy")} class={footerLinkClass}>Privacy Policy</a></li>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="/contact" class={footerLinkClass}>Contact</a></li>
+            <li><a href="/about" class={footerLinkClass}>About</a></li>
+            <li><a href="/privacy" class={footerLinkClass}>Privacy Policy</a></li>
+            <li><a href="/terms" class={footerLinkClass}>Terms of Service</a></li>
           </ul>
-        </nav>
+          <div class="mt-5 flex items-center gap-3 text-white/70">
+            <a href="/blog/rss.xml" aria-label="RSS Feed" class="hover:text-white">
+              <Icon name="tabler:rss" class="h-5 w-5" />
+            </a>
+          </div>
+        </section>
       </div>
     </div>
 
-    <!-- Meta row -->
-    <div
-      class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/70 sm:flex-row"
-    >
-      <div>© {new Date().getFullYear()} Lilos Growth. All rights reserved.</div>
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/60 sm:flex-row">
+      <p>© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
       <div class="flex items-center gap-4">
-        <a
-          href={getPermalink("/privacy")}
-          class="rounded decoration-1 underline-offset-4 hover:text-white hover:underline focus:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-          >Privacy Policy</a
-        >
-        <a
-          href={getPermalink("/terms")}
-          class="rounded decoration-1 underline-offset-4 hover:text-white hover:underline focus:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-          >Terms of Service</a
-        >
-        <a
-          href={getPermalink("/contact")}
-          class="rounded decoration-1 underline-offset-4 hover:text-white hover:underline focus:underline focus:outline-none focus-visible:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-          >Contact</a
-        >
+        <a href={getPermalink("/privacy")} class={footerLinkClass}>Privacy</a>
+        <a href={getPermalink("/terms")} class={footerLinkClass}>Terms</a>
       </div>
     </div>
   </div>

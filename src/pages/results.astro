@@ -1,14 +1,15 @@
 ---
-import { industryPath } from "~/lib/routes";
 import PageLayout from "~/layouts/PageLayout.astro";
+import PageHero from "~/components/elevated/PageHero.astro";
+import DarkCta from "~/components/elevated/DarkCta.astro";
 import CaseStudyCard from "~/components/results/CaseStudyCard.astro";
-import Card from "~/components/ui/Card.astro";
-import Button from "~/components/ui/Button.astro";
-import { resultsCaseStudies, resultsFaqs, serviceTypeLabels } from "~/data/results";
-import type { ServiceType } from "~/data/results";
+import { resultsCaseStudies, resultsFaqs } from "~/data/results";
 
-const featuredStudy = resultsCaseStudies.find((s) => s.featured);
-const otherStudies = resultsCaseStudies.filter((s) => !s.featured);
+const metadata = {
+  title: "Client Results & Case Studies | Local SEO, Websites & AEO | Lilos Growth",
+  description:
+    "Verified client results across electrical, restoration, event rentals, and local businesses—keyword growth, Top-3 rankings, and organic leads.",
+};
 
 const gbpResults = [
   {
@@ -28,404 +29,85 @@ const gbpResults = [
     image: "/images/results/carlsbad-fixit-gbp.png",
   },
 ];
-
-const measurementPillars = [
-  { label: "Search visibility", detail: "Relevant queries and landing pages" },
-  { label: "Business Profile actions", detail: "Calls and other reported interactions" },
-  { label: "Qualified inquiries", detail: "Verified contact and booking outcomes" },
-  { label: "Website experience", detail: "Performance, accessibility, and usability" },
-];
 ---
 
-<PageLayout
-  title="Client Results & Case Studies | Lilos Growth"
-  description="Explore Lilos Growth client projects across trades, hospitality, and specialized businesses, including website design, GBP management, and local SEO."
->
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-secondary pb-24 pt-20" aria-label="Results hero">
-    <div
-      class="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/4 translate-x-1/3 rounded-full opacity-[0.10]"
-      style="background:radial-gradient(circle,#f56b2a 0%,transparent 65%);"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative z-10 mx-auto max-w-5xl px-6">
-      <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Proven Results</p>
-      <h1 class="mb-4 font-heading text-5xl font-extrabold leading-tight text-white md:text-6xl">
-        More calls. Better rankings.<br /><span class="text-primary">Real growth.</span>
-      </h1>
-      <p class="mb-8 max-w-2xl text-lg font-medium text-white/65">
-        Explore selected website, Google Business Profile, and local SEO work across trades,
-        hospitality, and other local industries. Results vary by client and market.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >Website Design</span
-        >
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >GBP Optimization</span
-        >
-        <span
-          class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >Local SEO</span
-        >
-      </div>
-    </div>
-  </section>
+<PageLayout metadata={metadata}>
+  <PageHero
+    eyebrow="Verified Client Outcomes"
+    titlePrefix="Real Rankings."
+    titleHighlight="Real Calls."
+    titleSuffix=" Real Revenue."
+    description="See how we help home service contractors, hospitality brands, and local businesses grow ranked keywords, Map Pack visibility, and qualified leads."
+    primaryCta={{ text: "Get Your Free 48-Hr Audit", href: "/contact#book" }}
+    secondaryCta={{ text: "Explore Services & Pricing", href: "/packages" }}
+    trustText="Verified Semrush & GBP data · Month-to-month retainers"
+  />
 
-  <!-- MEASUREMENT FRAMEWORK: do not publish unsourced cross-client aggregates. -->
-  <section class="bg-white py-16" aria-labelledby="measurement-heading">
-    <div class="mx-auto max-w-5xl px-6">
-      <h2
-        id="measurement-heading"
-        class="mb-3 text-center font-heading text-2xl font-bold text-heading"
-      >
-        What We Measure
-      </h2>
-      <p class="mx-auto mb-8 max-w-2xl text-center text-sm leading-relaxed text-body">
-        We evaluate each engagement against its own starting point and objectives. Individual
-        project outcomes are not guarantees of future results.
-      </p>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          measurementPillars.map((pillar) => (
-            <Card class="border-border-base text-center shadow-sm">
-              <h3 class="font-heading text-base font-bold text-heading">{pillar.label}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-body">{pillar.detail}</p>
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED CASE STUDY -->
-  {
-    featuredStudy && (
-      <section class="bg-background-cream py-20">
-        <div class="mx-auto max-w-5xl px-6">
-          <div class="mb-8 flex items-center gap-3">
-            <span class="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-              Featured
-            </span>
-            <h2 class="font-heading text-2xl font-bold text-heading">Client Spotlight</h2>
-          </div>
-          <Card class="overflow-hidden !p-0 shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-2">
-              <div class="relative bg-secondary-dark">
-                {featuredStudy.screenshot && (
-                  <div class="aspect-[4/3] overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
-                    <img
-                      src={featuredStudy.screenshot.src}
-                      alt={featuredStudy.screenshot.alt || featuredStudy.client}
-                      class="h-full w-full object-cover object-top"
-                      loading="eager"
-                    />
-                  </div>
-                )}
-                {featuredStudy.websiteUrl && (
-                  <a
-                    href={featuredStudy.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-heading shadow-lg backdrop-blur transition hover:bg-white"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                    View Live Site
-                  </a>
-                )}
-              </div>
-              <div class="flex flex-col justify-center p-8 lg:p-10">
-                {featuredStudy.image?.src && (
-                  <img
-                    src={featuredStudy.image.src}
-                    alt={featuredStudy.image.alt || featuredStudy.client}
-                    class="mb-4 h-10 w-auto object-contain"
-                  />
-                )}
-                <h3 class="font-heading text-2xl font-bold text-heading md:text-3xl">
-                  {featuredStudy.title}
-                </h3>
-                <p class="mt-1 text-sm text-muted">
-                  {featuredStudy.city} · {featuredStudy.sectorTag}
-                </p>
-                <div class="mt-4 flex flex-wrap gap-2">
-                  {featuredStudy.serviceTypes.map((type: ServiceType) => (
-                    <span
-                      class:list={[
-                        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
-                        type === "website" && "bg-service-website-light text-service-website",
-                        type === "gbp" && "bg-service-gbp-light text-service-gbp",
-                        type === "local-seo" && "bg-service-seo-light text-service-seo",
-                      ]}
-                    >
-                      {serviceTypeLabels[type]}
-                    </span>
-                  ))}
-                </div>
-                <p class="mt-4 text-base text-body">{featuredStudy.blurb}</p>
-                <div class="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
-                  {featuredStudy.kpis.slice(0, 3).map((kpi) => (
-                    <div class="text-center">
-                      <p class="font-heading text-2xl font-bold text-primary md:text-3xl">
-                        {kpi.value}
-                      </p>
-                      <p class="mt-1 text-xs uppercase tracking-wider text-muted">{kpi.label}</p>
-                    </div>
-                  ))}
-                </div>
-                <div class="mt-8">
-                  <Button
-                    href={featuredStudy.ctaHref || "/contact"}
-                    variant="primary"
-                    size="lg"
-                    icon="tabler:arrow-right"
-                  >
-                    {featuredStudy.ctaText || "Learn More"}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-    )
-  }
-
-  <!-- GBP PERFORMANCE -->
-  <section class="bg-white py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-12 text-center">
-        <span
-          class="mb-4 inline-flex items-center rounded-full bg-service-gbp-light px-3 py-1 text-sm font-semibold text-service-gbp"
-          >GBP Management</span
-        >
-        <h2 class="font-heading text-3xl font-bold text-heading md:text-4xl">
-          Google Business Profile Performance
+  <section class="bg-[#f8fafc] py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Case Studies</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
+          Featured Client Growth
         </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-body">
-          Selected Business Profile reports and interaction snapshots from individual engagements.
-          These metrics describe the periods shown, not guaranteed future outcomes.
-        </p>
       </div>
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {
-          gbpResults.map((result) => (
-            <Card class="overflow-hidden !p-0 shadow-lg">
-              <div class="border-b border-border-subtle bg-background-cream p-6">
-                <div class="flex items-start justify-between">
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {resultsCaseStudies.map((study) => <CaseStudyCard study={study} />)}
+      </div>
+
+      <div class="mt-20">
+        <h2 class="text-center text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+          Google Business Profile Momentum
+        </h2>
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          {
+            gbpResults.map((item) => (
+              <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between gap-4">
                   <div>
-                    <h3 class="font-heading text-lg font-bold text-heading">{result.client}</h3>
-                    <p class="text-sm text-muted">{result.period}</p>
+                    <div class="text-xs font-bold uppercase tracking-wider text-primary">{item.metric}</div>
+                    <h3 class="mt-1 text-xl font-bold text-heading">{item.client}</h3>
                   </div>
                   <div class="text-right">
-                    <div class="font-heading text-2xl font-bold text-primary">{result.value}</div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-service-gbp">
-                      {result.growth}
-                    </div>
+                    <div class="text-3xl font-extrabold text-primary">{item.value}</div>
+                    <div class="text-xs font-semibold text-emerald-600">{item.growth}</div>
                   </div>
                 </div>
-                <p class="mt-2 text-sm font-medium text-body">{result.metric}</p>
-              </div>
-              <div class="relative aspect-[16/9] bg-background-subtle">
+                <p class="mt-2 text-xs text-gray-500">{item.period}</p>
                 <img
-                  src={result.image}
-                  alt={`${result.client} GBP Performance`}
-                  class="h-full w-full object-cover object-top"
-                  loading="eager"
-                  decoding="async"
+                  src={item.image}
+                  alt={`${item.client} ${item.metric}`}
+                  class="mt-4 w-full rounded-xl border border-gray-100 object-cover"
+                  loading="lazy"
                 />
               </div>
-            </Card>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- MORE CLIENT WINS -->
-  <section class="bg-background-cream py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-10 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          More Client Wins
-        </p>
-        <h2 class="font-heading text-3xl font-bold text-heading md:text-4xl">
-          Projects across pest control, restoration, electrical services, hospitality, and more
+      <div class="mt-20 mx-auto max-w-3xl">
+        <h2 class="text-center text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+          Results &amp; Attribution FAQs
         </h2>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div
-        class="mb-8 flex flex-wrap justify-center gap-2"
-        role="tablist"
-        aria-label="Filter by service type"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-filter="all"
-          class="filter-tab rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors"
-          >All Results</button
-        >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-filter="website"
-          class="filter-tab hover:border-primary/30 rounded-full border border-border-base bg-white px-5 py-2 text-sm font-semibold text-body transition-colors"
-          >Websites</button
-        >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-filter="gbp"
-          class="filter-tab hover:border-primary/30 rounded-full border border-border-base bg-white px-5 py-2 text-sm font-semibold text-body transition-colors"
-          >GBP Optimization</button
-        >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-filter="local-seo"
-          class="filter-tab hover:border-primary/30 rounded-full border border-border-base bg-white px-5 py-2 text-sm font-semibold text-body transition-colors"
-          >Local SEO</button
-        >
-      </div>
-
-      <div id="results-grid" class="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {otherStudies.map((study) => <CaseStudyCard study={study} />)}
+        <div class="mt-8 space-y-4">
+          {
+            resultsFaqs.map((faq) => (
+              <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <h3 class="text-base font-bold text-heading">{faq.q}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-gray-600">{faq.a}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="bg-white py-24">
-    <div class="mx-auto max-w-3xl px-6">
-      <p class="mb-3 text-center text-xs font-bold uppercase tracking-widest text-primary">FAQ</p>
-      <h2 class="mb-12 text-center font-heading text-4xl font-extrabold text-heading md:text-5xl">
-        Common Questions
-      </h2>
-      <div class="space-y-2">
-        {
-          resultsFaqs.map((faq) => (
-            <details class="hover:border-primary/30 group rounded-2xl border border-border-base bg-white shadow-sm transition">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-heading text-base font-bold text-heading">
-                {faq.q}
-                <svg
-                  class="h-5 w-5 flex-shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div class="px-6 pb-6 text-base leading-relaxed text-body">{faq.a}</div>
-            </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="relative overflow-hidden bg-secondary py-32">
-    <div
-      class="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/4 translate-x-1/3 rounded-full opacity-[0.10]"
-      style="background:radial-gradient(circle,#f56b2a 0%,transparent 65%);"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center">
-      <h2 class="mb-6 font-heading text-5xl font-extrabold leading-tight text-white md:text-6xl">
-        Ready to be our<br /><span class="text-primary">next case study?</span>
-      </h2>
-      <p class="mb-10 text-xl font-medium text-white/65">
-        We’ll review your website and Google Business Profile, identify practical opportunities, and
-        explain recommended next steps in an introductory conversation.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <Button
-          href="/contact#book"
-          data-evt="cta_results_final"
-          variant="primary"
-          size="lg"
-          icon="tabler:arrow-right"
-        >
-          Get a Free Audit
-        </Button>
-        <Button href="/packages" variant="outline-white" size="lg">See Pricing</Button>
-      </div>
-    </div>
-  </section>
-  <section
-    class="border-t border-border-base bg-background-cream py-14"
-    aria-labelledby="results-next-steps"
-  >
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 id="results-next-steps" class="font-heading text-2xl font-bold text-heading md:text-3xl">
-        Explore the work behind the projects
-      </h2>
-      <p class="mt-3 max-w-3xl text-base leading-relaxed text-body">
-        A project example is a starting point, not a promise of identical outcomes. Review the
-        relevant services and industry approaches to see what might fit your business.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-        <a class="text-primary underline-offset-4 hover:underline" href="/services/local-seo">
-          Local SEO strategy
-        </a>
-        <a class="text-primary underline-offset-4 hover:underline" href="/services/web-design">
-          Website design
-        </a>
-        <a
-          class="text-primary underline-offset-4 hover:underline"
-          href={industryPath("electricians")}
-        >
-          SEO for electricians
-        </a>
-        <a
-          class="text-primary underline-offset-4 hover:underline"
-          href={industryPath("pest-control")}
-        >
-          SEO for pest control companies
-        </a>
-      </div>
-    </div>
-  </section>
+  <DarkCta
+    title="Want Results Like These in Your Market?"
+    description="Request a free 48-hour GBP or AI Visibility Audit and see what's holding back your rankings."
+    buttonText="Get Your Free Audit →"
+  />
 </PageLayout>
-
-<script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>(".filter-tab");
-  const cards = document.querySelectorAll<HTMLElement>("#results-grid > article");
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const filter = tab.dataset.filter ?? "all";
-      tabs.forEach((t) => {
-        t.classList.remove("bg-primary", "text-white");
-        t.classList.add("bg-white", "border", "border-border-base", "text-body");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.remove("bg-white", "border", "border-border-base", "text-body");
-      tab.classList.add("bg-primary", "text-white");
-      tab.setAttribute("aria-selected", "true");
-      cards.forEach((card) => {
-        const services = card.getAttribute("data-services") || "";
-        card.style.display = filter === "all" || services.includes(filter) ? "" : "none";
-      });
-    });
-  });
-</script>
