@@ -1,11 +1,10 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
-import Button from "~/components/ui/Button.astro";
 import { business } from "~/data/business";
 
-export const title = "Contact Lilos Growth | Free Local SEO Audit & Consultation";
+export const title = "Contact Lilos Growth | Free 48-Hr GBP & AI Audit or Strategy Call";
 export const description =
-  "Contact Lilos Growth for a Google Business Profile audit, local SEO consultation, or website strategy call. We help trades, hospitality, and other local businesses improve search visibility and qualified inquiries.";
+  "Request a free 48-hour Google Business Profile or AI Visibility Audit, or book a 30-minute strategy call for websites, Local SEO, GBP, AEO, and automations.";
 ---
 
 <Layout {title} {description}>
@@ -18,189 +17,240 @@ export const description =
       media="print"
       onload="this.media='all'"
     />
-    <noscript
-      ><link
+    <noscript>
+      <link
         rel="stylesheet"
         href="https://assets.calendly.com/assets/external/widget.css"
-      /></noscript
-    >
+      />
+    </noscript>
     <style is:inline>
       #book .calendly-inline-widget {
         min-width: 320px;
-        height: 820px;
-      }
-      @media (min-width: 1024px) {
-        #book .calendly-inline-widget {
-          height: 820px;
-        }
+        height: 760px;
       }
     </style>
   </div>
 
-  <!-- CONTACT FORM -->
-  <section class="bg-secondary px-4 py-20">
+  <!-- ELEVATED HERO -->
+  <section class="relative overflow-hidden bg-[#111923] pb-16 pt-20 text-white md:pb-20 md:pt-24">
     <div
-      class="mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border border-gray-100 bg-white px-8 py-12 shadow-2xl md:p-16"
-    >
-      <img src="/logo-lcp-320.webp" alt="Lilos Growth Logo" class="logo--halo mb-6 w-24" />
-      <h1 class="mb-3 text-center font-heading text-2xl font-extrabold text-heading md:text-3xl">
-        Let's Grow Your Business.<br />Get in Touch!
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,107,42,0.18),transparent_50%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <span class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
+        Free 48-Hr Audit · Strategy Call · Direct Inquiry
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Let's Grow Your Business. <span class="text-primary">Get in Touch.</span>
       </h1>
-      <p class="mb-7 max-w-lg text-center text-base text-body">
-        Send a message and we aim to reply within 1 business day.<br />
-        Call or text: <a
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-gray-300">
+        Request a free 48-hour GBP or AI Visibility Audit, send a quick message, or grab a 30-minute slot directly on the calendar below.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
+        <a
           data-evt="contact_phone_click"
           href={`tel:${business.phoneE164}`}
-          class="text-primary underline">{business.phoneDisplay}</a
-        > &middot; Email: <a
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-semibold text-white no-underline transition hover:border-primary hover:bg-white/10"
+        >
+          <span>Call / Text: {business.phoneDisplay}</span>
+        </a>
+        <a
           data-evt="contact_email_click"
           href={`mailto:${business.email}`}
-          class="text-primary underline">{business.email}</a
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-semibold text-orange-300 no-underline transition hover:border-primary hover:bg-white/10"
         >
-      </p>
-
-      <p class="mb-7 max-w-md text-center text-sm leading-relaxed text-body">
-        Only need help with an existing, verified Google Business Profile?
-        <a
-          href="/google-business-profile-offer"
-          data-evt="cta_contact_gbp_intro_offer"
-          class="font-semibold text-primary underline underline-offset-4"
-          >See the $199 one-time offer</a
-        > instead of booking a consultation.
-      </p>
-
-      <form
-        action="https://formspree.io/f/movlbqdk"
-        method="POST"
-        class="flex w-full flex-col gap-5"
-      >
-        <input type="hidden" name="_redirect" value="https://lilosgrowth.com/thank-you" />
-
-        <label class="sr-only" for="name">Your Name</label>
-        <input
-          id="name"
-          type="text"
-          name="name"
-          placeholder="Your Name"
-          required
-          class="rounded-lg border border-gray-300 px-5 py-4 text-base transition focus:outline-primary"
-          autocomplete="name"
-        />
-
-        <label class="sr-only" for="email">Email Address</label>
-        <input
-          id="email"
-          type="email"
-          name="_replyto"
-          placeholder="Email Address"
-          required
-          class="rounded-lg border border-gray-300 px-5 py-4 text-base transition focus:outline-primary"
-          autocomplete="email"
-        />
-
-        <label class="sr-only" for="message">How can we help you?</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          required
-          placeholder="How can we help you?"
-          class="rounded-lg border border-gray-300 px-5 py-4 text-base transition focus:outline-primary"
-        ></textarea>
-
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          icon="tabler:check"
-          iconPosition="left"
-          class="mt-2"
-          data-track
-          data-track-event="contact_submit"
-        >
-          Send Message
-        </Button>
-      </form>
-
-      <div class="mt-8 text-center text-sm text-body">
-        <div>
-          <span class="font-medium text-heading">Email:</span>
-          <a
-            data-evt="contact_email_click"
-            href={`mailto:${business.email}`}
-            class="ml-1 text-primary underline">{business.email}</a
-          >
-        </div>
-        <div>Serving local businesses across trades, hospitality, and other industries</div>
-        <div class="mt-2 text-xs text-gray-400">
-          We aim to reply within 1 business day. See our <a
-            href="/privacy"
-            class="underline underline-offset-2">Privacy Policy</a
-          > for how we handle inquiries.
-        </div>
+          <span>{business.email}</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- CALENDLY SCHEDULER -->
-  <section class="bg-gray-50 px-4 py-20">
-    <div class="mx-auto max-w-6xl">
-      <div class="grid items-start gap-10 lg:grid-cols-2">
-        <div class="lg:pr-6">
-          <h2 class="mb-3 font-heading text-2xl font-bold text-heading md:text-3xl">
-            Book Your Free Local SEO Intro Call
-          </h2>
-          <p class="mb-6 text-body">
-            Choose a date and time that works for you. In this 30-minute call, we’ll review your
-            current online presence, discuss your goals, and share actionable next steps to grow
-            calls and booked jobs.
-          </p>
-          <ul class="mb-8 space-y-2 text-body">
-            <li class="flex gap-2">
-              <span aria-hidden="true">•</span><span>30-min Zoom or phone — your choice</span>
-            </li>
-            <li class="flex gap-2">
-              <span aria-hidden="true">•</span><span>No pressure, just clear recommendations</span>
-            </li>
-            <li class="flex gap-2">
-              <span aria-hidden="true">•</span><span>We’ll send a quick recap after the call</span>
-            </li>
-          </ul>
-          <Button
-            href="#book"
-            variant="primary"
-            size="lg"
-            icon="tabler:arrow-right"
-            data-track
-            data-track-event="jump_to_calendar"
-          >
-            Jump to Calendar
-          </Button>
-          <noscript>
-            <p class="mt-4 text-sm">
-              JavaScript is required to load the calendar. You can book directly
-              <a
-                class="underline"
-                href="https://calendly.com/mprickett-bluedoorsp/30min?text_color=1f2d3d&primary_color=f56b2a"
-                >on Calendly</a
-              >.
+  <!-- 2-COLUMN FORM + CALENDLY WORKSPACE -->
+  <section class="bg-[#f8fafc] py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- LEFT: AUDIT & INQUIRY FORM -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">
+              1-Business-Day Reply
+            </span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-heading">
+              Request Your Free Audit or Send a Message
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">
+              Tell us what you want to improve—we'll review your site, GBP, or AI visibility and reply within 1 business day.
             </p>
-          </noscript>
+
+            <form
+              action="https://formspree.io/f/movlbqdk"
+              method="POST"
+              class="mt-6 flex flex-col gap-4"
+            >
+              <input type="hidden" name="_redirect" value="https://lilosgrowth.com/thank-you" />
+
+              <div>
+                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500" for="name">
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  placeholder="Jane Smith"
+                  required
+                  autocomplete="name"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+
+              <div>
+                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500" for="email">
+                  Email Address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="_replyto"
+                  placeholder="jane@yourcompany.com"
+                  required
+                  autocomplete="email"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+
+              <div>
+                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500" for="service">
+                  What Are You Interested In?
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                >
+                  <option value="Free 48-Hr GBP Audit">Free 48-Hr Google Business Profile Audit</option>
+                  <option value="Free 48-Hr AI Visibility (AEO) Audit">Free 48-Hr AI Visibility (AEO) Audit</option>
+                  <option value="Website Design & Hosting">Website Design &amp; Managed Hosting</option>
+                  <option value="GBP Creation & Optimization">GBP Creation &amp; Optimization ($300/mo or $199 Sprint)</option>
+                  <option value="Local SEO & Map Pack Growth">Local SEO &amp; Map Pack Growth</option>
+                  <option value="AI Search Optimization (AEO / GEO)">AI Search Optimization (AEO / GEO)</option>
+                  <option value="AI Automations & Permit Packets">AI Automations &amp; Electrical Permit Packets</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500" for="message">
+                  Website URL &amp; Goals
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Share your website or Google Business Profile name and what you'd like to accomplish..."
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                data-track
+                data-track-event="contact_submit"
+                class="mt-2 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary-hover"
+              >
+                Send Message →
+              </button>
+            </form>
+
+            <div class="mt-6 rounded-2xl border border-orange-200 bg-orange-50/70 p-4 text-xs leading-relaxed text-gray-700">
+              <strong class="text-heading">Already have a verified GBP?</strong> Skip the call and try our{" "}
+              <a
+                href="/google-business-profile-offer"
+                data-evt="cta_contact_gbp_intro_offer"
+                class="font-bold text-primary underline underline-offset-2"
+              >
+                $199 one-time GBP Optimization Sprint
+              </a>
+              —no automatic renewal.
+            </div>
+
+            <p class="mt-4 text-center text-xs text-gray-400">
+              See our <a href="/privacy" class="underline underline-offset-2">Privacy Policy</a> for how we handle inquiries.
+            </p>
+          </div>
         </div>
 
-        <div id="book" role="region" aria-label="Schedule a call">
-          <div
-            class="calendly-inline-widget rounded-2xl border border-gray-100 bg-white shadow"
-            data-url="https://calendly.com/mprickett-bluedoorsp/30min?text_color=1f2d3d&primary_color=f56b2a"
-            style="min-width:320px;height:820px;"
-          >
+        <!-- RIGHT: CALENDLY SCHEDULER -->
+        <div id="book" role="region" aria-label="Schedule a call" class="scroll-mt-24 lg:col-span-7">
+          <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <div class="mb-6 border-b border-gray-100 pb-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">
+                30-Minute Strategy Call
+              </span>
+              <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-heading">
+                Book Directly on Our Calendar
+              </h2>
+              <p class="mt-1.5 text-sm text-gray-600">
+                Zoom or phone—your choice. We'll review your current online presence and share clear, practical next steps with zero pressure.
+              </p>
+            </div>
+
+            <div
+              class="calendly-inline-widget overflow-hidden rounded-2xl border border-gray-100 bg-white"
+              data-url="https://calendly.com/mprickett-bluedoorsp/30min?text_color=1f2d3d&primary_color=f56b2a"
+              style="min-width:320px;height:760px;"
+            ></div>
+
+            <noscript>
+              <p class="mt-4 text-sm text-gray-600">
+                JavaScript is required to load the calendar. You can book directly{" "}
+                <a
+                  class="font-semibold text-primary underline"
+                  href="https://calendly.com/mprickett-bluedoorsp/30min?text_color=1f2d3d&primary_color=f56b2a"
+                >
+                  on Calendly
+                </a>
+                .
+              </p>
+            </noscript>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Calendly: single-loader guard (no var; empty catch blocks; idempotent) -->
+  <!-- FIND US ON GOOGLE -->
+  <section class="border-t border-gray-200 bg-white py-16" aria-labelledby="find-on-google">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-primary">North County San Diego</span>
+      <h2 id="find-on-google" class="mt-2 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+        Find Lilos Growth on Google
+      </h2>
+      <div class="mt-8 overflow-hidden rounded-3xl border border-gray-200 shadow-sm">
+        <iframe
+          src={business.mapEmbedSrc}
+          title="Lilos Growth on Google Maps"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          class="aspect-video w-full border-0"
+        ></iframe>
+      </div>
+      <a
+        href={business.gbpUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-primary no-underline hover:text-primary-hover"
+      >
+        <span>View Lilos Growth on Google Business Profile</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Calendly: single-loader guard -->
   <script is:inline>
     (() => {
       const init = () => {
@@ -258,11 +308,11 @@ export const description =
       } else {
         document.addEventListener("DOMContentLoaded", onReady, { once: true });
       }
-      // Re-bind after Astro client navigation if used
       document.addEventListener("astro:page-load", onReady);
     })();
   </script>
-  <!-- Conversion events: attempts are never counted as confirmed leads. -->
+
+  <!-- Conversion events -->
   <script is:inline>
     (() => {
       const form = document.querySelector('form[action="https://formspree.io/f/movlbqdk"]');
@@ -270,7 +320,6 @@ export const description =
         window.trackEvent?.("contact_form_submit_attempt", { form_name: "contact" });
       });
 
-      // A completed Calendly event is a booking signal, not merely a widget open/click.
       window.addEventListener("message", (event) => {
         if (event.origin !== "https://calendly.com") return;
         if (!event.data || event.data.event !== "calendly.event_scheduled") return;
@@ -278,28 +327,6 @@ export const description =
       });
     })();
   </script>
-  <!-- FIND US ON GOOGLE -->
-  <section class="border-t border-gray-100 bg-white px-4 py-16" aria-labelledby="find-on-google">
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 id="find-on-google" class="mb-6 font-heading text-2xl font-bold text-heading md:text-3xl">
-        Find Lilos Growth on Google
-      </h2>
-      <iframe
-        src={business.mapEmbedSrc}
-        title="Lilos Growth on Google Maps"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-        class="aspect-video w-full rounded-2xl border-0"></iframe>
-      <a
-        href={business.gbpUrl}
-        target="_blank"
-        rel="noopener"
-        class="mt-6 inline-block font-semibold text-primary underline underline-offset-4"
-        >View Lilos Growth on Google</a
-      >
-    </div>
-  </section>
 </Layout>
 
 <script src="/scripts/contact-autoscroll.js" defer is:inline></script>
