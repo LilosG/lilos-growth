@@ -1,5 +1,6 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
+import BlogCard from "~/components/BlogCard.astro";
 import { getCollection, render } from "astro:content";
 import { getSlug, getDate, formatDate, allowDrafts, type BlogEntry } from "../../lib/blog";
 
@@ -19,7 +20,14 @@ if (entry.data.draft && !allowDrafts()) {
   throw new Error(`Draft post not available: ${slug}`);
 }
 
-const { Content } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const readingTime =
+  typeof remarkPluginFrontmatter?.readingTime === "number"
+    ? `${Math.max(1, Math.round(remarkPluginFrontmatter.readingTime))} min read`
+    : typeof remarkPluginFrontmatter?.readingTime === "string"
+      ? remarkPluginFrontmatter.readingTime
+      : "";
 
 // Meta
 const title = entry.data.title ?? "Untitled";
@@ -51,6 +59,7 @@ const faqs: { question: string; answer: string }[] = entry.data.faqs ?? entry.da
 const itemList = entry.data.itemList ?? [];
 const howTo = entry.data.howTo;
 const mentions = entry.data.mentions ?? [];
+
 const CATEGORY_CTAS: Record<
   string,
   {
@@ -78,64 +87,110 @@ const CATEGORY_CTAS: Record<
     primaryHref: "/automations/electrical-permit-packets",
     primaryEvt: "cta_blog_automation",
   },
+  "Google Business Profile": {
+    midTitle: "Want your Google Business Profile turned into a daily call machine?",
+    midBody:
+      "We handle GBP creation, verification, categories, 12 monthly posts, and review responses—starting at $300/mo or a $199 one-time sprint.",
+    midLabel: "Explore GBP Optimization →",
+    midHref: "/services/google-business-profile-optimization",
+    globalTitle: "Ready to win the Google Map Pack?",
+    globalBody:
+      "Get a free 48-hour GBP audit scored against 40 ranking signals and benchmarked against your top 3 local competitors.",
+    primaryLabel: "Explore GBP Services",
+    primaryHref: "/services/google-business-profile-optimization",
+    primaryEvt: "cta_blog_gbp",
+  },
+  Websites: {
+    midTitle: "Need a fast, schema-first website built to rank and convert?",
+    midBody:
+      "We build Astro + Tailwind websites with 95+ Core Web Vitals and service × city architecture—starting at $1,250 or $199/mo.",
+    midLabel: "Explore Website Builds →",
+    midHref: "/services/web-design",
+    globalTitle: "Ready to launch a site that actually generates calls?",
+    globalBody:
+      "No bloated WordPress templates. Clean, fast architecture engineered for Google, AI crawlers, and local buyers.",
+    primaryLabel: "Explore Website Design",
+    primaryHref: "/services/web-design",
+    primaryEvt: "cta_blog_web_design",
+  },
+  "AI Search": {
+    midTitle: "See what ChatGPT, Perplexity & Google AI say about your business",
+    midBody:
+      "We test 25 real buyer prompts for your market and send a clear PDF showing who AI recommends instead of you.",
+    midLabel: "Explore AI Search (AEO) →",
+    midHref: "/services/ai-search-optimization",
+    globalTitle: "Ready to get recommended by AI search?",
+    globalBody:
+      "Claim your ChatGPT Business Profile, fix crawler blockers, and ship answer-first pages every month—month-to-month.",
+    primaryLabel: "Explore AEO Services",
+    primaryHref: "/services/ai-search-optimization",
+    primaryEvt: "cta_blog_aeo",
+  },
 };
+
 const cta = (category && CATEGORY_CTAS[category]) ?? {
   midTitle: "Ready to rank higher and get more calls?",
   midBody:
-    "We build Local SEO systems for home service businesses — no contracts, transparent reporting.",
-  midLabel: "Book a Free Audit →",
+    "We build Local SEO, GBP, and website systems for trades and local businesses—no contracts, transparent monthly reporting.",
+  midLabel: "Book a Free 48-Hr Audit →",
   midHref: "/contact#book",
   globalTitle: "Ready to turn this into real leads?",
   globalBody:
-    "Put these principles into action with a Local SEO plan built for your business, customers, and market.",
+    "Put these principles into action with a written Local SEO & GBP plan built for your business, customers, and market.",
   primaryLabel: "Explore Local SEO Services",
   primaryHref: "/services/local-seo",
   primaryEvt: "cta_blog_local_seo",
 };
+
 const CATEGORY_MONEY_PAGES: Record<string, { label: string; href: string }[]> = {
   "Local SEO": [
     { label: "Local SEO Services", href: "/services/local-seo" },
-    { label: "Google Business Profile", href: "/services/google-business-profile-optimization" },
+    { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
+    { label: "Website Design & Builds", href: "/services/web-design" },
   ],
   "Google Business Profile": [
-    { label: "GBP Optimization Service", href: "/services/google-business-profile-optimization" },
+    { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
     { label: "Local SEO Services", href: "/services/local-seo" },
+    { label: "ChatGPT Business Profile", href: "/services/chatgpt-business-profile" },
   ],
   Websites: [
-    { label: "Website Design for Contractors", href: "/services/web-design" },
+    { label: "Website Design & Builds", href: "/services/web-design" },
     { label: "Local SEO Services", href: "/services/local-seo" },
+    { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
   ],
   SEO: [
     { label: "Local SEO Services", href: "/services/local-seo" },
-    { label: "Website Design", href: "/services/web-design" },
+    { label: "Website Design & Builds", href: "/services/web-design" },
+    { label: "AI Search (AEO / GEO)", href: "/services/ai-search-optimization" },
   ],
   Content: [
     { label: "Local SEO Services", href: "/services/local-seo" },
-    { label: "GBP Optimization Service", href: "/services/google-business-profile-optimization" },
+    { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
+    { label: "AI Search (AEO / GEO)", href: "/services/ai-search-optimization" },
   ],
   Automations: [
-    {
-      label: "Electrical Permit Packet Automation",
-      href: "/automations/electrical-permit-packets",
-    },
-    { label: "Custom Automations", href: "/automations" },
+    { label: "Electrical Permit Packet Automation", href: "/automations/electrical-permit-packets" },
+    { label: "AI Automations", href: "/automations" },
+    { label: "Local SEO Services", href: "/services/local-seo" },
   ],
   "AI Search": [
-    { label: "ChatGPT Business Profile Management", href: "/services/chatgpt-business-profile" },
-    { label: "AI Search Optimization", href: "/services/ai-search-optimization" },
+    { label: "AI Search (AEO / GEO)", href: "/services/ai-search-optimization" },
+    { label: "ChatGPT Business Profile", href: "/services/chatgpt-business-profile" },
+    { label: "Local SEO Services", href: "/services/local-seo" },
   ],
   Workflows: [
+    { label: "AI Automations", href: "/automations" },
     { label: "Local SEO Services", href: "/services/local-seo" },
-    { label: "GBP Optimization Service", href: "/services/google-business-profile-optimization" },
+    { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
   ],
 };
+
 const moneyPages = (category && CATEGORY_MONEY_PAGES[category]) ?? [
-  { label: "Local SEO for Home Service Businesses", href: "/services/local-seo" },
-  {
-    label: "Google Business Profile Optimization",
-    href: "/services/google-business-profile-optimization",
-  },
+  { label: "Local SEO Services", href: "/services/local-seo" },
+  { label: "GBP Creation & Optimization", href: "/services/google-business-profile-optimization" },
+  { label: "Website Design & Builds", href: "/services/web-design" },
 ];
+
 const relatedPosts = posts
   .filter((p) => getSlug(p) !== slug && !p.data.draft)
   .map((p) => {
@@ -187,7 +242,11 @@ const relatedPosts = posts
           keywords: tags.length > 0 ? tags.join(", ") : undefined,
           mentions:
             mentions.length > 0
-              ? mentions.map((m: { type: string; name: string; url: string }) => ({ "@type": m.type, name: m.name, url: m.url }))
+              ? mentions.map((m: { type: string; name: string; url: string }) => ({
+                  "@type": m.type,
+                  name: m.name,
+                  url: m.url,
+                }))
               : undefined,
           author: { "@type": "Organization", name: "Lilos Growth", url: "https://lilosgrowth.com" },
           publisher: {
@@ -217,12 +276,14 @@ const relatedPosts = posts
               {
                 "@type": "ItemList",
                 name: title,
-                itemListElement: itemList.map((item: { name: string; url?: string; description?: string }, index: number) => ({
-                  "@type": "ListItem",
-                  position: index + 1,
-                  name: item.name,
-                  url: item.url,
-                })),
+                itemListElement: itemList.map(
+                  (item: { name: string; url?: string; description?: string }, index: number) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    name: item.name,
+                    url: item.url,
+                  })
+                ),
               },
             ]
           : []),
@@ -244,161 +305,222 @@ const relatedPosts = posts
       ],
     })}
   />
-  <!-- HERO: hard, reliable contrast; no overlays; immune to inherited opacity -->
-  <section class="relative isolate bg-secondary pb-14 pt-10 text-white">
-    <div class="container">
-      <a href="/blog" class="inline-block text-sm opacity-90 hover:opacity-100">← Back to Blog</a>
 
-      <div class="mt-4">
-        <h1
-          class="text-4xl font-extrabold leading-tight tracking-tight !text-white !opacity-100 drop-shadow-sm md:text-5xl"
-        >
-          {title}
-        </h1>
-        <div class="mt-4 flex items-center gap-3 text-sm">
+  <!-- ELEVATED DARK HERO -->
+  <section class="relative isolate overflow-hidden bg-[#111923] pb-16 pt-12 text-white md:pb-20 md:pt-16">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,107,42,0.18),transparent_50%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-300 no-underline transition hover:text-white"
+      >
+        ← Back to all guides
+      </a>
+
+      <div class="mt-6 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
           {
             category && (
-              <span class="rounded-full border border-white/25 bg-white/10 px-2 py-1 !text-white">
+              <a
+                href={`/blog/category/${encodeURIComponent(category)}`}
+                class="rounded-full border border-orange-400/30 bg-primary/15 px-3 py-1 uppercase tracking-wider text-orange-300 no-underline transition hover:bg-primary/25"
+              >
                 {category}
-              </span>
+              </a>
             )
           }
-          {date && <time class="!text-white/90">Published {formatDate(date)}</time>}
+          {date && <time class="text-gray-300">Published {formatDate(date)}</time>}
           {
             modifiedDate && date && modifiedDate.getTime() > date.getTime() && (
-              <time class="!text-white/90" datetime={modifiedDate.toISOString()}>
-                Updated {formatDate(modifiedDate)}
+              <time class="text-gray-400" datetime={modifiedDate.toISOString()}>
+                · Updated {formatDate(modifiedDate)}
               </time>
             )
           }
+          {readingTime && <span class="text-gray-400">· {readingTime}</span>}
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- READING AREA: light page bg + white card for maximum legibility -->
-  <section class="bg-slate-50 py-12">
-    <div class="container">
-      <div
-        class="mx-auto max-w-3xl rounded-3xl border border-gray-100 bg-white p-6 shadow-xl md:p-10"
-      >
+        <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          {title}
+        </h1>
+
         {
-          image && (
-            <img
-              src={image}
-              alt={imageAlt}
-              class="mb-8 rounded-2xl shadow"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              width="800"
-              height="450"
-            />
+          description && (
+            <p class="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg">
+              {description}
+            </p>
           )
         }
-
-        <!-- Tailwind Typography, branded colors, comfortable sizes -->
-        <div
-          class="prose prose-slate max-w-none lg:prose-lg prose-headings:text-heading prose-p:text-[#4a4a4a] prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-blockquote:rounded-xl prose-blockquote:border-[#ffd8c5] prose-blockquote:bg-[#fff4ee] prose-blockquote:px-5 prose-blockquote:py-3 prose-blockquote:text-[#55301f] prose-strong:text-heading prose-hr:border-gray-200"
-        >
-          <Content />
-        </div>
-
-        <!-- Mid-article CTA -->
-        <div class="not-prose border-primary/20 mt-8 rounded-2xl border bg-[#fff4ee] px-6 py-5">
-          <p class="text-sm font-semibold text-heading">{cta.midTitle}</p>
-          <p class="mt-1 text-sm text-body">{cta.midBody}</p>
-          <a
-            href={cta.midHref}
-            class="mt-3 inline-flex items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow transition hover:bg-primary-dark"
-            data-evt="cta_blog_mid_article"
-          >
-            {cta.midLabel}
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- POPULAR SERVICE PAGES -->
-  <section class="border-t border-gray-100 bg-white py-10">
-    <div class="container">
-      <div class="mx-auto max-w-4xl text-center">
-        <p class="text-body/60 mb-2 text-xs font-semibold uppercase tracking-wide">
-          Local SEO Services
-        </p>
-        <h2 class="mb-6 text-xl font-bold text-heading">Popular Service Pages</h2>
-        <div class="flex flex-wrap justify-center gap-3">
+  <!-- 2-COLUMN READING AREA + STICKY SIDEBAR -->
+  <section class="bg-[#f8fafc] py-12 lg:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- MAIN ARTICLE -->
+        <article class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10 lg:col-span-8">
           {
-            moneyPages.map((page: { label: string; href: string }) => (
-              <a
-                href={page.href}
-                class="border-primary/20 inline-flex items-center rounded-full border bg-white px-4 py-2 text-sm font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
-              >
-                {page.label}
-              </a>
-            ))
+            image && (
+              <img
+                src={image}
+                alt={imageAlt}
+                class="mb-8 w-full rounded-2xl border border-gray-100 object-cover shadow-sm"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                width="800"
+                height="450"
+              />
+            )
           }
-        </div>
+
+          <div
+            class="prose prose-slate max-w-none lg:prose-lg prose-headings:scroll-mt-24 prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-heading prose-p:leading-relaxed prose-p:text-gray-700 prose-a:font-semibold prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-blockquote:rounded-2xl prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-orange-50/70 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:not-italic prose-blockquote:text-heading prose-strong:text-heading prose-li:text-gray-700 prose-hr:border-gray-200 prose-table:overflow-hidden prose-table:rounded-xl prose-th:bg-gray-50 prose-th:text-heading"
+          >
+            <Content />
+          </div>
+
+          <!-- MID-ARTICLE CONVERSION CTA -->
+          <div class="not-prose mt-10 rounded-2xl border border-orange-200 bg-orange-50/70 p-6 sm:p-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Next Step</span>
+            <p class="mt-1 text-lg font-extrabold text-heading">{cta.midTitle}</p>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">{cta.midBody}</p>
+            <a
+              href={cta.midHref}
+              class="mt-5 inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-hover"
+              data-evt="cta_blog_mid_article"
+            >
+              {cta.midLabel}
+            </a>
+          </div>
+        </article>
+
+        <!-- STICKY SIDEBAR: TOC + AUDIT CARD + MONEY PAGES -->
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+          {
+            tocHeadings.length > 1 && (
+              <nav
+                aria-label="Table of contents"
+                class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  In This Guide
+                </h2>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                  {tocHeadings.map((h) => (
+                    <li>
+                      <a
+                        href={`#${h.slug}`}
+                        class="block leading-snug text-gray-600 no-underline transition hover:text-primary"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )
+          }
+
+          <div class="rounded-2xl border-2 border-primary/20 bg-[#111923] p-6 text-white shadow-xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-300">
+              Free 48-Hour Audit
+            </span>
+            <h2 class="mt-2 text-xl font-extrabold text-white">
+              Want Us to Benchmark Your Market?
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-gray-300">
+              Get a clear PDF scoring your Google Business Profile, Local SEO, or AI visibility against your top 3 local competitors.
+            </p>
+            <a
+              href="/contact#book"
+              class="mt-5 block w-full rounded-full bg-primary px-5 py-3 text-center text-sm font-bold text-white no-underline transition hover:bg-primary-hover"
+              data-evt="cta_blog_sidebar_audit"
+            >
+              Request Your Free Audit →
+            </a>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400">
+              Related Services
+            </h2>
+            <ul class="mt-4 space-y-2">
+              {
+                moneyPages.map((page: { label: string; href: string }) => (
+                  <li>
+                    <a
+                      href={page.href}
+                      class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 px-4 py-2.5 text-sm font-semibold text-heading no-underline transition hover:border-primary/40 hover:bg-orange-50/60 hover:text-primary"
+                    >
+                      <span>{page.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
   <!-- RELATED ARTICLES -->
   {
-    relatedPosts.length === 0 ? null : (
-      <section class="border-t border-gray-100 bg-slate-50 py-12">
-        <div class="container">
-          <div class="mx-auto max-w-5xl">
-            <h2 class="mb-6 text-2xl font-bold text-heading">Related Articles</h2>
-            <div class="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((p) => {
-                return (
-                  <a
-                    href={`/blog/${getSlug(p)}`}
-                    class="border-primary/10 block overflow-hidden rounded-3xl border-2 bg-white p-6 shadow-xl transition-transform hover:-translate-y-1"
-                  >
-                    <div class="mb-1 text-xs text-body">{p.data.category}</div>
-                    <h3 class="mb-2 text-base font-semibold leading-snug text-heading">
-                      {p.data.title}
-                    </h3>
-                    <p class="line-clamp-2 text-sm text-body">{p.data.description}</p>
-                  </a>
-                );
-              })}
-            </div>
+    relatedPosts.length > 0 && (
+      <section class="border-t border-gray-200 bg-white py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-2xl font-extrabold tracking-tight text-heading">Related Guides</h2>
+            <a href="/blog" class="text-sm font-bold text-primary no-underline hover:text-primary-hover">
+              All guides →
+            </a>
+          </div>
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            {relatedPosts.map((p) => (
+              <BlogCard
+                href={`/blog/${getSlug(p)}`}
+                title={p.data.title}
+                description={p.data.description}
+                datePublished={getDate(p) ?? undefined}
+                category={p.data.category}
+                tags={p.data.tags}
+              />
+            ))}
           </div>
         </div>
       </section>
     )
   }
 
-  <!-- GLOBAL BLOG CTA: consistent next steps on every post -->
-  <section class="bg-secondary py-10 text-white">
-    <div class="container">
-      <div
-        class="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/5 px-6 py-8 shadow-xl md:px-10"
-      >
-        <h2 class="text-2xl font-extrabold tracking-tight md:text-3xl">
-          {cta.globalTitle}
-        </h2>
-        <p class="mt-3 text-sm text-white/80 md:text-base">{cta.globalBody}</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a
-            href={cta.primaryHref}
-            class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow transition hover:bg-primary-dark"
-            data-evt={cta.primaryEvt}
-          >
-            {cta.primaryLabel}
-          </a>
-          <a
-            href="/contact#book"
-            class="inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white/90 hover:bg-white/10"
-            data-evt="cta_blog_book_call"
-          >
-            Book a Call
-          </a>
-        </div>
+  <!-- GLOBAL BLOG CTA -->
+  <section class="bg-[#111923] py-16 text-white">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        {cta.globalTitle}
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-base text-gray-300">{cta.globalBody}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href={cta.primaryHref}
+          class="inline-flex items-center rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white no-underline shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:bg-primary-hover"
+          data-evt={cta.primaryEvt}
+        >
+          {cta.primaryLabel}
+        </a>
+        <a
+          href="/contact#book"
+          class="inline-flex items-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white no-underline transition hover:bg-white/10"
+          data-evt="cta_blog_book_call"
+        >
+          Book a Call
+        </a>
       </div>
     </div>
   </section>
