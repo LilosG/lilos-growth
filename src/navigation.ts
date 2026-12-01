@@ -47,6 +47,7 @@ export const headerData: {
         },
       ],
     },
+    { text: "Automations", href: "/automations" },
     { text: "Results", href: "/results" },
     { text: "Pricing", href: "/packages" },
     { text: "Free Tools", href: "/local-seo-tools" },

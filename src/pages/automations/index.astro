@@ -1,5 +1,7 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
+import Button from "~/components/ui/Button.astro";
+import Card from "~/components/ui/Card.astro";
 import PageHero from "~/components/elevated/PageHero.astro";
 import StepsGrid from "~/components/elevated/StepsGrid.astro";
 import FaqSection from "~/components/elevated/FaqSection.astro";
@@ -16,7 +18,7 @@ const workflows = [
   {
     tag: "Productized · Live Now",
     title: "Electrical Permit Packet Automation",
-    description: "Generate city-ready EV charger, subpanel, appliance circuit, and service upgrade permit packets in minutes instead of paying expediters or drawing plans by hand.",
+    description: "Generate city-ready EV charger, subpanel, appliance circuit, and service upgrade permit packets in minutes with clear human oversight before submission.",
     href: "/automations/electrical-permit-packets",
     cta: "View Samples & Savings Calculator →",
     featured: true,
@@ -25,7 +27,7 @@ const workflows = [
     tag: "Lead Conversion",
     title: "Speed-to-Lead SMS & Call Routing",
     description: "Instant missed-call text-back, automated lead qualification, and calendar booking so you never lose a high-value job to a faster competitor.",
-    href: "/contact#book",
+    href: "#automation-inquiry",
     cta: "Scope Speed-to-Lead →",
     featured: false,
   },
@@ -33,7 +35,7 @@ const workflows = [
     tag: "Cash Flow",
     title: "Automated Quote & Invoice Chasing",
     description: "Polite, automated SMS and email follow-ups for open estimates and overdue invoices—recovering revenue without tying up your office staff.",
-    href: "/contact#book",
+    href: "#automation-inquiry",
     cta: "Scope Invoice Automation →",
     featured: false,
   },
@@ -41,17 +43,38 @@ const workflows = [
     tag: "Operations",
     title: "Field Routing & CRM Sync",
     description: "Connect your web forms, Jobber/ServiceTitan/Housecall Pro, and dispatch calendars so every booked lead flows straight to the right tech.",
-    href: "/contact#book",
+    href: "#automation-inquiry",
     cta: "Scope Custom Workflow →",
     featured: false,
   },
 ];
 
+const pricingTiers = [
+  {
+    name: "Single Workflow Build",
+    price: "$995",
+    cadence: "one-time starting price",
+    summary: "One focused automation (speed-to-lead, missed-call text-back, or invoice follow-up) scoped in a written proposal.",
+  },
+  {
+    name: "Multi-Step Operations System",
+    price: "$2,500",
+    cadence: "one-time starting price",
+    summary: "Connected multi-step workflows across CRM, dispatch, permit packets, and reporting—built with human oversight checkpoints.",
+  },
+  {
+    name: "Optional Monthly Support",
+    price: "$199/mo",
+    cadence: "optional · month-to-month",
+    summary: "Monthly support is optional. Covers monitoring, API/template updates, and light adjustments—excluding third-party charges.",
+  },
+];
+
 const steps = [
-  { title: "Workflow Audit", description: "We identify the exact manual bottlenecks costing your team hours every week—permits, follow-ups, or dispatch." },
-  { title: "Fixed-Scope Build", description: "We design, build, and test the automation around your existing CRM, phone system, and tools—no ripping and replacing." },
+  { title: "Workflow Audit", description: "We map the manual bottlenecks costing your team hours every week and deliver a clear written proposal." },
+  { title: "Fixed-Scope Build", description: "We build around your existing CRM, phone system, and tools—with human oversight where approvals matter." },
   { title: "Team Handoff", description: "Clean documentation and a short walkthrough so your office staff and field techs can use it on day one." },
-  { title: "Monitor & Refine", description: "Optional lightweight support to keep APIs, templates, and routing running smoothly as you scale." },
+  { title: "Optional Support", description: "Monthly support is optional if you want ongoing monitoring and updates as your volume grows." },
 ];
 
 const guides = [
@@ -63,8 +86,8 @@ const guides = [
 
 const faqs = [
   { q: "Do we have to switch CRMs to use your automations?", a: "No. We build around the tools you already use—whether that's ServiceTitan, Housecall Pro, Jobber, QuickBooks, Google Workspace, or custom web forms." },
-  { q: "How much does an automation build cost?", a: "Productized tools like Electrical Permit Packets have transparent fixed pricing on their page. Custom workflows are quoted as a flat project fee after a 20-minute scoping call." },
-  { q: "Who owns the automation once it's built?", a: "You do. Everything runs on accounts you control with zero vendor lock-in." },
+  { q: "How is custom automation work priced?", a: "Every custom build is scoped in a written proposal before work starts. Software subscriptions and API usage (third-party charges) are billed directly on accounts you own. Monthly support is optional." },
+  { q: "Do automations send permits or messages without review?", a: "Critical outputs—like jurisdiction-specific permit packets and high-value quotes—are built with human oversight so your team approves before submission." },
 ];
 ---
 
@@ -81,9 +104,9 @@ const faqs = [
     titlePrefix="Eliminate Office Busywork &"
     titleHighlight="Respond in Seconds."
     description="Practical automations built for trades, home services, and local operators—from automated electrical permit packets to instant speed-to-lead and invoice chasing."
-    primaryCta={{ text: "Book an Automation Scoping Call", href: "/contact#book" }}
+    primaryCta={{ text: "Scope Your Workflow", href: "#automation-inquiry" }}
     secondaryCta={{ text: "See Permit Packet Automation", href: "/automations/electrical-permit-packets" }}
-    trustText="Built around your existing CRM · Fixed-scope pricing · Zero vendor lock-in"
+    trustText="Written proposal before work starts · Built with human oversight · Zero vendor lock-in"
   />
 
   <section class="bg-white py-24">
@@ -128,14 +151,99 @@ const faqs = [
     </div>
   </section>
 
-  <StepsGrid title="How We Scope & Ship Automations" subtitle="Practical systems built for real crews—not bloated enterprise software." steps={steps} />
+  <!-- SCOPE-QUALIFIED PRICING -->
+  <section id="automation-pricing" class="border-t border-gray-200 bg-[#f8fafc] py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary">Transparent Scope-Qualified Pricing</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">
+          Flat-Scope Builds. No Surprise Retainers.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-gray-600">
+          Every project is confirmed in a written proposal before build begins. Direct software/API usage (third-party charges) stays on your own accounts, and Monthly support is optional.
+        </p>
+      </div>
 
-  <section class="border-t border-gray-200 bg-white py-16">
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          pricingTiers.map((tier) => (
+            <Card class="flex flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+              <div>
+                <h3 class="text-xl font-extrabold text-heading">{tier.name}</h3>
+                <div class="mt-4 text-4xl font-extrabold tracking-tight text-primary">{tier.price}</div>
+                <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-gray-400">{tier.cadence}</div>
+                <p class="mt-4 text-sm leading-relaxed text-gray-600">{tier.summary}</p>
+              </div>
+              <div class="mt-6">
+                <Button href="#automation-inquiry" variant="primary" size="md" class="w-full justify-center">
+                  Request Written Proposal
+                </Button>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <StepsGrid title="How We Scope & Ship Automations" subtitle="Practical systems built with human oversight for real crews." steps={steps} />
+
+  <!-- AUTOMATION INQUIRY FORM -->
+  <section id="automation-inquiry" class="border-t border-gray-200 bg-white py-20">
+    <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-gray-200 bg-[#f8fafc] p-8 shadow-sm sm:p-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">Project Scoping</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
+          Tell Us What You Want to Automate
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          Share your workflow bottleneck and we'll follow up within 1 business day with honest feedback or a written proposal.
+        </p>
+
+        <form action="https://formspree.io/f/movlbqdk" method="POST" class="mt-6 flex flex-col gap-4">
+          <input type="hidden" name="_redirect" value="https://lilosgrowth.com/thank-you" />
+          <input type="hidden" name="inquiry_type" value="custom_automation" />
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading focus:border-primary focus:outline-none"
+          />
+          <input
+            type="email"
+            name="_replyto"
+            placeholder="Email Address"
+            required
+            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading focus:border-primary focus:outline-none"
+          />
+          <textarea
+            name="message"
+            rows="4"
+            required
+            placeholder="Describe the manual task, CRM/tools you use, and approximate weekly volume..."
+            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-heading focus:border-primary focus:outline-none"
+          ></textarea>
+
+          <Button type="submit" variant="primary" size="lg" class="mt-2 w-full justify-center">
+            Send Automation Inquiry
+          </Button>
+        </form>
+
+        <p class="mt-4 text-center text-xs text-gray-500">
+          See our <a href="/privacy" class="underline">Privacy Policy</a> for how we handle inquiries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 bg-[#f8fafc] py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-center text-xl font-extrabold text-heading">Automation Guides &amp; Playbooks</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         {guides.map((g) => (
-          <a href={g.href} class="rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
+          <a href={g.href} class="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-700 no-underline transition hover:border-primary hover:bg-orange-50 hover:text-primary">
             {g.title} →
           </a>
         ))}
@@ -147,7 +255,7 @@ const faqs = [
 
   <DarkCta
     title="What Manual Task Is Slowing Your Team Down?"
-    description="Hop on a quick 20-minute scoping call. We'll tell you honestly whether it's worth automating and give you a flat-rate quote."
+    description="Hop on a quick 20-minute scoping call. We'll tell you honestly whether it's worth automating and send a written proposal."
     buttonText="Book Your Scoping Call →"
   />
 </Layout>

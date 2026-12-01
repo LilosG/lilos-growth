@@ -21,7 +21,7 @@ if (entry.data.draft && !allowDrafts()) {
 }
 
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
-const tocHeadings = headings.filter((h) => h.depth === 2);
+const tocHeadings = headings.filter((h: { depth: number; slug: string; text: string }) => h.depth === 2);
 const readingTime =
   typeof remarkPluginFrontmatter?.readingTime === "number"
     ? `${Math.max(1, Math.round(remarkPluginFrontmatter.readingTime))} min read`
@@ -412,7 +412,7 @@ const relatedPosts = posts
                   In This Guide
                 </h2>
                 <ul class="mt-4 space-y-2.5 text-sm">
-                  {tocHeadings.map((h) => (
+                  {tocHeadings.map((h: { depth: number; slug: string; text: string }) => (
                     <li>
                       <a
                         href={`#${h.slug}`}
