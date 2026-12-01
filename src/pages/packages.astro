@@ -1,550 +1,489 @@
 ---
 import Layout from "~/layouts/PageLayout.astro";
-import CheckListItem from "~/components/ui/CheckListItem.astro";
-import Card from "~/components/ui/Card.astro";
-import Button from "~/components/ui/Button.astro";
-import PricingCard from "~/components/sections/PricingCard.astro";
-import {
-  packages,
-  gbpManagement,
-  chatgptProfileManagement,
-  seoTiers,
-  websiteBuilds,
-  websiteAsAService,
-  audits,
-  addOns,
-} from "~/data/packages";
 
 const metadata = {
-  title: "Pricing & Packages | Local SEO, GBP & Website Design | Lilos Growth",
+  title: "Pricing & Packages | AEO, Local SEO, Websites & Automations | Lilos Growth",
   description:
-    "Clear, transparent pricing for local SEO, Google Business Profile management, and website design. Three package tiers, standalone GBP, website builds, and audits. Month-to-month, no contracts.",
+    "Transparent, month-to-month pricing for AI Search Optimization (AEO), Local SEO, Google Business Profile management, Astro websites, and AI automations. No contracts.",
 };
 
-const fmt = (n: number) => n.toLocaleString();
+const aeoTiers = [
+  {
+    name: "AEO Foundation",
+    price: "$550",
+    period: "/mo",
+    setup: "$750 setup month",
+    description: "For single-location local businesses ready to become visible and accurately cited in AI answers.",
+    highlighted: false,
+    features: [
+      "25 buyer prompts tracked across ChatGPT, Perplexity, Gemini & Google AI",
+      "ChatGPT Business Profile claimed, verified & managed",
+      "AI crawler fixes (robots.txt, JS/PDF blockers) + core entity schema",
+      "3 high-intent answer & FAQ pages shipped monthly",
+      "5–10 AI-cited directory & listing updates monthly",
+      "Quarterly hallucination & wrong-fact correction",
+      "Monthly AI Visibility Report",
+    ],
+  },
+  {
+    name: "AEO Growth",
+    price: "$1,000",
+    period: "/mo",
+    setup: "$1,250 setup month",
+    badge: "Most Popular",
+    description: "For competitive markets, restaurants, and growing service brands displacing rivals in AI search.",
+    highlighted: true,
+    features: [
+      "50 buyer prompts tracked across all major AI engines",
+      "ChatGPT Profile + Bing, Yelp & Apple AI-source alignment",
+      "Full entity graph schema + ongoing technical monitoring",
+      "6–8 answer, cost-guide & comparison pages shipped monthly",
+      "10–15 off-site listings + listicle & Reddit citation gap fixes",
+      "Monthly wrong-fact detection & source correction",
+      "Monthly Report + Rival Notes (what your top 3 competitors shipped)",
+    ],
+  },
+  {
+    name: "AEO Authority",
+    price: "$1,750",
+    period: "/mo",
+    setup: "$2,000 setup month",
+    description: "For multi-location groups, hospitality portfolios, and regional brands dominating AI recommendations.",
+    highlighted: false,
+    features: [
+      "100+ buyer prompts tracked across all locations & verticals",
+      "Multi-location ChatGPT & AI-source profile management",
+      "Full entity graph + programmatic service/menu/location schema",
+      "12+ pages/month + interactive tools or calculators",
+      "Active off-site PR, listicle outreach & review consensus alignment",
+      "Ongoing monitoring & priority hallucination fixes",
+      "Bi-weekly Rival Notes + 1 monthly CRO A/B test",
+    ],
+  },
+];
+
+const localSeoTiers = [
+  {
+    name: "GBP + SEO Local",
+    price: "$750",
+    period: "/mo",
+    setup: "$1,150 setup month",
+    description: "Complete local search foundation combining Google Business Profile management and ongoing SEO.",
+    highlighted: false,
+    features: [
+      "Full GBP management — posts, photos, reviews, Q&A, monthly report",
+      "ChatGPT Business Profile claim, setup & management included",
+      "5 local content assets per month (service & city pages)",
+      "On-page SEO up to 10 pages per month",
+      "15–20 local citations built/cleaned monthly",
+      "LocalBusiness schema maintained & expanded",
+      "Monthly performance report + 30-min call",
+    ],
+  },
+  {
+    name: "GBP + SEO Growth",
+    price: "$1,000",
+    period: "/mo",
+    setup: "$1,500 setup month",
+    badge: "Most Popular",
+    description: "Built for competitive home-service and local markets looking to lock down Top-3 Map Pack rankings.",
+    highlighted: true,
+    features: [
+      "Everything in Local",
+      "10 local content assets per month",
+      "On-page SEO up to 20 pages per month",
+      "20+ local citations ongoing + 2–4 local backlinks/mo",
+      "AEO + entity schema (FAQ, HowTo, entity graph)",
+      "AI search visibility tracking & optimization",
+      "Monthly report + 45-min strategy call + quarterly heatmap",
+    ],
+  },
+  {
+    name: "GBP + SEO Authority",
+    price: "$1,500",
+    period: "/mo",
+    setup: "$2,000 setup month",
+    description: "Aggressive multi-city expansion, high-volume content, and full AI + Map Pack dominance.",
+    highlighted: false,
+    features: [
+      "Everything in Growth",
+      "15 local content assets per month",
+      "Unlimited on-page SEO & technical fixes",
+      "4–6 high-authority local backlinks per month",
+      "Full AEO + AI visibility optimization & quarterly AI audit",
+      "Conversion rate testing on top-traffic pages",
+      "Bi-weekly check-ins + priority turnaround",
+    ],
+  },
+];
+
+const websiteTiers = [
+  {
+    name: "Starter Website",
+    price: "$1,250",
+    period: "one-time",
+    setup: "Or $1,000 bundled with any retainer",
+    description: "Fast, clean Astro + Tailwind site built for local credibility and immediate lead capture.",
+    highlighted: false,
+    features: [
+      "Up to 10 custom-designed pages",
+      "Astro + Tailwind + Vercel (95+ Core Web Vitals)",
+      "LocalBusiness & Service schema installed",
+      "GA4, Search Console & call/form tracking setup",
+      "Mobile-first conversion UX",
+      "100% ownership of domain, code & hosting",
+    ],
+  },
+  {
+    name: "Launch Website",
+    price: "$2,250",
+    period: "one-time",
+    setup: "Built to rank within 30 days of launch",
+    badge: "Best Value",
+    description: "Our flagship 30-page local SEO website architecture engineered to dominate service × city searches.",
+    highlighted: true,
+    features: [
+      "30+ pages at launch (full service × city page matrix)",
+      "Astro + Tailwind + Vercel schema-first architecture",
+      "Full entity graph, FAQ & LocalBusiness schema",
+      "AI-crawler optimized HTML (zero JS-rendering traps)",
+      "Custom lead forms, review widgets & speed optimization",
+      "100% ownership of domain, code & content",
+    ],
+  },
+  {
+    name: "Website as a Service",
+    price: "$199",
+    period: "/mo",
+    setup: "$0 upfront build fee · Month-to-month",
+    description: "Zero-upfront website design, managed hosting, security, and ongoing content updates.",
+    highlighted: false,
+    features: [
+      "Custom Astro website built & launched for you",
+      "Managed Vercel hosting, SSL & daily monitoring",
+      "Monthly text, photo & offer updates included",
+      "Technical SEO & schema kept up to date",
+      "Cancel anytime with 30 days notice",
+    ],
+  },
+];
 
 const faqs = [
   {
-    q: "Why is the first month more expensive?",
-    a: "Month one includes significantly more work — full audit, written strategy document, technical SEO foundation, schema installation, and citation cleanup. Every client gets a complete strategy document before execution begins. The setup fee reflects that work honestly. Ongoing months are the retainer rate.",
+    q: "Why is the first month higher on retainers?",
+    a: "Month one includes the heavy lifting: full audit, written 90-day strategy document, technical fixes, schema installation, profile verification, and citation cleanup. Ongoing months are the flat retainer rate.",
   },
   {
-    q: "Can I start with just GBP and add SEO later?",
-    a: "Yes — and that's how most clients start. GBP management at $300/mo is the lowest-barrier entry, one plan, no setup fee. Once you're seeing results, usually within 60 days, adding an SEO retainer is a natural next step. The GBP work feeds directly into the SEO strategy.",
+    q: "Can I start with standalone AEO or GBP without rebuilding my website?",
+    a: "Yes. Both our standalone AEO packages ($550–$1,750/mo) and standalone GBP/ChatGPT Profile plans ($300/mo) bolt directly onto your existing website and work alongside your current agency or developer.",
   },
   {
-    q: "What's the difference between the free GBP audit and the Local Search Audit?",
-    a: "The free audit covers your Google Business Profile only — scored, benchmarked, findings delivered. The Local Search Audit ($500) covers your entire digital footprint: GBP, technical SEO, keyword landscape, competitive position, schema, citations, AI visibility, and a full 90-day action plan. The $500 is credited in full toward any retainer.",
+    q: "Is there a minimum contract?",
+    a: "Never. Everything is month-to-month with 30 days notice. You own 100% of every page, website, and asset we build.",
   },
   {
-    q: "Do the website builds include SEO?",
-    a: "Yes. Every build includes on-page SEO, schema, GA4, GSC, and the same scalable city × service architecture built to rank. Ongoing monthly content, citations, and backlinks are the retainer. The site is the foundation — the retainer is what makes it compound.",
-  },
-  {
-    q: 'What does "local content assets" mean?',
-    a: "Service pages, city pages, service × city pages, FAQs, listicles, location blog posts — whatever type of content moves the needle in your market that month. Purpose-built local search assets targeting real keywords with real search volume. Not generic blog posts.",
-  },
-  {
-    q: "Is there a minimum commitment?",
-    a: "No minimum. Month-to-month on everything. We ask for 30 days notice to offboard cleanly — no penalty, no contract, no lock-in.",
+    q: "What's the difference between the Free 48-Hr Audit and the $500 Local Search Audit?",
+    a: "Our free 48-hour audits cover either your Google Business Profile or a 25-prompt AI Visibility snapshot. The $500 Local Search Audit covers your entire digital footprint—technical SEO, GBP, AI visibility, citations, and a full 90-day execution plan (credited in full toward any retainer).",
   },
 ];
 ---
 
 <Layout metadata={metadata}>
   <!-- HERO -->
-  <section class="relative overflow-hidden bg-white pb-20 pt-20">
+  <section class="relative overflow-hidden bg-[#111923] pb-16 pt-20 text-white md:pb-24 md:pt-24">
     <div
-      class="pointer-events-none absolute inset-0"
-      style="background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(245,107,42,0.06) 0%,transparent 70%);"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,107,42,0.18),transparent_50%)]"
       aria-hidden="true"
-    >
-    </div>
-    <div class="relative mx-auto max-w-4xl px-6 text-center">
-      <p class="mb-4 text-xs font-bold uppercase tracking-widest text-primary">Pricing</p>
-      <h1 class="mb-5 font-heading text-5xl font-extrabold leading-tight text-heading md:text-6xl">
-        Clear pricing. Real work.<br /><span class="text-primary">No surprises.</span>
+    ></div>
+    <div class="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <span class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
+        Transparent Pricing
+      </span>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Clear Pricing. <span class="text-primary">No Contracts.</span> No Surprises.
       </h1>
-      <p class="mx-auto max-w-xl text-lg text-muted">
-        Three pillars — Google Business Profile, Local SEO, and Website Design. Each stands alone or
-        stacks into a complete local search strategy. Every retainer is month-to-month. Written
-        strategy included with every engagement.
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-gray-300">
+        Start with one standalone service or stack them under one unified strategy. Month-to-month on every retainer.
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-6 text-sm font-medium text-muted">
-        <span class="flex items-center gap-2"
-          ><svg
-            class="h-4 w-4 text-primary"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-            ><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"
-            ></path></svg
-          >No contracts — cancel anytime</span
+
+      <!-- PILL TABS -->
+      <div class="mt-10 inline-flex flex-wrap justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 p-1.5" role="tablist" aria-label="Pricing categories">
+        <button
+          type="button"
+          role="tab"
+          data-tab-target="aeo"
+          aria-selected="true"
+          class="pricing-tab rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all"
         >
-        <span class="flex items-center gap-2"
-          ><svg
-            class="h-4 w-4 text-primary"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-            ><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"
-            ></path></svg
-          >Written strategy with every engagement</span
+          AI Search (AEO)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-tab-target="local-seo"
+          aria-selected="false"
+          class="pricing-tab rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white"
         >
-        <span class="flex items-center gap-2"
-          ><svg
-            class="h-4 w-4 text-primary"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-            ><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"
-            ></path></svg
-          >Real reporting on real metrics every month</span
+          Local SEO &amp; Profiles
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-tab-target="websites"
+          aria-selected="false"
+          class="pricing-tab rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white"
         >
-      </div>
-    </div>
-  </section>
-
-  <!-- BUNDLED PACKAGES -->
-  <section class="border-y border-border-subtle bg-background-subtle py-24" id="packages">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          Most clients start here
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Bundled Packages — GBP + Local SEO
-        </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-muted">
-          GBP management and local SEO working together under one strategy. One report, one point of
-          contact, one direction. Add a website build at any time — it's a separate one-time fee,
-          the retainer stays the same.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {
-          packages.map((pkg) => (
-            <PricingCard
-              eyebrow={pkg.tagline}
-              title={pkg.name}
-              price={fmt(pkg.price)}
-              period="mo"
-              priceNote={`Setup month: $${fmt(pkg.setupPrice)}`}
-              features={pkg.inclusions}
-              ctaText="Get Started"
-              ctaHref="/contact#book"
-              featured={pkg.featured}
-              featuredStyle="dark"
-              badgeText={pkg.featured ? pkg.badge : undefined}
-            />
-          ))
-        }
-      </div>
-      <p class="mt-8 text-center text-sm text-muted">
-        Want to add a website? A build normally runs $1,250 or $2,250 one-time — bundled with any
-        package above, it's a flat $1,000. <a
-          href="#website"
-          class="font-semibold text-primary underline underline-offset-2 hover:text-primary-dark"
-          >See website pricing below →</a
+          Websites &amp; Hosting
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-tab-target="automations"
+          aria-selected="false"
+          class="pricing-tab rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white"
         >
-      </p>
-    </div>
-  </section>
-
-  <!-- GBP STANDALONE -->
-  <section class="bg-white py-24" id="gbp">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          Google Business Profile
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          The entry point. Most clients start here.
-        </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-muted">
-          A fully optimized, actively managed GBP generates calls without ad spend. It's the
-          highest-ROI local search asset for most local businesses — and most profiles are leaving
-          more than half their potential on the table.
-        </p>
-      </div>
-      <div class="mx-auto max-w-md">
-        <article class="flex flex-col rounded-2xl border-2 border-primary bg-white p-8 shadow-xl">
-          <h3 class="font-heading text-2xl font-extrabold text-heading">{gbpManagement.name}</h3>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span class="font-heading text-5xl font-extrabold text-primary"
-              >${gbpManagement.price}</span
-            >
-            <span class="text-sm text-body">/mo</span>
-          </div>
-          <p class="mt-1 text-xs text-muted">{gbpManagement.description}</p>
-          <div class="my-5 h-px bg-border-subtle"></div>
-          <ul class="mb-8 flex-1 space-y-2.5 text-sm">
-            {gbpManagement.inclusions.map((inc) => <CheckListItem>{inc}</CheckListItem>)}
-          </ul>
-          <Button href="/contact#book" variant="primary" size="lg" fullWidth> Get Started </Button>
-        </article>
+          Automations &amp; Audits
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- CHATGPT BUSINESS PROFILE STANDALONE -->
-  <section class="border-t border-border-subtle bg-white py-24" id="chatgpt-profile">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          ChatGPT Business Profile
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Your verified listing inside ChatGPT.
-        </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-muted">
-          A separate profile from your Google Business Profile, claimed and managed in OpenAI's
-          Business Hub. Same terms as GBP, and included in every GBP + SEO package above.
-        </p>
-      </div>
-      <div class="mx-auto max-w-md">
-        <article class="flex flex-col rounded-2xl border-2 border-primary bg-white p-8 shadow-xl">
-          <h3 class="font-heading text-2xl font-extrabold text-heading">
-            {chatgptProfileManagement.name}
-          </h3>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span class="font-heading text-5xl font-extrabold text-primary"
-              >${chatgptProfileManagement.price}</span
-            >
-            <span class="text-sm text-body">/mo</span>
-          </div>
-          <p class="mt-1 text-xs text-muted">{chatgptProfileManagement.description}</p>
-          <div class="my-5 h-px bg-border-subtle"></div>
-          <ul class="mb-8 flex-1 space-y-2.5 text-sm">
-            {chatgptProfileManagement.inclusions.map((inc) => <CheckListItem>{inc}</CheckListItem>)}
-          </ul>
-          <Button href="/services/chatgpt-business-profile" variant="primary" size="lg" fullWidth>
-            See How It Works
-          </Button>
-        </article>
-      </div>
-    </div>
-  </section>
+  <!-- TAB PANELS -->
+  <section class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-  <!-- SEO STANDALONE -->
-  <section class="border-y border-border-subtle bg-background-subtle py-24" id="seo">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Local SEO</p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Build the asset that compounds month over month.
-        </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-muted">
-          On-page, technical, citations, content, and local authority — built to rank in your market
-          and grow continuously. On retainer, your site adds 10–20 new optimized pages per month,
-          expanding your local footprint automatically.
-        </p>
-      </div>
-
-      <!-- SEO Retainer Tiers -->
-      <div
-        class="bg-primary/5 border-primary/20 mb-6 rounded-xl border px-5 py-4 text-sm text-body"
-      >
-        <strong class="text-heading">Every retainer includes:</strong> written strategy document and full
-        foundation audit in the setup month. GBP management is not included in standalone SEO tiers —
-        add it for a flat $250/mo, any tier, or choose a bundled package above.
-      </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {
-          seoTiers.map((tier) => (
-            <PricingCard
-              title={tier.name}
-              price={fmt(tier.price)}
-              period="mo"
-              priceNote={`Setup month: $${fmt(tier.setupPrice)}`}
-              bestFor={tier.bestFor}
-              features={tier.inclusions}
-              ctaText="Get Started"
-              ctaHref="/contact#book"
-              featured={tier.featured}
-              featuredStyle="ring"
-            />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- WEBSITE BUILDS -->
-  <section class="bg-white py-24" id="website">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          Website Design & Build
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Built to rank from day one.
-        </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base text-muted">
-          Every site built on Astro + Tailwind + Vercel — fast, schema-first, and structured around
-          the service × city page architecture that dominates local search. Not a template. Not a
-          page builder.
-        </p>
-      </div>
-      <div
-        class="mb-6 overflow-hidden rounded-xl border border-border-subtle bg-background-subtle px-6 py-4"
-      >
-        <p class="text-sm text-body">
-          <strong class="text-heading">Standard inclusions across all builds:</strong> LocalBusiness +
-          Services schema, GA4, Google Search Console, click-to-call, contact form with reCAPTCHA, and
-          full on-page SEO. Client provides logo, brand colors, service list, service areas, and 5–10
-          reviews.
-        </p>
-      </div>
-      <div class="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {
-          websiteBuilds.map((build) => (
-            <PricingCard
-              title={build.name}
-              price={fmt(build.price)}
-              period="one-time"
-              secondaryPrice={`$${fmt(build.bundledPrice)} flat if bundled with any ongoing package`}
-              timeline={build.timeline}
-              bodyText={build.description}
-              bestFor={build.bestFor}
-              features={build.inclusions}
-              ctaText="Start Your Build"
-              ctaHref="/contact#book"
-              featured={build.featured}
-              featuredStyle="ring"
-            />
-          ))
-        }
-      </div>
-
-      <!-- WaS -->
-      <Card class="!bg-background-subtle">
-        <div class="mb-6">
-          <p class="mb-1 text-xs font-bold uppercase tracking-widest text-primary">
-            Website as a Service
-          </p>
-          <h3 class="font-heading text-2xl font-extrabold text-heading">
-            Don't want to own or maintain the site?
-          </h3>
-          <p class="mt-2 text-base text-muted">
-            We handle hosting, updates, and ongoing additions. A high-performance local site without
-            managing any of it.
-          </p>
-        </div>
-        <div class="mx-auto max-w-sm">
-          <div class="rounded-xl border border-border-subtle bg-white p-6 shadow-sm">
-            <h4 class="font-heading text-lg font-bold text-heading">{websiteAsAService.name}</h4>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span class="font-heading text-3xl font-extrabold text-primary">
-                ${websiteAsAService.price}
-              </span>
-              <span class="text-sm text-body">/mo</span>
-            </div>
-            <div class="my-4 h-px bg-border-subtle"></div>
-            <ul class="space-y-2 text-sm">
-              {websiteAsAService.inclusions.map((inc) => <CheckListItem>{inc}</CheckListItem>)}
-            </ul>
-            <Button href="/contact#book" variant="outline" size="lg" fullWidth class="mt-6">
-              Get Started
-            </Button>
-          </div>
-        </div>
-      </Card>
-    </div>
-  </section>
-
-  <!-- AUDITS -->
-  <section class="border-y border-border-subtle bg-background-subtle py-24" id="audits">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-14 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          Start with a real look at where you stand
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading md:text-5xl">
-          Every engagement starts with an audit.
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {
-          audits.map((audit) => (
-            <PricingCard
-              title={audit.name}
-              price={audit.price === 0 ? "Free" : fmt(audit.price)}
-              period="one-time"
-              priceNote={audit.delivery ? `Delivery: ${audit.delivery}` : undefined}
-              bodyText={audit.description}
-              features={audit.inclusions}
-              footerNote={audit.note ?? undefined}
-              footerNoteVariant="boxed"
-              ctaText={audit.price === 0 ? "Request Your Free Audit →" : "Get Started"}
-              ctaHref="/contact#book"
-              ctaVariant={audit.price === 0 ? "primary" : "outline"}
-              cornerBadge={{
-                text: audit.price === 0 ? "Free" : "Paid",
-                tone: audit.price === 0 ? "primary" : "neutral",
-              }}
-              class={audit.price === 0 ? "border-primary/30" : ""}
-            />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- AI VISIBILITY -->
-  <section class="bg-secondary py-24" id="ai-visibility">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-        <div>
-          <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-            AI Search Visibility
-          </p>
-          <h2 class="mb-5 font-heading text-4xl font-extrabold text-white">
-            We optimize for where search is going, not just where it's been.
-          </h2>
-          <p class="mb-6 text-base leading-relaxed text-white/65">
-            Google AI Overviews, ChatGPT Search, Perplexity, and Gemini are answering local search
-            queries directly — and citing specific businesses in those answers. We track your AI
-            visibility score monthly and build the structured content, schema, and entity signals
-            that drive citations.
-          </p>
-          <div class="mb-8 space-y-3">
-            {
-              [
-                "FAQ schema and structured Q&A content",
-                "Entity clarity — Google understands exactly what your business does",
-                "Authoritative local content that AI systems cite as sources",
-                "Complete, consistent GBP data feeding Google's knowledge graph",
-              ].map((item) => (
-                <div class="flex items-start gap-3">
-                  <svg
-                    class="mt-0.5 h-4 w-4 flex-shrink-0 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M4.5 12.75l6 6 9-13.5"
-                    />
-                  </svg>
-                  <span class="text-sm text-white/75">{item}</span>
-                </div>
-              ))
-            }
-          </div>
-          <p class="text-sm text-white/50">
-            Included in Growth and Authority packages. Standalone quarterly audit: $300.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
+      <!-- PANEL 1: AEO -->
+      <div id="panel-aeo" class="pricing-panel">
+        <div class="grid gap-8 lg:grid-cols-3">
           {
-            [
-              {
-                name: "Google AI Overviews",
-                desc: "Surfaces above organic results for local searches",
-                gradient: "from-blue-400 to-blue-600",
-              },
-              {
-                name: "ChatGPT Search",
-                desc: "Business citations in AI-generated answers",
-                gradient: "from-teal-400 to-teal-600",
-              },
-              {
-                name: "Perplexity",
-                desc: "Citation-based local business surfacing",
-                gradient: "from-purple-400 to-purple-600",
-              },
-              {
-                name: "Google Gemini",
-                desc: "Integrated Maps and knowledge graph data",
-                gradient: "from-orange-400 to-orange-600",
-              },
-            ].map((p) => (
-              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <div
-                  class={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${p.gradient} shadow`}
-                >
-                  <svg
-                    class="h-5 w-5 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                    />
-                  </svg>
+            aeoTiers.map((tier) => (
+              <div
+                class:list={[
+                  "relative flex flex-col rounded-3xl p-8 transition-all",
+                  tier.highlighted
+                    ? "border-2 border-primary bg-[#111923] text-white shadow-2xl lg:-translate-y-2"
+                    : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-md",
+                ]}
+              >
+                {tier.badge && (
+                  <span class="absolute -top-3.5 left-8 rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                    {tier.badge}
+                  </span>
+                )}
+                <h2 class:list={["text-xl font-bold", tier.highlighted ? "text-white" : "text-heading"]}>{tier.name}</h2>
+                <p class:list={["mt-2 text-sm", tier.highlighted ? "text-gray-300" : "text-gray-600"]}>{tier.description}</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold tracking-tight">{tier.price}</span>
+                  <span class:list={["text-sm font-medium", tier.highlighted ? "text-gray-400" : "text-gray-500"]}>{tier.period}</span>
                 </div>
-                <h4 class="font-heading text-sm font-bold text-white">{p.name}</h4>
-                <p class="mt-1 text-xs text-white/50">{p.desc}</p>
+                <div class:list={["mt-1 text-xs font-medium", tier.highlighted ? "text-orange-300" : "text-gray-500"]}>{tier.setup}</div>
+                <ul class="mt-8 flex-1 space-y-3 text-sm">
+                  {tier.features.map((feat) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 font-bold text-primary">✓</span>
+                      <span class:list={[tier.highlighted ? "text-gray-200" : "text-gray-700"]}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="/contact#book"
+                  class:list={[
+                    "mt-8 block w-full rounded-full px-6 py-3.5 text-center text-sm font-bold no-underline transition-all",
+                    tier.highlighted ? "bg-primary text-white hover:bg-primary-hover" : "bg-secondary text-white hover:bg-secondary-hover",
+                  ]}
+                >
+                  Get Started
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-orange-200 bg-orange-50/70 p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Sprint</span>
+            <h3 class="mt-1 text-lg font-bold text-heading">AI Visibility Fix Sprint — $599 One-Time</h3>
+            <p class="mt-2 text-sm text-gray-700">25-prompt audit, ChatGPT Profile setup, crawler/schema fixes, and a 90-day roadmap. No automatic renewal.</p>
+            <a href="/contact#book" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Book the Sprint →</a>
+          </div>
+          <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Standalone Listing</span>
+            <h3 class="mt-1 text-lg font-bold text-heading">ChatGPT Business Profile — $300/mo</h3>
+            <p class="mt-2 text-sm text-gray-700">Claim, blue-check verification, optimization, and monthly mention/click reporting inside OpenAI Business Hub.</p>
+            <a href="/services/chatgpt-business-profile" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">View ChatGPT Profile Service →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: LOCAL SEO & PROFILES -->
+      <div id="panel-local-seo" class="pricing-panel hidden">
+        <div class="grid gap-8 lg:grid-cols-3">
+          {
+            localSeoTiers.map((tier) => (
+              <div
+                class:list={[
+                  "relative flex flex-col rounded-3xl p-8 transition-all",
+                  tier.highlighted
+                    ? "border-2 border-primary bg-[#111923] text-white shadow-2xl lg:-translate-y-2"
+                    : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-md",
+                ]}
+              >
+                {tier.badge && (
+                  <span class="absolute -top-3.5 left-8 rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                    {tier.badge}
+                  </span>
+                )}
+                <h2 class:list={["text-xl font-bold", tier.highlighted ? "text-white" : "text-heading"]}>{tier.name}</h2>
+                <p class:list={["mt-2 text-sm", tier.highlighted ? "text-gray-300" : "text-gray-600"]}>{tier.description}</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold tracking-tight">{tier.price}</span>
+                  <span class:list={["text-sm font-medium", tier.highlighted ? "text-gray-400" : "text-gray-500"]}>{tier.period}</span>
+                </div>
+                <div class:list={["mt-1 text-xs font-medium", tier.highlighted ? "text-orange-300" : "text-gray-500"]}>{tier.setup}</div>
+                <ul class="mt-8 flex-1 space-y-3 text-sm">
+                  {tier.features.map((feat) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 font-bold text-primary">✓</span>
+                      <span class:list={[tier.highlighted ? "text-gray-200" : "text-gray-700"]}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="/contact#book"
+                  class:list={[
+                    "mt-8 block w-full rounded-full px-6 py-3.5 text-center text-sm font-bold no-underline transition-all",
+                    tier.highlighted ? "bg-primary text-white hover:bg-primary-hover" : "bg-secondary text-white hover:bg-secondary-hover",
+                  ]}
+                >
+                  Get Started
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Standalone Management</span>
+            <h3 class="mt-1 text-lg font-bold text-heading">Google Business Profile Only — $300/mo</h3>
+            <p class="mt-2 text-sm text-gray-700">12 posts/mo, photos, 100% review responses, Q&amp;A, and monthly call/direction reporting. $0 setup fee.</p>
+            <a href="/services/google-business-profile-optimization" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Explore GBP Management →</a>
+          </div>
+          <div class="rounded-2xl border border-orange-200 bg-orange-50/70 p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">One-Time Intro Offer</span>
+            <h3 class="mt-1 text-lg font-bold text-heading">GBP Optimization Sprint — $199 One-Time</h3>
+            <p class="mt-2 text-sm text-gray-700">Full profile optimization + 30 days of active management with no automatic renewal.</p>
+            <a href="/google-business-profile-offer" class="mt-4 inline-block text-sm font-bold text-primary no-underline hover:text-primary-hover">Claim the $199 Offer →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: WEBSITES -->
+      <div id="panel-websites" class="pricing-panel hidden">
+        <div class="grid gap-8 lg:grid-cols-3">
+          {
+            websiteTiers.map((tier) => (
+              <div
+                class:list={[
+                  "relative flex flex-col rounded-3xl p-8 transition-all",
+                  tier.highlighted
+                    ? "border-2 border-primary bg-[#111923] text-white shadow-2xl lg:-translate-y-2"
+                    : "border border-gray-200 bg-white text-heading shadow-sm hover:shadow-md",
+                ]}
+              >
+                {tier.badge && (
+                  <span class="absolute -top-3.5 left-8 rounded-full bg-primary px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                    {tier.badge}
+                  </span>
+                )}
+                <h2 class:list={["text-xl font-bold", tier.highlighted ? "text-white" : "text-heading"]}>{tier.name}</h2>
+                <p class:list={["mt-2 text-sm", tier.highlighted ? "text-gray-300" : "text-gray-600"]}>{tier.description}</p>
+                <div class="mt-6 flex items-baseline gap-1.5">
+                  <span class="text-4xl font-extrabold tracking-tight">{tier.price}</span>
+                  <span class:list={["text-sm font-medium", tier.highlighted ? "text-gray-400" : "text-gray-500"]}>{tier.period}</span>
+                </div>
+                <div class:list={["mt-1 text-xs font-medium", tier.highlighted ? "text-orange-300" : "text-gray-500"]}>{tier.setup}</div>
+                <ul class="mt-8 flex-1 space-y-3 text-sm">
+                  {tier.features.map((feat) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 font-bold text-primary">✓</span>
+                      <span class:list={[tier.highlighted ? "text-gray-200" : "text-gray-700"]}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="/contact#book"
+                  class:list={[
+                    "mt-8 block w-full rounded-full px-6 py-3.5 text-center text-sm font-bold no-underline transition-all",
+                    tier.highlighted ? "bg-primary text-white hover:bg-primary-hover" : "bg-secondary text-white hover:bg-secondary-hover",
+                  ]}
+                >
+                  Start Your Build
+                </a>
               </div>
             ))
           }
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ADD-ONS -->
-  <section class="bg-white py-24">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="mb-12 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Add-ons</p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading">Additional services</h2>
-      </div>
-      <Card class="overflow-hidden !p-0 shadow-sm">
-        {
-          addOns.map((addon, i) => (
-            <div
-              class={`flex items-center justify-between px-6 py-4 ${i < addOns.length - 1 ? "border-b border-border-subtle" : ""}`}
-            >
-              <span class="text-sm font-medium text-body">{addon.name}</span>
-              <span class="font-heading text-sm font-bold text-primary">{addon.price}</span>
+      <!-- PANEL 4: AUTOMATIONS & AUDITS -->
+      <div id="panel-automations" class="pricing-panel hidden">
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Productized Automation</span>
+            <h2 class="mt-2 text-2xl font-extrabold text-heading">Electrical Permit Packet Automation</h2>
+            <p class="mt-3 text-sm leading-relaxed text-gray-600">
+              Generate city-ready EV charger, subpanel, appliance circuit, and service upgrade permit packets in minutes instead of hours.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/automations/electrical-permit-packets" class="rounded-full bg-primary px-6 py-3 text-sm font-bold text-white no-underline hover:bg-primary-hover">
+                View Samples &amp; Pricing →
+              </a>
             </div>
-          ))
-        }
-      </Card>
+          </div>
+
+          <div class="rounded-3xl border border-gray-200 bg-[#111923] p-8 text-white shadow-xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-300">Custom Workflows</span>
+            <h2 class="mt-2 text-2xl font-extrabold text-white">AI Operations &amp; Speed-to-Lead</h2>
+            <p class="mt-3 text-sm leading-relaxed text-gray-300">
+              Instant missed-call text-back, automated quote &amp; invoice chasing, CRM sync, and field team routing—scoped to your exact workflow.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/automations" class="rounded-full bg-white px-6 py-3 text-sm font-bold text-heading no-underline hover:bg-gray-100">
+                Explore Automations →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-8 sm:flex sm:items-center sm:justify-between">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-secondary">Standalone Deep-Dive</span>
+            <h3 class="mt-1 text-xl font-bold text-heading">Full Local Search &amp; AI Audit — $500 One-Time</h3>
+            <p class="mt-2 text-sm text-gray-600">
+              Complete technical SEO, GBP, AI visibility, citation, and competitor audit with a 90-day roadmap. Credited 100% toward any monthly retainer.
+            </p>
+          </div>
+          <a href="/contact#book" class="mt-5 inline-flex shrink-0 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-white no-underline hover:bg-secondary-hover sm:ml-6 sm:mt-0">
+            Book Full Audit →
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="border-y border-border-subtle bg-background-subtle py-24">
-    <div class="mx-auto max-w-3xl px-6">
-      <div class="mb-12 text-center">
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-primary">
-          Common questions
-        </p>
-        <h2 class="font-heading text-4xl font-extrabold text-heading">
-          Pricing questions, answered
-        </h2>
-      </div>
-      <div class="space-y-3">
+  <section class="border-t border-gray-200 bg-[#f8fafc] py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-center text-3xl font-extrabold tracking-tight text-heading">Pricing Questions</h2>
+      <div class="mt-10 space-y-4">
         {
-          faqs.map((faq) => (
-            <details class="hover:border-primary/30 group rounded-2xl border border-border-base bg-white shadow-sm transition">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-heading text-base font-bold text-heading">
-                {faq.q}
-                <svg
-                  class="h-5 w-5 flex-shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div class="px-6 pb-6 text-sm leading-relaxed text-body">{faq.a}</div>
-            </details>
+          faqs.map((item) => (
+            <div class="rounded-2xl border border-gray-200 bg-white p-6">
+              <h3 class="text-base font-bold text-heading">{item.q}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">{item.a}</p>
+            </div>
           ))
         }
       </div>
@@ -552,29 +491,64 @@ const faqs = [
   </section>
 
   <!-- FINAL CTA -->
-  <section class="bg-white py-24">
-    <div class="mx-auto max-w-3xl px-6 text-center">
-      <h2 class="mb-4 font-heading text-4xl font-extrabold text-heading md:text-5xl">
-        Ready to get started?
+  <section class="bg-[#111923] py-20 text-center text-white">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Not Sure Which Plan Fits Best?
       </h2>
-      <p class="mb-10 text-lg text-muted">
-        Start with the free GBP audit or book a 30-minute call. We'll look at your current presence,
-        show you exactly where the gaps are, and tell you what it would take to close them.
+      <p class="mt-4 text-lg text-gray-300">
+        Start with a free 48-hour GBP or AI Visibility Audit. We'll show you the exact gaps and recommend the simplest path forward.
       </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <Button href="/contact#book" variant="primary" size="lg" icon="tabler:arrow-right">
-          Get Your Free GBP Audit
-        </Button>
+      <div class="mt-8">
         <a
           href="/contact#book"
-          class="border-heading/20 inline-flex items-center gap-2 rounded-full border-2 px-10 py-4 font-heading text-lg font-bold text-heading transition hover:border-primary hover:text-primary"
-          >Book a Call</a
+          class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg shadow-primary/30 no-underline transition hover:bg-primary-hover"
         >
+          Book a Free Strategy Call →
+        </a>
       </div>
-      <p class="mt-8 text-xs uppercase tracking-widest text-muted">
-        No contracts · No hidden fees · No fluff
-      </p>
-      <p class="mt-2 text-sm text-muted">mike@lilosgrowth.com · Carlsbad, CA</p>
     </div>
   </section>
 </Layout>
+
+<script is:inline>
+  const tabs = document.querySelectorAll(".pricing-tab");
+  const panels = document.querySelectorAll(".pricing-panel");
+
+  function activateTab(targetId) {
+    tabs.forEach((btn) => {
+      const isMatch = btn.getAttribute("data-tab-target") === targetId;
+      btn.setAttribute("aria-selected", String(isMatch));
+      if (isMatch) {
+        btn.classList.add("bg-primary", "text-white", "font-bold", "shadow-sm");
+        btn.classList.remove("text-gray-300", "font-semibold", "hover:bg-white/10");
+      } else {
+        btn.classList.remove("bg-primary", "text-white", "font-bold", "shadow-sm");
+        btn.classList.add("text-gray-300", "font-semibold", "hover:bg-white/10");
+      }
+    });
+
+    panels.forEach((panel) => {
+      if (panel.id === `panel-${targetId}`) {
+        panel.classList.remove("hidden");
+      } else {
+        panel.classList.add("hidden");
+      }
+    });
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab-target");
+      if (target) {
+        activateTab(target);
+        history.replaceState(null, "", `#${target}`);
+      }
+    });
+  });
+
+  const initialHash = window.location.hash.replace("#", "");
+  if (["aeo", "local-seo", "websites", "automations"].includes(initialHash)) {
+    activateTab(initialHash);
+  }
+</script>
