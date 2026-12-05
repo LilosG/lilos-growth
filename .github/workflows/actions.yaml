@@ -22,6 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Dependency security baseline (informational until triaged)
+        continue-on-error: true
         run: node scripts/audit-dependencies.mjs
       - run: npm run check:astro
       - run: npm run check:eslint
