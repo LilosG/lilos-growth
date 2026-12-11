@@ -21,6 +21,101 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+async function resolveGbpPhotoUrls(
+  photoRefs: Array<{ name?: string }>,
+  apiKey: string,
+  maxPhotos = 3
+): Promise<string[]> {
+  const urls: string[] = [];
+  for (const ref of photoRefs) {
+    if (urls.length >= maxPhotos) break;
+    const name = typeof ref?.name === "string" ? ref.name.trim() : "";
+    if (!name.startsWith("places/")) continue;
+
+    const mediaUrl = new URL(`https://places.googleapis.com/v1/${name}/media`);
+    mediaUrl.searchParams.set("maxWidthPx", "1400");
+    mediaUrl.searchParams.set("key", apiKey);
+
+    try {
+      const res = await fetch(mediaUrl, {
+        headers: { "X-Goog-Api-Key": apiKey },
+        redirect: "manual",
+        signal: AbortSignal.timeout(4000),
+      });
+      const loc = res.headers.get("location");
+      if (loc && loc.startsWith("https://") && !loc.includes("key=")) {
+        urls.push(loc);
+      }
+    } catch {
+      // Ignore individual photo resolution failures; never block preview generation
+    }
+  }
+  return urls;
+}
+
+async function prefetchSiteHtml(websiteUrl: string | null): Promise<string | null> {
+  if (!websiteUrl) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(websiteUrl);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return null;
+  }
+
+  try {
+    const res = await fetch(parsed.toString(), {
+      method: "GET",
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!res.ok) return null;
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) {
+      return null;
+    }
+
+    const reader = res.body?.getReader();
+    if (!reader) return null;
+
+    const maxBytes = 500_000;
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done || !value) break;
+      const slice = value.byteLength > maxBytes - total ? value.subarray(0, maxBytes - total) : value;
+      chunks.push(slice);
+      total += slice.byteLength;
+    }
+    try {
+      await reader.cancel();
+    } catch {
+      // Ignore stream close errors after reading budget
+    }
+
+    if (total < 120) return null;
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return new TextDecoder("utf-8", { fatal: false }).decode(merged);
+  } catch {
+    return null;
+  }
+}
+
 async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?: string) {
   const fields = [
     "id",
@@ -32,11 +127,13 @@ async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?:
     "googleMapsUri",
     "primaryType",
     "primaryTypeDisplayName",
+    "editorialSummary",
     "rating",
     "userRatingCount",
     "location",
     "regularOpeningHours",
     "reviews",
+    "photos",
   ].join(",");
 
   const detailUrl = new URL(
@@ -73,6 +170,16 @@ async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?:
     const locObj = d.location as { latitude?: number; longitude?: number } | undefined;
     const dispObj = d.displayName as { text?: string } | undefined;
     const ptDispObj = d.primaryTypeDisplayName as { text?: string } | undefined;
+    const summaryObj = d.editorialSummary as { text?: string } | undefined;
+    const photoRefs = Array.isArray(d.photos)
+      ? (d.photos as Array<{ name?: string }>).slice(0, 3)
+      : [];
+    const websiteUrl = (d.websiteUri as string) || null;
+
+    const [photoUrls, prefetchedHtml] = await Promise.all([
+      resolveGbpPhotoUrls(photoRefs, apiKey, 3),
+      prefetchSiteHtml(websiteUrl),
+    ]);
 
     return {
       place_id: placeId,
@@ -82,16 +189,19 @@ async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?:
       city,
       state,
       phone: (d.nationalPhoneNumber as string) || null,
-      website_url: (d.websiteUri as string) || null,
+      website_url: websiteUrl,
       google_maps_uri: (d.googleMapsUri as string) || null,
       primary_type: (d.primaryType as string) || null,
       primary_type_display: ptDispObj?.text || null,
+      editorial_summary: summaryObj?.text || null,
       rating: typeof d.rating === "number" ? d.rating : null,
       review_count: typeof d.userRatingCount === "number" ? d.userRatingCount : null,
       lat: typeof locObj?.latitude === "number" ? locObj.latitude : null,
       lng: typeof locObj?.longitude === "number" ? locObj.longitude : null,
       weekday_descriptions: hoursObj?.weekdayDescriptions || [],
       reviews: Array.isArray(d.reviews) ? d.reviews.slice(0, 5) : [],
+      photo_urls: photoUrls,
+      prefetched_html: prefetchedHtml,
     };
   }
 
@@ -136,6 +246,8 @@ async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?:
         photoUri: String(rv.profile_photo_url || ""),
       },
     }));
+  const websiteUrl = (r.website as string) || null;
+  const prefetchedHtml = await prefetchSiteHtml(websiteUrl);
 
   return {
     place_id: placeId,
@@ -145,16 +257,19 @@ async function fetchPlaceDetails(placeId: string, apiKey: string, sessionToken?:
     city: findComp("locality") || findComp("sublocality"),
     state: findComp("administrative_area_level_1", true),
     phone: (r.formatted_phone_number as string) || null,
-    website_url: (r.website as string) || null,
+    website_url: websiteUrl,
     google_maps_uri: (r.url as string) || null,
     primary_type: primaryType,
     primary_type_display: primaryType.replace(/_/g, " "),
+    editorial_summary: null,
     rating: typeof r.rating === "number" ? r.rating : null,
     review_count: typeof r.user_ratings_total === "number" ? r.user_ratings_total : null,
     lat: geom?.location?.lat ?? null,
     lng: geom?.location?.lng ?? null,
     weekday_descriptions: oh?.weekday_text || [],
     reviews: legacyReviews,
+    photo_urls: [],
+    prefetched_html: prefetchedHtml,
   };
 }
 
@@ -248,7 +363,6 @@ export const POST: APIRoute = async ({ request }) => {
       (import.meta.env.LEAD_NOTIFY_EMAIL || process.env.LEAD_NOTIFY_EMAIL || "").trim() ||
       business.email;
 
-    // 1. Email the business owner their 3 live preview links via Resend
     const previewLinksHtml = previews
       .map(
         (p, i) => `
