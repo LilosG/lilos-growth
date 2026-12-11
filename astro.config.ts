@@ -24,7 +24,7 @@ export default defineConfig({
   site: "https://lilosgrowth.com",
   output: "static",
   // /api/places is rendered on demand; Vercel adapter is required.
-  adapter: vercel(),
+  adapter: vercel({ maxDuration: 60 }),
 
   integrations: [
     sitemap({

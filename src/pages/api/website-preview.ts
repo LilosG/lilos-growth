@@ -224,7 +224,7 @@ export const POST: APIRoute = async ({ request }) => {
           phone: phone || null,
         },
       }),
-      signal: AbortSignal.timeout(28000),
+      signal: AbortSignal.timeout(45000),
     });
 
     if (!upstream.ok) {
@@ -306,7 +306,16 @@ export const POST: APIRoute = async ({ request }) => {
 
     return json(pack, 200);
   } catch (err) {
-    console.error("Preview generation failed:", err);
-    return json({ error: "Preview generation timed out. Please try again." }, 504);
+    const isTimeout =
+      err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
+    console.error("Preview generation failed:", err instanceof Error ? err.message : err);
+    return json(
+      {
+        error: isTimeout
+          ? "Preview generation timed out. Please try again."
+          : "Could not complete preview generation. Please try again.",
+      },
+      isTimeout ? 504 : 502
+    );
   }
 };
