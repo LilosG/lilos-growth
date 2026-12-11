@@ -30,6 +30,8 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   const apiKey = (
+    import.meta.env.GOOGLE_MAPS_API_KEY ||
+    process.env.GOOGLE_MAPS_API_KEY ||
     import.meta.env.GOOGLE_PLACES_API_KEY ||
     process.env.GOOGLE_PLACES_API_KEY ||
     ""

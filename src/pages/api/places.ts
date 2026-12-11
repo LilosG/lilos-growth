@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ url }) => {
     return json({ error: "Search query is too long" }, 400);
   }
 
-  const apiKey = import.meta.env.GOOGLE_PLACES_API_KEY;
+  const apiKey = import.meta.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || import.meta.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_PLACES_API_KEY;
   if (!apiKey) {
     console.error("GOOGLE_PLACES_API_KEY not configured");
     return json({ error: "Service temporarily unavailable" }, 503);
