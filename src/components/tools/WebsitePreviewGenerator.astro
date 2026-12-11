@@ -7,34 +7,81 @@ const { darkHero = false } = Astro.props;
 
 <div
   data-preview-generator
+  data-theme={darkHero ? "dark" : "light"}
   class:list={[
-    "rounded-3xl border transition-all",
+    "relative rounded-3xl border transition-all",
     darkHero
-      ? "border-white/15 bg-white p-6 text-heading shadow-2xl sm:p-9"
-      : "border-slate-200 bg-slate-50/70 p-5 sm:p-8",
+      ? "border-white/10 bg-[#16202e]/95 p-6 text-white shadow-[0_24px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/5 backdrop-blur sm:p-9"
+      : "border-slate-200 bg-white p-6 text-heading shadow-sm sm:p-8",
   ]}
 >
-  <form data-preview-form class="space-y-5" novalidate>
+  <form data-preview-form class="space-y-6" novalidate>
+    <!-- HEADER BAR -->
+    <div
+      class:list={[
+        "flex flex-wrap items-center justify-between gap-3 border-b pb-4",
+        darkHero ? "border-white/10" : "border-slate-100",
+      ]}
+    >
+      <div class="flex items-center gap-2.5">
+        <span
+          class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-xs font-extrabold text-primary"
+        >
+          1
+        </span>
+        <span class:list={["text-sm font-bold", darkHero ? "text-white" : "text-heading"]}>
+          Select Your Google Business Profile
+        </span>
+      </div>
+      <span
+        class:list={[
+          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold",
+          darkHero
+            ? "border border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+            : "border border-emerald-200 bg-emerald-50 text-emerald-700",
+        ]}
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Live Google Data · ~10 sec build
+      </span>
+    </div>
+
     <!-- STEP 1: BUSINESS AUTOCOMPLETE -->
     <div class="relative">
-      <label
-        for="wp-biz-query"
-        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
-      >
-        1. Find Your Business on Google
-      </label>
+      <label for="wp-biz-query" class="sr-only">Find Your Business on Google</label>
       <div class="relative">
+        <svg
+          class:list={[
+            "pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2",
+            darkHero ? "text-slate-400" : "text-slate-400",
+          ]}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+        </svg>
         <input
           id="wp-biz-query"
           type="text"
           autocomplete="off"
-          placeholder="Type your business name & city (e.g. Huggins Electric Fort Worth)..."
+          placeholder="Search your business name & city (e.g. Huggins Electric Fort Worth)..."
           required
-          class="h-13 focus:ring-primary/20 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-10 text-base font-medium text-heading shadow-sm transition focus:border-primary focus:outline-none focus:ring-2"
+          class:list={[
+            "block h-14 w-full rounded-2xl border pl-12 pr-24 text-base font-medium transition focus:outline-none focus:ring-2",
+            darkHero
+              ? "border-white/15 bg-[#0d141d] text-white placeholder:text-slate-400 focus:border-primary focus:ring-primary/30"
+              : "border-slate-300 bg-slate-50/70 text-heading placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-primary/20",
+          ]}
         />
         <span
           data-search-spinner
-          class="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 text-xs font-semibold text-slate-400"
+          class:list={[
+            "pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-xs font-semibold",
+            darkHero ? "text-orange-300" : "text-primary",
+          ]}
         >
           Searching...
         </span>
@@ -45,23 +92,46 @@ const { darkHero = false } = Astro.props;
       <ul
         data-suggestions
         role="listbox"
-        class="absolute left-0 right-0 z-30 mt-1.5 hidden max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl"
+        class:list={[
+          "absolute left-0 right-0 z-40 mt-2 hidden max-h-72 overflow-y-auto rounded-2xl border p-1.5 shadow-2xl",
+          darkHero
+            ? "border-white/15 bg-[#0f1722] text-white"
+            : "border-slate-200 bg-white text-heading",
+        ]}
       >
       </ul>
 
       <!-- SELECTED BUSINESS PILL -->
       <div
         data-selected-pill
-        class="mt-2.5 hidden items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-sm text-emerald-950"
+        class:list={[
+          "mt-3 hidden items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm",
+          darkHero
+            ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-100"
+            : "border-emerald-200 bg-emerald-50 text-emerald-950",
+        ]}
       >
-        <div class="min-w-0">
-          <strong data-selected-name class="block truncate font-bold"></strong>
-          <span data-selected-addr class="block truncate text-xs text-emerald-700"></span>
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+            ✓
+          </span>
+          <div class="min-w-0">
+            <strong data-selected-name class="block truncate font-bold"></strong>
+            <span
+              data-selected-addr
+              class:list={["block truncate text-xs", darkHero ? "text-emerald-300/80" : "text-emerald-700"]}
+            ></span>
+          </div>
         </div>
         <button
           type="button"
           data-clear-place
-          class="shrink-0 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+          class:list={[
+            "shrink-0 rounded-xl border px-3 py-1.5 text-xs font-bold transition",
+            darkHero
+              ? "border-white/15 bg-white/5 text-white hover:bg-white/15"
+              : "border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-100",
+          ]}
         >
           Change
         </button>
@@ -69,68 +139,109 @@ const { darkHero = false } = Astro.props;
     </div>
 
     <!-- STEP 2: CONTACT TO UNLOCK & EMAIL LINKS -->
-    <div class="grid gap-4 sm:grid-cols-3">
-      <div>
-        <label
-          for="wp-name"
-          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+    <div>
+      <div class="mb-3 flex items-center gap-2.5">
+        <span
+          class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-xs font-extrabold text-primary"
         >
-          Your Name
-        </label>
-        <input
-          id="wp-name"
-          name="contact_name"
-          type="text"
-          autocomplete="name"
-          placeholder="Mike Smith"
-          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
-        />
+          2
+        </span>
+        <span class:list={["text-sm font-bold", darkHero ? "text-white" : "text-heading"]}>
+          Where Should We Send Your 3 Live Links?
+        </span>
       </div>
-      <div>
-        <label
-          for="wp-email"
-          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
-        >
-          Email <span class="text-primary">*</span>
-        </label>
-        <input
-          id="wp-email"
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder="you@yourcompany.com"
-          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
-        />
-      </div>
-      <div>
-        <label
-          for="wp-phone"
-          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
-        >
-          Mobile <span class="font-normal text-slate-400">(optional)</span>
-        </label>
-        <input
-          id="wp-phone"
-          name="phone"
-          type="tel"
-          autocomplete="tel"
-          placeholder="(555) 000-0000"
-          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
-        />
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label
+            for="wp-name"
+            class:list={[
+              "mb-1.5 block text-[11px] font-bold uppercase tracking-wider",
+              darkHero ? "text-slate-400" : "text-slate-500",
+            ]}
+          >
+            Your Name
+          </label>
+          <input
+            id="wp-name"
+            name="contact_name"
+            type="text"
+            autocomplete="name"
+            placeholder="Mike Smith"
+            class:list={[
+              "block h-12 w-full rounded-xl border px-4 text-sm transition focus:outline-none focus:ring-2",
+              darkHero
+                ? "border-white/15 bg-[#0d141d] text-white placeholder:text-slate-500 focus:border-primary focus:ring-primary/30"
+                : "border-slate-300 bg-slate-50/70 text-heading placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-primary/20",
+            ]}
+          />
+        </div>
+        <div>
+          <label
+            for="wp-email"
+            class:list={[
+              "mb-1.5 block text-[11px] font-bold uppercase tracking-wider",
+              darkHero ? "text-slate-400" : "text-slate-500",
+            ]}
+          >
+            Email <span class="text-primary">*</span>
+          </label>
+          <input
+            id="wp-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@yourcompany.com"
+            class:list={[
+              "block h-12 w-full rounded-xl border px-4 text-sm transition focus:outline-none focus:ring-2",
+              darkHero
+                ? "border-white/15 bg-[#0d141d] text-white placeholder:text-slate-500 focus:border-primary focus:ring-primary/30"
+                : "border-slate-300 bg-slate-50/70 text-heading placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-primary/20",
+            ]}
+          />
+        </div>
+        <div>
+          <label
+            for="wp-phone"
+            class:list={[
+              "mb-1.5 block text-[11px] font-bold uppercase tracking-wider",
+              darkHero ? "text-slate-400" : "text-slate-500",
+            ]}
+          >
+            Mobile <span class="font-normal opacity-60">(optional)</span>
+          </label>
+          <input
+            id="wp-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="(555) 000-0000"
+            class:list={[
+              "block h-12 w-full rounded-xl border px-4 text-sm transition focus:outline-none focus:ring-2",
+              darkHero
+                ? "border-white/15 bg-[#0d141d] text-white placeholder:text-slate-500 focus:border-primary focus:ring-primary/30"
+                : "border-slate-300 bg-slate-50/70 text-heading placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-primary/20",
+            ]}
+          />
+        </div>
       </div>
     </div>
 
-    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs text-slate-500">
-        Pulls your real Google reviews, hours, services &amp; branding to generate <strong
-          >3 distinct live websites</strong
-        > in ~10 seconds.
+    <!-- SUBMIT FOOTER -->
+    <div
+      class:list={[
+        "flex flex-col gap-4 border-t pt-5 sm:flex-row sm:items-center sm:justify-between",
+        darkHero ? "border-white/10" : "border-slate-100",
+      ]}
+    >
+      <p class:list={["text-xs leading-relaxed", darkHero ? "text-slate-400" : "text-slate-500"]}>
+        No credit card · No login · Generates <strong class={darkHero ? "text-slate-200" : "text-heading"}>3 live working websites</strong> you can test on desktop &amp; mobile.
       </p>
       <button
         type="submit"
         data-generate-btn
-        class="h-13 shadow-primary/25 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-heading text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover disabled:opacity-60"
+        class="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3.5 font-heading text-base font-bold text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:bg-primary-hover disabled:opacity-60"
       >
         <span>Generate My 3 Live Previews →</span>
       </button>
@@ -139,40 +250,48 @@ const { darkHero = false } = Astro.props;
     <p
       data-preview-error
       role="alert"
-      class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+      class="hidden rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-400"
     >
     </p>
   </form>
 
   <!-- PROGRESS STATE -->
-  <div data-preview-loading class="hidden py-12 text-center">
+  <div data-preview-loading class="hidden py-14 text-center">
     <div
-      class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-primary"
+      class="mx-auto mb-5 h-11 w-11 animate-spin rounded-full border-4 border-white/15 border-t-primary"
     >
     </div>
-    <p class="font-heading text-xl font-extrabold text-heading" data-loading-step>
+    <p
+      class:list={["font-heading text-xl font-extrabold", darkHero ? "text-white" : "text-heading"]}
+      data-loading-step
+    >
       Pulling your Google Business Profile &amp; top reviews...
     </p>
-    <p class="mt-1.5 text-sm text-slate-500">
+    <p class:list={["mt-2 text-sm", darkHero ? "text-slate-400" : "text-slate-500"]}>
       Extracting your brand colors, services &amp; building 3 distinct full-page concepts.
     </p>
   </div>
 
   <!-- INTERACTIVE 3-OPTION LIVE PREVIEW VIEWER -->
-  <div data-preview-results class="mt-6 hidden space-y-5">
+  <div data-preview-results class="hidden space-y-5">
     <div
-      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3"
+      class:list={[
+        "flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3",
+        darkHero
+          ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-100"
+          : "border-emerald-200 bg-emerald-50 text-emerald-950",
+      ]}
     >
-      <div class="text-sm text-emerald-950">
+      <div class="text-sm">
         <strong data-result-title class="font-bold">Your 3 live designs are ready!</strong>
-        <span class="ml-1 text-emerald-800"
-          >We also emailed all 3 shareable links to your inbox.</span
-        >
+        <span class:list={["ml-1", darkHero ? "text-emerald-300/90" : "text-emerald-800"]}>
+          We also emailed all 3 shareable links to your inbox.
+        </span>
       </div>
       <button
         type="button"
         data-reset-preview
-        class="text-xs font-bold text-emerald-900 underline underline-offset-2 hover:text-primary"
+        class="text-xs font-bold text-primary underline underline-offset-2 hover:text-orange-300"
       >
         Try another business
       </button>
@@ -183,18 +302,26 @@ const { darkHero = false } = Astro.props;
       <div data-style-tabs class="flex flex-wrap gap-2" role="tablist"></div>
 
       <div class="flex items-center gap-2">
-        <div class="hidden rounded-xl border border-slate-200 bg-white p-1 sm:inline-flex">
+        <div
+          class:list={[
+            "hidden rounded-xl border p-1 sm:inline-flex",
+            darkHero ? "border-white/15 bg-[#0d141d]" : "border-slate-200 bg-slate-100",
+          ]}
+        >
           <button
             type="button"
             data-viewport="desktop"
-            class="rounded-lg bg-[#111923] px-3 py-1.5 text-xs font-bold text-white"
+            class="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white"
           >
             Desktop
           </button>
           <button
             type="button"
             data-viewport="mobile"
-            class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-heading"
+            class:list={[
+              "rounded-lg px-3 py-1.5 text-xs font-bold",
+              darkHero ? "text-slate-400 hover:text-white" : "text-slate-600 hover:text-heading",
+            ]}
           >
             Mobile
           </button>
@@ -204,7 +331,7 @@ const { darkHero = false } = Astro.props;
           href="#"
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-[#111923] px-4 py-2.5 text-xs font-bold text-white no-underline shadow transition hover:bg-primary"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white no-underline shadow transition hover:bg-primary-hover"
         >
           <span>Open Full Screen &amp; Claim ($99/mo)</span>
           <span aria-hidden="true">↗</span>
@@ -212,16 +339,26 @@ const { darkHero = false } = Astro.props;
       </div>
     </div>
 
-    <!-- EMBEDDED LIVE IFRAME -->
-    <div
-      class="overflow-hidden rounded-2xl border-2 border-slate-900/15 bg-slate-900 p-2 shadow-2xl"
-    >
-      <div class="mx-auto transition-all duration-300" data-iframe-shell style="max-width: 100%;">
+    <!-- BROWSER-FRAMED LIVE IFRAME -->
+    <div class="overflow-hidden rounded-2xl border border-white/15 bg-[#0b1017] shadow-2xl">
+      <div class="flex items-center gap-2 border-b border-white/10 bg-[#111923] px-4 py-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+        <span
+          data-browser-url
+          class="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 text-[11px] font-medium text-slate-400"
+        >
+          preview.lilosgrowth.com
+        </span>
+      </div>
+      <div class="mx-auto bg-white transition-all duration-300" data-iframe-shell style="max-width: 100%;">
         <iframe
           data-preview-iframe
           title="Live Website Concept Preview"
           src="about:blank"
-          class="h-[640px] w-full rounded-xl border-0 bg-white"></iframe>
+          class="h-[660px] w-full border-0 bg-white"
+        ></iframe>
       </div>
     </div>
   </div>
@@ -241,6 +378,7 @@ const { darkHero = false } = Astro.props;
   }
 
   document.querySelectorAll<HTMLElement>("[data-preview-generator]").forEach((root) => {
+    const isDark = root.dataset.theme === "dark";
     const form = root.querySelector<HTMLFormElement>("[data-preview-form]");
     const queryInput = root.querySelector<HTMLInputElement>("#wp-biz-query");
     const placeIdInput = root.querySelector<HTMLInputElement>("[data-place-id]");
@@ -258,6 +396,7 @@ const { darkHero = false } = Astro.props;
     const iframe = root.querySelector<HTMLIFrameElement>("[data-preview-iframe]");
     const iframeShell = root.querySelector<HTMLElement>("[data-iframe-shell]");
     const openFull = root.querySelector<HTMLAnchorElement>("[data-open-full]");
+    const browserUrl = root.querySelector<HTMLElement>("[data-browser-url]");
     const resetBtn = root.querySelector<HTMLButtonElement>("[data-reset-preview]");
     const resultTitle = root.querySelector<HTMLElement>("[data-result-title]");
     const genBtn = root.querySelector<HTMLButtonElement>("[data-generate-btn]");
@@ -276,7 +415,7 @@ const { darkHero = false } = Astro.props;
       if (!placeIdInput || !queryInput) return;
       placeIdInput.value = item.place_id;
       queryInput.value = `${item.name}${item.secondary ? " — " + item.secondary : ""}`;
-      queryInput.classList.add("hidden");
+      queryInput.parentElement?.classList.add("hidden");
       listEl?.classList.add("hidden");
       if (pillName) pillName.textContent = item.name;
       if (pillAddr) pillAddr.textContent = item.secondary;
@@ -289,7 +428,7 @@ const { darkHero = false } = Astro.props;
       if (!placeIdInput || !queryInput) return;
       placeIdInput.value = "";
       queryInput.value = "";
-      queryInput.classList.remove("hidden");
+      queryInput.parentElement?.classList.remove("hidden");
       pill?.classList.add("hidden");
       pill?.classList.remove("flex");
       queryInput.focus();
@@ -309,28 +448,54 @@ const { darkHero = false } = Astro.props;
           const res = await fetch(
             `/api/places-autocomplete?q=${encodeURIComponent(q)}&sessionToken=${encodeURIComponent(sessionToken)}`
           );
-          const data = (await res.json()) as { suggestions?: Suggestion[] };
+          const data = (await res.json()) as { suggestions?: Suggestion[]; error?: string };
           const items = data.suggestions || [];
           if (!listEl) return;
           listEl.innerHTML = "";
+
           if (!items.length) {
-            listEl.classList.add("hidden");
+            const empty = document.createElement("li");
+            empty.className = isDark
+              ? "px-4 py-3 text-xs text-slate-400"
+              : "px-4 py-3 text-xs text-slate-500";
+            empty.textContent =
+              data.error || "No matching Google Business Profile found — try adding your city or state.";
+            listEl.appendChild(empty);
+            listEl.classList.remove("hidden");
             return;
           }
+
           items.forEach((item) => {
             const li = document.createElement("li");
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className =
-              "flex w-full flex-col rounded-xl px-3.5 py-2.5 text-left transition hover:bg-orange-50";
+            btn.className = isDark
+              ? "flex w-full items-start gap-3 rounded-xl px-3.5 py-2.5 text-left transition hover:bg-white/10"
+              : "flex w-full items-start gap-3 rounded-xl px-3.5 py-2.5 text-left transition hover:bg-orange-50";
+
+            const pin = document.createElement("span");
+            pin.className = "mt-0.5 text-primary text-xs font-bold";
+            pin.textContent = "●";
+
+            const textWrap = document.createElement("span");
+            textWrap.className = "min-w-0 flex-1";
+
             const title = document.createElement("span");
-            title.className = "text-sm font-bold text-heading";
+            title.className = isDark
+              ? "block truncate text-sm font-bold text-white"
+              : "block truncate text-sm font-bold text-heading";
             title.textContent = item.name;
+
             const sub = document.createElement("span");
-            sub.className = "text-xs text-slate-500";
+            sub.className = isDark
+              ? "block truncate text-xs text-slate-400"
+              : "block truncate text-xs text-slate-500";
             sub.textContent = item.secondary;
-            btn.appendChild(title);
-            if (item.secondary) btn.appendChild(sub);
+
+            textWrap.appendChild(title);
+            if (item.secondary) textWrap.appendChild(sub);
+            btn.appendChild(pin);
+            btn.appendChild(textWrap);
             btn.addEventListener("click", () => selectPlace(item));
             li.appendChild(btn);
             listEl.appendChild(li);
@@ -355,12 +520,14 @@ const { darkHero = false } = Astro.props;
       if (!chosen || !iframe || !openFull || !tabsEl) return;
       iframe.src = chosen.public_url;
       openFull.href = chosen.public_url;
+      if (browserUrl) browserUrl.textContent = chosen.public_url.replace(/^https?:\/\//, "");
       tabsEl.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
         if (i === idx) {
-          b.className = "rounded-xl bg-[#111923] px-4 py-2.5 text-xs font-bold text-white shadow";
+          b.className = "rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow";
         } else {
-          b.className =
-            "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:border-primary";
+          b.className = isDark
+            ? "rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-primary"
+            : "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:border-primary";
         }
       });
     }
@@ -374,8 +541,10 @@ const { darkHero = false } = Astro.props;
         root.querySelectorAll<HTMLButtonElement>("[data-viewport]").forEach((b) => {
           b.className =
             b === btn
-              ? "rounded-lg bg-[#111923] px-3 py-1.5 text-xs font-bold text-white"
-              : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-heading";
+              ? "rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white"
+              : isDark
+                ? "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white"
+                : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-heading";
         });
       });
     });
@@ -391,20 +560,14 @@ const { darkHero = false } = Astro.props;
       e.preventDefault();
       errorEl?.classList.add("hidden");
       const placeId = placeIdInput?.value.trim() || "";
-      const email = (
-        form.querySelector<HTMLInputElement>('input[name="email"]')?.value || ""
-      ).trim();
+      const email = (form.querySelector<HTMLInputElement>('input[name="email"]')?.value || "").trim();
       const contactName = (
         form.querySelector<HTMLInputElement>('input[name="contact_name"]')?.value || ""
       ).trim();
-      const phone = (
-        form.querySelector<HTMLInputElement>('input[name="phone"]')?.value || ""
-      ).trim();
+      const phone = (form.querySelector<HTMLInputElement>('input[name="phone"]')?.value || "").trim();
 
       if (!placeId) {
-        showError(
-          "Start typing your business name & city above and click your Google listing from the dropdown."
-        );
+        showError("Start typing your business name & city above and click your Google listing from the dropdown.");
         queryInput?.focus();
         return;
       }
