@@ -5,7 +5,7 @@ import Button from "~/components/ui/Button.astro";
 import { gbpIntroOffer as offer, getGbpCheckoutUrl, getGbpOfferFaqs } from "~/data/gbpIntroOffer";
 import { gbpProof } from "~/data/gbpProof";
 
-const formAction = "https://formspree.io/f/movlbqdk";
+const formAction = "/api/lead";
 const checkoutUrl = getGbpCheckoutUrl(import.meta.env.PUBLIC_GBP_INTRO_CHECKOUT_URL);
 const price = new Intl.NumberFormat("en-US", {
   style: "currency",

@@ -1,0 +1,483 @@
+---
+export interface Props {
+  darkHero?: boolean;
+}
+const { darkHero = false } = Astro.props;
+---
+
+<div
+  data-preview-generator
+  class:list={[
+    "rounded-3xl border transition-all",
+    darkHero
+      ? "border-white/15 bg-white p-6 text-heading shadow-2xl sm:p-9"
+      : "border-slate-200 bg-slate-50/70 p-5 sm:p-8",
+  ]}
+>
+  <form data-preview-form class="space-y-5" novalidate>
+    <!-- STEP 1: BUSINESS AUTOCOMPLETE -->
+    <div class="relative">
+      <label
+        for="wp-biz-query"
+        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+      >
+        1. Find Your Business on Google
+      </label>
+      <div class="relative">
+        <input
+          id="wp-biz-query"
+          type="text"
+          autocomplete="off"
+          placeholder="Type your business name & city (e.g. Huggins Electric Fort Worth)..."
+          required
+          class="h-13 focus:ring-primary/20 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-10 text-base font-medium text-heading shadow-sm transition focus:border-primary focus:outline-none focus:ring-2"
+        />
+        <span
+          data-search-spinner
+          class="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 text-xs font-semibold text-slate-400"
+        >
+          Searching...
+        </span>
+      </div>
+      <input type="hidden" name="place_id" data-place-id />
+
+      <!-- TYPEAHEAD DROPDOWN -->
+      <ul
+        data-suggestions
+        role="listbox"
+        class="absolute left-0 right-0 z-30 mt-1.5 hidden max-h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl"
+      >
+      </ul>
+
+      <!-- SELECTED BUSINESS PILL -->
+      <div
+        data-selected-pill
+        class="mt-2.5 hidden items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-sm text-emerald-950"
+      >
+        <div class="min-w-0">
+          <strong data-selected-name class="block truncate font-bold"></strong>
+          <span data-selected-addr class="block truncate text-xs text-emerald-700"></span>
+        </div>
+        <button
+          type="button"
+          data-clear-place
+          class="shrink-0 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+        >
+          Change
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: CONTACT TO UNLOCK & EMAIL LINKS -->
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label
+          for="wp-name"
+          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+        >
+          Your Name
+        </label>
+        <input
+          id="wp-name"
+          name="contact_name"
+          type="text"
+          autocomplete="name"
+          placeholder="Mike Smith"
+          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
+        />
+      </div>
+      <div>
+        <label
+          for="wp-email"
+          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+        >
+          Email <span class="text-primary">*</span>
+        </label>
+        <input
+          id="wp-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@yourcompany.com"
+          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
+        />
+      </div>
+      <div>
+        <label
+          for="wp-phone"
+          class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+        >
+          Mobile <span class="font-normal text-slate-400">(optional)</span>
+        </label>
+        <input
+          id="wp-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="(555) 000-0000"
+          class="focus:ring-primary/20 block h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-heading transition focus:border-primary focus:outline-none focus:ring-2"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-slate-500">
+        Pulls your real Google reviews, hours, services &amp; branding to generate <strong
+          >3 distinct live websites</strong
+        > in ~10 seconds.
+      </p>
+      <button
+        type="submit"
+        data-generate-btn
+        class="h-13 shadow-primary/25 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-heading text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover disabled:opacity-60"
+      >
+        <span>Generate My 3 Live Previews →</span>
+      </button>
+    </div>
+
+    <p
+      data-preview-error
+      role="alert"
+      class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+    >
+    </p>
+  </form>
+
+  <!-- PROGRESS STATE -->
+  <div data-preview-loading class="hidden py-12 text-center">
+    <div
+      class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-primary"
+    >
+    </div>
+    <p class="font-heading text-xl font-extrabold text-heading" data-loading-step>
+      Pulling your Google Business Profile &amp; top reviews...
+    </p>
+    <p class="mt-1.5 text-sm text-slate-500">
+      Extracting your brand colors, services &amp; building 3 distinct full-page concepts.
+    </p>
+  </div>
+
+  <!-- INTERACTIVE 3-OPTION LIVE PREVIEW VIEWER -->
+  <div data-preview-results class="mt-6 hidden space-y-5">
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3"
+    >
+      <div class="text-sm text-emerald-950">
+        <strong data-result-title class="font-bold">Your 3 live designs are ready!</strong>
+        <span class="ml-1 text-emerald-800"
+          >We also emailed all 3 shareable links to your inbox.</span
+        >
+      </div>
+      <button
+        type="button"
+        data-reset-preview
+        class="text-xs font-bold text-emerald-900 underline underline-offset-2 hover:text-primary"
+      >
+        Try another business
+      </button>
+    </div>
+
+    <!-- STYLE TABS + VIEWPORT SWITCHER -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div data-style-tabs class="flex flex-wrap gap-2" role="tablist"></div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden rounded-xl border border-slate-200 bg-white p-1 sm:inline-flex">
+          <button
+            type="button"
+            data-viewport="desktop"
+            class="rounded-lg bg-[#111923] px-3 py-1.5 text-xs font-bold text-white"
+          >
+            Desktop
+          </button>
+          <button
+            type="button"
+            data-viewport="mobile"
+            class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-heading"
+          >
+            Mobile
+          </button>
+        </div>
+        <a
+          data-open-full
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-[#111923] px-4 py-2.5 text-xs font-bold text-white no-underline shadow transition hover:bg-primary"
+        >
+          <span>Open Full Screen &amp; Claim ($99/mo)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- EMBEDDED LIVE IFRAME -->
+    <div
+      class="overflow-hidden rounded-2xl border-2 border-slate-900/15 bg-slate-900 p-2 shadow-2xl"
+    >
+      <div class="mx-auto transition-all duration-300" data-iframe-shell style="max-width: 100%;">
+        <iframe
+          data-preview-iframe
+          title="Live Website Concept Preview"
+          src="about:blank"
+          class="h-[640px] w-full rounded-xl border-0 bg-white"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface Suggestion {
+    place_id: string;
+    name: string;
+    secondary: string;
+  }
+  interface PreviewOption {
+    style: string;
+    label: string;
+    badge: string;
+    public_url: string;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-preview-generator]").forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>("[data-preview-form]");
+    const queryInput = root.querySelector<HTMLInputElement>("#wp-biz-query");
+    const placeIdInput = root.querySelector<HTMLInputElement>("[data-place-id]");
+    const listEl = root.querySelector<HTMLUListElement>("[data-suggestions]");
+    const spinner = root.querySelector<HTMLElement>("[data-search-spinner]");
+    const pill = root.querySelector<HTMLElement>("[data-selected-pill]");
+    const pillName = root.querySelector<HTMLElement>("[data-selected-name]");
+    const pillAddr = root.querySelector<HTMLElement>("[data-selected-addr]");
+    const clearBtn = root.querySelector<HTMLButtonElement>("[data-clear-place]");
+    const errorEl = root.querySelector<HTMLElement>("[data-preview-error]");
+    const loadingEl = root.querySelector<HTMLElement>("[data-preview-loading]");
+    const loadingStep = root.querySelector<HTMLElement>("[data-loading-step]");
+    const resultsEl = root.querySelector<HTMLElement>("[data-preview-results]");
+    const tabsEl = root.querySelector<HTMLElement>("[data-style-tabs]");
+    const iframe = root.querySelector<HTMLIFrameElement>("[data-preview-iframe]");
+    const iframeShell = root.querySelector<HTMLElement>("[data-iframe-shell]");
+    const openFull = root.querySelector<HTMLAnchorElement>("[data-open-full]");
+    const resetBtn = root.querySelector<HTMLButtonElement>("[data-reset-preview]");
+    const resultTitle = root.querySelector<HTMLElement>("[data-result-title]");
+    const genBtn = root.querySelector<HTMLButtonElement>("[data-generate-btn]");
+
+    let sessionToken = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+    let currentPreviews: PreviewOption[] = [];
+
+    function showError(msg: string) {
+      if (!errorEl) return;
+      errorEl.textContent = msg;
+      errorEl.classList.remove("hidden");
+    }
+
+    function selectPlace(item: Suggestion) {
+      if (!placeIdInput || !queryInput) return;
+      placeIdInput.value = item.place_id;
+      queryInput.value = `${item.name}${item.secondary ? " — " + item.secondary : ""}`;
+      queryInput.classList.add("hidden");
+      listEl?.classList.add("hidden");
+      if (pillName) pillName.textContent = item.name;
+      if (pillAddr) pillAddr.textContent = item.secondary;
+      pill?.classList.remove("hidden");
+      pill?.classList.add("flex");
+      errorEl?.classList.add("hidden");
+    }
+
+    clearBtn?.addEventListener("click", () => {
+      if (!placeIdInput || !queryInput) return;
+      placeIdInput.value = "";
+      queryInput.value = "";
+      queryInput.classList.remove("hidden");
+      pill?.classList.add("hidden");
+      pill?.classList.remove("flex");
+      queryInput.focus();
+    });
+
+    queryInput?.addEventListener("input", () => {
+      const q = queryInput.value.trim();
+      if (placeIdInput) placeIdInput.value = "";
+      if (debounceTimer) clearTimeout(debounceTimer);
+      if (q.length < 2) {
+        listEl?.classList.add("hidden");
+        return;
+      }
+      debounceTimer = setTimeout(async () => {
+        spinner?.classList.remove("hidden");
+        try {
+          const res = await fetch(
+            `/api/places-autocomplete?q=${encodeURIComponent(q)}&sessionToken=${encodeURIComponent(sessionToken)}`
+          );
+          const data = (await res.json()) as { suggestions?: Suggestion[] };
+          const items = data.suggestions || [];
+          if (!listEl) return;
+          listEl.innerHTML = "";
+          if (!items.length) {
+            listEl.classList.add("hidden");
+            return;
+          }
+          items.forEach((item) => {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "flex w-full flex-col rounded-xl px-3.5 py-2.5 text-left transition hover:bg-orange-50";
+            const title = document.createElement("span");
+            title.className = "text-sm font-bold text-heading";
+            title.textContent = item.name;
+            const sub = document.createElement("span");
+            sub.className = "text-xs text-slate-500";
+            sub.textContent = item.secondary;
+            btn.appendChild(title);
+            if (item.secondary) btn.appendChild(sub);
+            btn.addEventListener("click", () => selectPlace(item));
+            li.appendChild(btn);
+            listEl.appendChild(li);
+          });
+          listEl.classList.remove("hidden");
+        } catch {
+          listEl?.classList.add("hidden");
+        } finally {
+          spinner?.classList.add("hidden");
+        }
+      }, 240);
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (!root.contains(ev.target as Node)) {
+        listEl?.classList.add("hidden");
+      }
+    });
+
+    function activatePreview(idx: number) {
+      const chosen = currentPreviews[idx];
+      if (!chosen || !iframe || !openFull || !tabsEl) return;
+      iframe.src = chosen.public_url;
+      openFull.href = chosen.public_url;
+      tabsEl.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
+        if (i === idx) {
+          b.className = "rounded-xl bg-[#111923] px-4 py-2.5 text-xs font-bold text-white shadow";
+        } else {
+          b.className =
+            "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:border-primary";
+        }
+      });
+    }
+
+    root.querySelectorAll<HTMLButtonElement>("[data-viewport]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.viewport;
+        if (iframeShell) {
+          iframeShell.style.maxWidth = mode === "mobile" ? "390px" : "100%";
+        }
+        root.querySelectorAll<HTMLButtonElement>("[data-viewport]").forEach((b) => {
+          b.className =
+            b === btn
+              ? "rounded-lg bg-[#111923] px-3 py-1.5 text-xs font-bold text-white"
+              : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-heading";
+        });
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      resultsEl?.classList.add("hidden");
+      form?.classList.remove("hidden");
+      clearBtn?.click();
+      sessionToken = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl?.classList.add("hidden");
+      const placeId = placeIdInput?.value.trim() || "";
+      const email = (
+        form.querySelector<HTMLInputElement>('input[name="email"]')?.value || ""
+      ).trim();
+      const contactName = (
+        form.querySelector<HTMLInputElement>('input[name="contact_name"]')?.value || ""
+      ).trim();
+      const phone = (
+        form.querySelector<HTMLInputElement>('input[name="phone"]')?.value || ""
+      ).trim();
+
+      if (!placeId) {
+        showError(
+          "Start typing your business name & city above and click your Google listing from the dropdown."
+        );
+        queryInput?.focus();
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        showError("Enter your email address so we can display and send your 3 live preview links.");
+        return;
+      }
+
+      if (genBtn) genBtn.disabled = true;
+      form.classList.add("hidden");
+      loadingEl?.classList.remove("hidden");
+
+      const steps = [
+        "Pulling your Google Business Profile, hours & top reviews...",
+        "Extracting your current brand colors, services & real site photos...",
+        "Rendering 3 distinct full-page architectures on preview.lilosgrowth.com...",
+      ];
+      let stepIdx = 0;
+      const stepTimer = setInterval(() => {
+        stepIdx = Math.min(steps.length - 1, stepIdx + 1);
+        if (loadingStep) loadingStep.textContent = steps[stepIdx];
+      }, 3200);
+
+      try {
+        const res = await fetch("/api/website-preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            place_id: placeId,
+            email,
+            contact_name: contactName,
+            phone,
+            session_token: sessionToken,
+          }),
+        });
+        const data = (await res.json()) as {
+          error?: string;
+          business_name?: string;
+          previews?: PreviewOption[];
+        };
+        if (!res.ok || !data.previews?.length) {
+          throw new Error(data.error || "Could not generate previews. Please try again.");
+        }
+
+        currentPreviews = data.previews;
+        if (resultTitle && data.business_name) {
+          resultTitle.textContent = `3 live concepts built for ${data.business_name}!`;
+        }
+        if (tabsEl) {
+          tabsEl.innerHTML = "";
+          currentPreviews.forEach((p, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = `${idx + 1}. ${p.label}${idx === 0 ? " ★" : ""}`;
+            b.addEventListener("click", () => activatePreview(idx));
+            tabsEl.appendChild(b);
+          });
+        }
+        activatePreview(0);
+        loadingEl?.classList.add("hidden");
+        resultsEl?.classList.remove("hidden");
+        (window as unknown as { trackEvent?: (n: string, d?: object) => void }).trackEvent?.(
+          "website_preview_generated",
+          { business_name: data.business_name }
+        );
+      } catch (err) {
+        loadingEl?.classList.add("hidden");
+        form.classList.remove("hidden");
+        showError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      } finally {
+        clearInterval(stepTimer);
+        if (genBtn) genBtn.disabled = false;
+      }
+    });
+  });
+</script>

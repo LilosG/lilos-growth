@@ -54,3 +54,5 @@ sandbox.config.json
 
 # squirrelscan audit tooling
 squirrel.toml
+.vercel
+.env*

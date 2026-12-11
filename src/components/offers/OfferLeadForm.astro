@@ -45,7 +45,7 @@ const twoStep = fields.some((f) => f.step === 2);
 const ordered = twoStep
   ? [...fields.filter((f) => f.step !== 2), ...fields.filter((f) => f.step === 2)]
   : fields;
-const FORMSPREE = "https://formspree.io/f/movlbqdk";
+const FORMSPREE = "/api/lead";
 const input =
   "block h-12 w-full rounded-xl border border-gray-300 bg-white px-4 text-base text-heading transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary";
 ---

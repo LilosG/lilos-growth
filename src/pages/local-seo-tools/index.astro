@@ -10,6 +10,7 @@ import UTMLinkBuilder from "~/components/tools/UTMLinkBuilder.astro";
 import LocalBusinessSchema from "~/components/tools/LocalBusinessSchema.astro";
 import LocalKeywordIdeas from "~/components/tools/LocalKeywordIdeas.astro";
 import ReviewLinkGenerator from "~/components/tools/ReviewLinkGenerator.astro";
+import WebsitePreviewGenerator from "~/components/tools/WebsitePreviewGenerator.astro";
 
 const title = "Free Local SEO, GBP & AEO Schema Tools | Lilos Growth";
 const description =
@@ -19,10 +20,21 @@ const metadata = { title, description };
 
 const tools = [
   {
+    id: "website-preview",
+    label: "Instant Website Preview ★",
+    category: "Live 3-Design Redesign ($99/mo)",
+    summary:
+      "Enter your Google Business Profile to generate 3 distinct, live working website redesigns using your real reviews, hours, services, and brand colors.",
+    ctaText: "Love one of your 3 generated designs?",
+    ctaLink: "/free-website-preview",
+    ctaLabel: "Open Full-Page Preview Builder →",
+  },
+  {
     id: "gbp-category-finder",
     label: "GBP Category Finder",
     category: "Google Business Profile",
-    summary: "Find the highest-converting primary and secondary Google Business Profile categories for your trade.",
+    summary:
+      "Find the highest-converting primary and secondary Google Business Profile categories for your trade.",
     ctaText: "Want us to optimize your entire GBP?",
     ctaLink: "/services/google-business-profile-optimization",
     ctaLabel: "Explore GBP Optimization →",
@@ -31,7 +43,8 @@ const tools = [
     id: "local-schema",
     label: "LocalBusiness Schema",
     category: "SEO & AEO",
-    summary: "Generate clean JSON-LD LocalBusiness schema so Google and AI search engines understand your entity.",
+    summary:
+      "Generate clean JSON-LD LocalBusiness schema so Google and AI search engines understand your entity.",
     ctaText: "Need full entity schema deployed across your site?",
     ctaLink: "/services/local-seo",
     ctaLabel: "Explore Local SEO →",
@@ -40,7 +53,8 @@ const tools = [
     id: "faq-schema",
     label: "FAQ Schema (AEO)",
     category: "AI Search (AEO)",
-    summary: "Build valid FAQPage JSON-LD markup formatted for Google rich results, ChatGPT, and Perplexity.",
+    summary:
+      "Build valid FAQPage JSON-LD markup formatted for Google rich results, ChatGPT, and Perplexity.",
     ctaText: "Want ChatGPT & Perplexity recommending you?",
     ctaLink: "/services/ai-search-optimization",
     ctaLabel: "Explore AI Search (AEO) →",
@@ -49,7 +63,8 @@ const tools = [
     id: "review-link",
     label: "Review Link Builder",
     category: "Google Business Profile",
-    summary: "Create a direct Google review link and QR-ready URL to send customers right after a completed job.",
+    summary:
+      "Create a direct Google review link and QR-ready URL to send customers right after a completed job.",
     ctaText: "Need 100% review replies & active GBP posting?",
     ctaLink: "/services/google-business-profile-optimization",
     ctaLabel: "See $300/mo GBP Management →",
@@ -58,7 +73,8 @@ const tools = [
     id: "keyword-ideas",
     label: "Local Keyword Ideas",
     category: "Local SEO",
-    summary: "Generate high-intent service × city keyword combinations for your target service areas.",
+    summary:
+      "Generate high-intent service × city keyword combinations for your target service areas.",
     ctaText: "Want a 30-page site built around these keywords?",
     ctaLink: "/services/web-design",
     ctaLabel: "Explore Website Builds →",
@@ -67,7 +83,8 @@ const tools = [
     id: "outline-generator",
     label: "Page Outline Builder",
     category: "Websites & SEO",
-    summary: "Create a conversion-focused H1/H2 landing page blueprint for any local service and city.",
+    summary:
+      "Create a conversion-focused H1/H2 landing page blueprint for any local service and city.",
     ctaText: "Rather have us build & rank these pages for you?",
     ctaLink: "/services/local-seo",
     ctaLabel: "See Local SEO Plans →",
@@ -76,7 +93,8 @@ const tools = [
     id: "serp-preview",
     label: "SERP Preview",
     category: "SEO",
-    summary: "Preview how your title tag and meta description appear on Google desktop and mobile before publishing.",
+    summary:
+      "Preview how your title tag and meta description appear on Google desktop and mobile before publishing.",
     ctaText: "Low click-through rate on page 1 or 2?",
     ctaLink: "/contact#book",
     ctaLabel: "Get a Free 48-Hr Audit →",
@@ -85,7 +103,8 @@ const tools = [
     id: "utm-builder",
     label: "UTM Link Builder",
     category: "Tracking",
-    summary: "Tag your Google Business Profile website and appointment links so calls and leads track cleanly in GA4.",
+    summary:
+      "Tag your Google Business Profile website and appointment links so calls and leads track cleanly in GA4.",
     ctaText: "Want real monthly reporting on calls & leads?",
     ctaLink: "/packages",
     ctaLabel: "Compare All Packages →",
@@ -132,7 +151,11 @@ const toolsSchema = {
             <div class="px-3 pb-3 pt-1 text-xs font-bold uppercase tracking-wider text-gray-400">
               Select a Free Tool
             </div>
-            <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1" role="tablist" aria-label="Local SEO Tools">
+            <div
+              class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1"
+              role="tablist"
+              aria-label="Local SEO Tools"
+            >
               {
                 tools.map((t, idx) => (
                   <button
@@ -149,11 +172,18 @@ const toolsSchema = {
                   >
                     <div>
                       <div class="text-sm font-bold">{t.label}</div>
-                      <div class:list={["tool-tab-cat text-[11px] font-medium", idx === 0 ? "text-orange-300" : "text-gray-400"]}>
+                      <div
+                        class:list={[
+                          "tool-tab-cat text-[11px] font-medium",
+                          idx === 0 ? "text-orange-300" : "text-gray-400",
+                        ]}
+                      >
                         {t.category}
                       </div>
                     </div>
-                    <span class="text-xs font-bold opacity-70" aria-hidden="true">→</span>
+                    <span class="text-xs font-bold opacity-70" aria-hidden="true">
+                      →
+                    </span>
                   </button>
                 ))
               }
@@ -166,7 +196,9 @@ const toolsSchema = {
               >
                 <div>
                   <div>Local SEO ROI Calculator</div>
-                  <div class="text-[11px] font-medium text-primary">Estimate monthly calls &amp; revenue</div>
+                  <div class="text-[11px] font-medium text-primary">
+                    Estimate monthly calls &amp; revenue
+                  </div>
                 </div>
                 <span class="text-primary" aria-hidden="true">↗</span>
               </a>
@@ -195,6 +227,7 @@ const toolsSchema = {
                   </div>
 
                   <div class="tool-widget-body">
+                    {t.id === "website-preview" && <WebsitePreviewGenerator />}
                     {t.id === "gbp-category-finder" && <GBPCategoryFinder />}
                     {t.id === "local-schema" && <LocalBusinessSchema />}
                     {t.id === "faq-schema" && <FAQSchemaGenerator />}
@@ -206,15 +239,16 @@ const toolsSchema = {
                   </div>
                 </div>
 
-                <!-- CONTEXTUAL LEAD-MAGNET CONVERSION BAR -->
-                <div class="mt-6 rounded-3xl border-2 border-primary/20 bg-[#111923] p-6 text-white shadow-xl sm:flex sm:items-center sm:justify-between sm:p-8">
+                {/* CONTEXTUAL LEAD-MAGNET CONVERSION BAR */}
+                <div class="border-primary/20 mt-6 rounded-3xl border-2 bg-[#111923] p-6 text-white shadow-xl sm:flex sm:items-center sm:justify-between sm:p-8">
                   <div class="max-w-lg">
                     <span class="text-xs font-bold uppercase tracking-wider text-orange-300">
                       Done-For-You Execution
                     </span>
                     <h3 class="mt-1 text-lg font-extrabold text-white">{t.ctaText}</h3>
                     <p class="mt-1 text-sm text-gray-300">
-                      Skip the DIY setup. Get a free 48-hour audit benchmarked against your top 3 local competitors.
+                      Skip the DIY setup. Get a free 48-hour audit benchmarked against your top 3
+                      local competitors.
                     </p>
                   </div>
                   <div class="mt-5 flex shrink-0 flex-wrap gap-3 sm:ml-6 sm:mt-0">

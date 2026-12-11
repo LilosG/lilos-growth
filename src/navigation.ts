@@ -50,6 +50,7 @@ export const headerData: {
     { text: "Automations", href: "/automations" },
     { text: "Results", href: "/results" },
     { text: "Pricing", href: "/packages" },
+    { text: "Free Site Preview", href: "/free-website-preview" },
     { text: "Free Tools", href: "/local-seo-tools" },
     { text: "Blog", href: "/blog" },
   ],
