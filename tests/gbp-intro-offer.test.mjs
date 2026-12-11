@@ -27,7 +27,7 @@ describe("GBP introductory offer integrity", () => {
     const page = read("src/pages/google-business-profile-offer/index.astro");
     const gbp = read("src/pages/services/google-business-profile-optimization/index.astro");
     const layout = read("src/layouts/PageLayout.astro");
-    expect(page).toContain("https://formspree.io/f/movlbqdk");
+    expect(page).toContain("/api/lead");
     expect(gbp).toContain('href="/google-business-profile-offer"');
     expect(layout).toContain('headerVariant === "focused"');
   });

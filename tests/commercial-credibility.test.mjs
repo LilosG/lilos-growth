@@ -28,7 +28,7 @@ describe("commercial credibility and conversion paths", () => {
     expect(contact).not.toContain("respond within 24 hours");
     expect(contact).not.toContain("Your info is always confidential.");
     expect(contact).toContain('href="/privacy"');
-    expect(contact).toContain('action="https://formspree.io/f/movlbqdk"');
+    expect(contact).toContain('action="/api/lead"');
     expect(contact).toContain('value="https://lilosgrowth.com/thank-you"');
     expect(contact).toContain('id="book"');
   });

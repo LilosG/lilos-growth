@@ -38,7 +38,7 @@ describe("Custom automation services landing page", () => {
     expect(page).toContain('import Card from "~/components/ui/Card.astro"');
     expect(page).toContain('id="automation-pricing"');
     expect(page).toContain('id="automation-inquiry"');
-    expect(page).toContain('action="https://formspree.io/f/movlbqdk"');
+    expect(page).toContain('action="/api/lead"');
     expect(page).toContain('name="_redirect" value="https://lilosgrowth.com/thank-you"');
     expect(page).toContain('name="inquiry_type"');
     expect(page).toContain('href="/privacy"');

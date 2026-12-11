@@ -22,7 +22,7 @@ describe("Phase 5 GBP offer lead qualification and navigation", () => {
     const contact = source("src/pages/contact.astro");
     expect(home).toContain('href="/contact#book"');
     expect(services).toContain('href="/contact#book"');
-    expect(contact).toContain('action="https://formspree.io/f/movlbqdk"');
+    expect(contact).toContain('action="/api/lead"');
     expect(contact).toContain("https://calendly.com/mprickett-bluedoorsp/30min");
   });
 
