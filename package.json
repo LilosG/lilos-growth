@@ -30,9 +30,9 @@
     "prebuild": "npm run audit:blog-links && npm run audit:locations"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
-    "@astrojs/vercel": "11.0.18",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/vercel": "11.0.22",
     "astro-embed": "0.14.0",
     "astro-icon": "1.2.0",
     "limax": "4.2.3",
@@ -43,8 +43,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/markdown-remark": "7.3.5",
-    "@astrojs/mdx": "8.1.2",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/mdx": "8.1.6",
     "@astrojs/partytown": "^2.1.4",
     "@eslint/js": "^9.24.0",
     "@iconify-json/flat-color-icons": "^1.2.1",
@@ -57,7 +57,7 @@
     "@typescript-eslint/parser": "^8.30.1",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
-    "astro": "7.4.5",
+    "astro": "7.4.14",
     "astro-eslint-parser": "^1.2.2",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.24.0",
