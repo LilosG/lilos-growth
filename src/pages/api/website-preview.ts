@@ -195,13 +195,13 @@ export const POST: APIRoute = async ({ request }) => {
     .trim()
     .replace(/\/$/, "");
   const previewToken = (
-    import.meta.env.PUBLIC_PREVIEW_TOKEN ||
-    process.env.PUBLIC_PREVIEW_TOKEN ||
+    import.meta.env.PREVIEW_TOKEN ||
+    process.env.PREVIEW_TOKEN ||
     ""
   ).trim();
 
   if (!placesKey || !previewToken) {
-    console.error("Missing GOOGLE_PLACES_API_KEY or PUBLIC_PREVIEW_TOKEN");
+    console.error("Missing GOOGLE_PLACES_API_KEY or PREVIEW_TOKEN");
     return json({ error: "Preview builder is being configured. Please try again shortly." }, 503);
   }
 

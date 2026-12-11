@@ -9,7 +9,7 @@ interface ImportMetaEnv {
   readonly RESEND_FROM_EMAIL?: string;
   readonly LEAD_NOTIFY_EMAIL?: string;
   readonly LEAD_DESK_API_URL?: string;
-  readonly PUBLIC_PREVIEW_TOKEN?: string;
+  readonly PREVIEW_TOKEN?: string;
 }
 
 interface ImportMeta {
