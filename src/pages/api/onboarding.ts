@@ -4,9 +4,16 @@ export async function POST({ request, locals }: { request: Request; locals: any 
   try {
     const data = await request.json();
 
-    const apiKey = locals?.runtime?.env?.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
+    const apiKey =
+      process.env.RESEND_API_KEY ||
+      locals?.runtime?.env?.RESEND_API_KEY ||
+      import.meta.env.RESEND_API_KEY;
+
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: "Missing RESEND_API_KEY" }), { status: 500 });
+      return new Response(
+        JSON.stringify({ error: "Missing RESEND_API_KEY in Vercel environment variables" }),
+        { status: 500, headers: { "Content-Type": "application/json" } }
+      );
     }
 
     const rows = Object.entries(data)
@@ -35,7 +42,7 @@ export async function POST({ request, locals }: { request: Request; locals: any 
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Lilos Growth Onboarding <onboarding@lilosgrowth.com>",
+        from: "Lilos Growth <mike@lilosgrowth.com>",
         to: ["mike@lilosgrowth.com"],
         reply_to: data.owner_email || undefined,
         subject: `Onboarding Completed: ${data.client_name || "New Client"}`,
@@ -44,11 +51,21 @@ export async function POST({ request, locals }: { request: Request; locals: any 
     });
 
     if (!resendRes.ok) {
-      return new Response(JSON.stringify({ error: "Resend failed" }), { status: 502 });
+      const errText = await resendRes.text();
+      return new Response(
+        JSON.stringify({ error: "Resend failed", details: errText }),
+        { status: 502, headers: { "Content-Type": "application/json" } }
+      );
     }
 
-    return new Response(JSON.stringify({ ok: true }), { status: 200 });
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid request" }), { status: 400 });
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err: any) {
+    return new Response(
+      JSON.stringify({ error: err?.message || "Invalid request" }),
+      { status: 400, headers: { "Content-Type": "application/json" } }
+    );
   }
 }
